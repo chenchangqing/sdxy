@@ -37,13 +37,18 @@
 #     原因：node_modules 中存在残缺空目录，gitbook install 内置的 npm@3.9.2 跳过了已存在
 #     package.json 的包。
 #     解决：执行 rm -rf node_modules && gitbook install，或从 ~/.npm/<包名>/<版本>/package.tgz 解压恢复。
+#   - 报错 TypeError: cb.apply is not a function，且 Node.js 为 v17 及以上（常见于默认 Node 22）：
+#     原因：GitBook 3.2.3 自带的旧版 graceful-fs 无法在新 Node 上运行。
+#     解决：本脚本在 gitbook build 前自动改用 ~/.nvm 中的 Node 10.21.0。
+#     若本机没有该版本，先执行 nvm install 10.21.0。
+#     本地直接执行 gitbook serve / gitbook build 时，也要先 nvm use 10.21.0。
 # ==============================================================================
 
 set -e
 
 # 查看帮助说明
 if [ "$1" = "-h" ] || [ "$1" = "--help" ]; then
-    sed -n '2,40p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '2,45p' "$0" | sed 's/^# \{0,1\}//'
     exit 0
 fi
 
@@ -88,6 +93,20 @@ git pull origin master || echo "⚠️ 无法连接 Gitee 拉取 master，使用
 git rebase develop
 
 rm -rf _book
+
+# GitBook 3.2.3 的 graceful-fs 在 Node 17+ 会崩溃（cb.apply is not a function）。
+# /usr/local/bin/gitbook 的 shebang 是 #!/usr/bin/env node，把 Node 10.21.0 放到 PATH 最前即可。
+NODE10="${NVM_DIR:-$HOME/.nvm}/versions/node/v10.21.0/bin"
+if [ ! -x "$NODE10/node" ]; then
+    echo "❌ 未找到 Node 10.21.0，GitBook 3.2.3 无法在当前 Node 上构建"
+    echo "👉 请先执行: nvm install 10.21.0"
+    git checkout develop
+    exit 1
+fi
+export PATH="$NODE10:$PATH"
+hash -r
+echo "ℹ️ 使用 Node $(node -v) 构建 GitBook"
+
 gitbook build
 if [ ! -f "_book/index.html" ]; then
     echo "❌ 错误：gitbook build 构建失败，未生成 _book/index.html，已中止发布！"
