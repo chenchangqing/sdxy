@@ -14,6 +14,8 @@
         * [Rag](pages/langchain/rag.md)
     * Build a Documentation Assistant with RAG
         * [Environment Setup](pages/assistant/envsetup.md)
+        * [Ingestion](pages/assistant/ingestion.md)
+        * [Retrieval](pages/assistant/retrieval.md)
 * Python
     * [Mac下配置Python](pages/python/config_python.md)
     * [基础类型](pages/python/basic_types.md)

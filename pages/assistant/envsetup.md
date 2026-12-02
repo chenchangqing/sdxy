@@ -242,6 +242,6 @@ Zhipu embedding-3 dimension: 1024
 
 如果窗口底部的解释器仍显示 `base`，用 Python: Select Interpreter 选 `documentation-helper/.venv/bin/python`，再点 Run。
 
-[uv/1-start-here-ccq](https://github.com/chenchangqing/documentation-helper/tree/uv/1-start-here-ccq)
+[ccq/1-start-here](https://github.com/chenchangqing/documentation-helper/tree/ccq/1-start-here)
 
 26.11.27
