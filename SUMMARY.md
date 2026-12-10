@@ -21,6 +21,7 @@
         * [图片解释](pages/langgraph/pictures.md)
         * [ReAct Agent Function Calling](pages/langgraph/react_agent_function_calling.md)
         * [ReAct Agent 的四代演进](pages/langgraph/evolution_of_react_agents.md)
+        * [Build a Reflection Agent in LangGraph](pages/langgraph/build_a_reflection_agent_inf_langgraph.md)
 * Python
     * [Mac下配置Python](pages/python/config_python.md)
     * [基础类型](pages/python/basic_types.md)
