@@ -110,11 +110,71 @@ Vysor：Android手机投屏电脑
 
 #### 五、安装node
 
+本书用 GitBook 3.2.3 构建，Node 必须是 **10.21.0**。用 nvm 安装并切换；`./gitbook.sh` 会到 `~/.nvm/versions/node/v10.21.0` 里找这个版本。本地直接执行 `gitbook serve` / `gitbook build` 前，也要先 `nvm use 10.21.0`。
+
 [MAC 安装BREW跟NODE](https://www.cnblogs.com/shulan-hu/p/10596411.html)
 
 [下载nodev10.21.0](https://mirrors4.sau.edu.cn/nodejs-release/v10.21.0)
 
 [mac管理及更新node版本](https://www.jianshu.com/p/c50d900fb68c)
+
+[nvm](https://github.com/nvm-sh/nvm)
+
+##### 1. 安装 nvm（v0.42.0）
+
+Apple 芯片需要先有 Rosetta 2。Node 10 没有 arm64 安装包，nvm 会自动下载 `darwin-x64`，靠 Rosetta 运行：
+
+```bash
+softwareupdate --install-rosetta --agree-to-license
+```
+
+这条命令在 Apple 芯片的 Mac 上安装 Rosetta 2，并自动同意软件许可。`softwareupdate` 是 macOS 自带的系统更新工具；`--install-rosetta` 安装 Rosetta 2，用来把 Intel 程序翻译成 Apple 芯片能执行的指令；`--agree-to-license` 直接接受许可协议，终端不会再停下来等确认。没有 Rosetta 时，`node -v` 会报 `bad CPU type in executable`。
+
+安装 nvm。官方脚本从 `raw.githubusercontent.com` 拉取；这条地址连不上时，用 git 克隆同一版本：
+
+```bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
+```
+
+```bash
+git clone --depth 1 --branch v0.42.0 https://github.com/nvm-sh/nvm.git ~/.nvm
+```
+
+git 克隆不会改 shell 配置。把下面三行追加到 `~/.zshrc`（官方安装脚本会自动写入，已有则不用再加）：
+
+```bash
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+```
+
+重新打开终端，或执行 `source ~/.zshrc`，确认：
+
+```bash
+nvm --version
+```
+
+应输出 `0.42.0`。
+
+##### 2. 安装并切换到 10.21.0
+
+```bash
+nvm install 10.21.0
+nvm use 10.21.0
+node -v
+```
+
+`node -v` 应输出 `v10.21.0`。当前终端即切换到该版本。本机第一次用 nvm 安装时，它也会成为默认版本；之后新开终端若要明确切过去，再执行一次 `nvm use 10.21.0`。
+
+若这里报 `bad CPU type in executable`，是 x86_64 的 Node 10 还不能在 Apple 芯片上运行。先装好上面的 Rosetta 2，再执行 `nvm use 10.21.0`。
+
+`nodejs.org` 下载很慢时，改用镜像再装：
+
+```bash
+export NVM_NODEJS_ORG_MIRROR=https://npmmirror.com/mirrors/node
+nvm install 10.21.0
+nvm use 10.21.0
+```
 
 #### 六、安装gitbook
 
@@ -151,3 +211,17 @@ $ sudo ln -s ~/Applications/calibre.app/Contents/MacOS/ebook-convert /usr/bin
 #### 九、Flutter
 
 flutter2.2.1
+
+#### 十、生成 SSH 密钥
+
+如果仓库是私有的，或者之后还要用 SSH 推送，需要先在本机生成密钥，再把公钥加到 GitHub 账号里。生成密钥时执行：
+
+```bash
+ssh-keygen -t ed25519 -C "your_email@example.com"
+```
+
+一路回车即可。然后把 `~/.ssh/id_ed25519.pub` 的内容添加到 [GitHub SSH keys](https://github.com/settings/keys)，再重新执行原来的 `git clone`。
+
+```bash
+cat ~/.ssh/id_ed25519.pub
+```
