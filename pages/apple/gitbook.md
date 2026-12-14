@@ -123,6 +123,17 @@ gitbook install
 
 `./gitbook.sh` 发布前会自己把 Node 10.21.0 的 `bin` 放到 `PATH` 最前，再调用 `gitbook build`。本机的 `gitbook` 就在这个 `bin` 里，脚本不用再配路径。
 
+## 修改 origin
+
+Gitee 远程名是 `origin`，地址改为 SSH：
+
+```bash
+git remote set-url origin git@gitee.com:chenchangqing/sdxy.git
+git remote -v
+```
+
+`git remote set-url` 改的是已有远程的地址。确认时 `origin` 的 fetch 和 push 都是 `git@gitee.com:chenchangqing/sdxy.git`。
+
 ## 导出 PDF
 
 导出 PDF（`gitbook pdf`）时，先安装 [Calibre](https://calibre-ebook.com/)，再把 `ebook-convert` 链到 `gitbook` 能找到的位置：

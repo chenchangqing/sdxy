@@ -26,7 +26,7 @@
 #   4. 执行 ./gitbook.sh "新增 xxx 文档" 完成发布
 #
 # 【四、远程仓库与自定义域名说明】
-#   - origin (Gitee) : https://gitee.com/chenchangqing/sdxy.git
+#   - origin (Gitee) : git@gitee.com:chenchangqing/sdxy.git
 #   - github (GitHub): git@github.com:chenchangqing/sdxy.git (使用 SSH 免密推送)
 #     （新环境添加命令：git remote add github git@github.com:chenchangqing/sdxy.git）
 #   - 自定义域名：1221.site（DNS A 记录指向 GitHub Pages IP 185.199.109.153，
