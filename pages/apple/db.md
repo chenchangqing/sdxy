@@ -5,43 +5,43 @@
 * [Homebrew](https://github.com/Homebrew)
 * [Homebrew Docs](https://docs.brew.sh)
 
-生产连接（`jeecg-boot/jeecg-module-system/jeecg-system-start/src/main/resources/application-prod.yml`）：主机 `isdsepgdb-ops-isds-ops-sgsas-1-dev.pg.ds.is.apple.com:5301`，库 `sgsas_1_dev`，用户 `sgsas_1`。服务器是 PostgreSQL 15.19。本机已有 Postgres.app 15.8，`pg_dump` 在 `/Applications/Postgres.app/Contents/Versions/15/bin/pg_dump`。
+生产连接（`jeecg-boot/jeecg-module-system/jeecg-system-start/src/main/resources/application-prod.yml`）：主机 `<pg-host>:5301`，库 `<db-name>`，用户 `<db-user>`。服务器是 PostgreSQL 15.19。本机已有 Postgres.app 15.8，`pg_dump` 在 `/Applications/Postgres.app/Contents/Versions/15/bin/pg_dump`。
 
-只导出 schema `sgsas_1_prod_v2`（约 250 MB，179 张表），结构 + 数据。不导出 `insight`、`serin`、`public`。schema 名保持不变。表列都是内置类型，不依赖额外扩展。
+只导出 schema `<schema-name>`（约 250 MB，179 张表），结构 + 数据。不导出 `other_a`、`other_b`、`public`。schema 名保持不变。表列都是内置类型，不依赖额外扩展。
 
-输出（不进 git）：`/Users/admin/Downloads/sgsas_1_prod_v2_20261214.dump`
+输出（不进 git）：`/Users/admin/Downloads/<schema-name>_20261214.dump`
 
 密码取自 `application-prod.yml` 里 `datasource.master.password`，用环境变量传入，不写进本文档。
 
 ## 本机导出命令
 
-需要能访问 Apple 内网。在本机执行：
+需要能访问内网。在本机执行：
 
 ```bash
 export PGPASSWORD='<application-prod.yml 里的 password>'
 /Applications/Postgres.app/Contents/Versions/15/bin/pg_dump \
-  --host=isdsepgdb-ops-isds-ops-sgsas-1-dev.pg.ds.is.apple.com \
+  --host=<pg-host> \
   --port=5301 \
-  --username=sgsas_1 \
-  --dbname=sgsas_1_dev \
-  --schema=sgsas_1_prod_v2 \
+  --username=<db-user> \
+  --dbname=<db-name> \
+  --schema=<schema-name> \
   --format=custom \
   --no-owner \
   --no-acl \
-  --file=/Users/admin/Downloads/sgsas_1_prod_v2_20261214.dump
+  --file=/Users/admin/Downloads/<schema-name>_20261214.dump
 unset PGPASSWORD
 ```
 
-- `--schema=sgsas_1_prod_v2`：只导出这一个 schema
+- `--schema=<schema-name>`：只导出这一个 schema
 - `--format=custom`：压缩的自定义格式，用 `pg_restore` 导入
 - `--no-owner --no-acl`：不记录原库角色和权限，另一台电脑用本地用户即可导入
 
 导出后先看文件大小，再列出 dump 里有什么：
 
 ```bash
-ls -lh /Users/admin/Downloads/sgsas_1_prod_v2_20261214.dump
+ls -lh /Users/admin/Downloads/<schema-name>_20261214.dump
 /Applications/Postgres.app/Contents/Versions/15/bin/pg_restore \
-  -l /Users/admin/Downloads/sgsas_1_prod_v2_20261214.dump
+  -l /Users/admin/Downloads/<schema-name>_20261214.dump
 ```
 
 `pg_restore -l` 只是打印这份备份的目录，不会写入数据库。目录里每一张表通常有两行：
@@ -49,7 +49,7 @@ ls -lh /Users/admin/Downloads/sgsas_1_prod_v2_20261214.dump
 - `TABLE`：建表语句，只有结构
 - `TABLE DATA`：表里的数据行
 
-两行都在，说明结构和数据都导出了。所有名字都应该带 `sgsas_1_prod_v2.`，不应出现 `insight`、`serin`、`public`。确认后把 dump 文件拷到另一台电脑。
+两行都在，说明结构和数据都导出了。所有名字都应该带 `<schema-name>.`，不应出现 `other_a`、`other_b`、`public`。确认后把 dump 文件拷到另一台电脑。
 
 ## 另一台 Mac 安装 PostgreSQL 15
 
@@ -63,7 +63,7 @@ ls -lh /Users/admin/Downloads/sgsas_1_prod_v2_20261214.dump
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-安装结束后，Apple 芯片上 `brew` 在 `/opt/homebrew/bin`，默认不在 PATH 里，直接敲 `brew` 会提示找不到命令。把下面这行写进 `~/.zprofile`，macOS 新开的终端是登录 shell，会读这个文件。第一行只是补一个空行，避免粘到文件最后一行上。最后一行立刻在当前终端生效，不用等新开窗口：
+安装结束后，M 系列芯片上 `brew` 在 `/opt/homebrew/bin`，默认不在 PATH 里，直接敲 `brew` 会提示找不到命令。把下面这行写进 `~/.zprofile`，macOS 新开的终端是登录 shell，会读这个文件。第一行只是补一个空行，避免粘到文件最后一行上。最后一行立刻在当前终端生效，不用等新开窗口：
 
 ```bash
 echo >> ~/.zprofile
@@ -81,7 +81,7 @@ source ~/.zshrc
 psql --version
 ```
 
-`postgresql@15` 不会自动进入 PATH，所以上面把 `$(brew --prefix postgresql@15)/bin` 写进 `~/.zshrc`。Apple 芯片上这个目录一般是 `/opt/homebrew/opt/postgresql@15/bin`。`psql --version` 应显示 15.x，服务监听 `5432`。本机连接默认信任当前 macOS 用户，密码为空，数据库超级用户就是这个 macOS 用户名。
+`postgresql@15` 不会自动进入 PATH，所以上面把 `$(brew --prefix postgresql@15)/bin` 写进 `~/.zshrc`。M 系列芯片上这个目录一般是 `/opt/homebrew/opt/postgresql@15/bin`。`psql --version` 应显示 15.x，服务监听 `5432`。本机连接默认信任当前 macOS 用户，密码为空，数据库超级用户就是这个 macOS 用户名。
 
 #### 为什么 PATH 写在 ~/.zshrc
 
@@ -130,25 +130,25 @@ echo /Applications/Postgres.app/Contents/Versions/15/bin | sudo tee /etc/paths.d
 把 dump 拷到那台电脑后（路径按实际修改）：
 
 ```bash
-createdb sgsas_1_dev
+createdb <db-name>
 pg_restore \
-  --dbname=sgsas_1_dev \
+  --dbname=<db-name> \
   --no-owner \
   --no-acl \
-  /Users/admin/Downloads/sgsas_1_prod_v2_20261214.dump
+  /Users/admin/Downloads/<schema-name>_20261214.dump
 ```
 
 确认导入：
 
 ```bash
-psql -d sgsas_1_dev -c "\dt sgsas_1_prod_v2.*"
+psql -d <db-name> -c "\dt <schema-name>.*"
 ```
 
 应看到约 179 张表。
 
-应用数据源改为本机，schema 仍用 `sgsas_1_prod_v2`：
+应用数据源改为本机，schema 仍用 `<schema-name>`：
 
-`jdbc:postgresql://localhost:5432/sgsas_1_dev?currentSchema=sgsas_1_prod_v2&stringtype=unspecified`
+`jdbc:postgresql://localhost:5432/<db-name>?currentSchema=<schema-name>&stringtype=unspecified`
 
 用户用当前 macOS 用户。两种安装方式都是本机信任、密码为空。导入命令在 PATH 配好之后相同。
 
