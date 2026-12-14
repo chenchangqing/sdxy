@@ -26,6 +26,7 @@
         * [Build an Agentic RAG System](pages/langgraph/build_an_agentic_rag_system.md)
 * Apple
     * [数据库迁移](pages/apple/db.md)
+    * [Gitbook](pages/apple/gitbook.md)
 * Python
     * [Mac下配置Python](pages/python/config_python.md)
     * [基础类型](pages/python/basic_types.md)
