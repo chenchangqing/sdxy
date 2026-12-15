@@ -27,6 +27,14 @@
 * Apple
     * [数据库迁移](pages/apple/db.md)
     * [Gitbook](pages/apple/gitbook.md)
+    * [SGJeecgBoot2](pages/apple/sgjeecgboot2.md)
+    * [SGJeecgBoot2 本机环境](pages/apple/sgjeecgboot2-env.md)
+    * [SGJeecgBoot2 构建失败](pages/apple/sgjeecgboot2-maven.md)
+    * [SGJeecgBoot2 Lombok 编译失败](pages/apple/sgjeecgboot2-lombok.md)
+    * [SGJeecgBoot2 service-trace 解析失败](pages/apple/sgjeecgboot2-service-trace.md)
+    * [SGJeecgBoot2 调试项目不是合法 Java 项目](pages/apple/sgjeecgboot2-debug-project.md)
+    * [SGJeecgBoot2 启动缺少 json-simple](pages/apple/sgjeecgboot2-json-simple.md)
+    * [SGJeecgBoot2 本机角色 postgres 不存在](pages/apple/sgjeecgboot2-local-role.md)
 * Python
     * [Mac下配置Python](pages/python/config_python.md)
     * [基础类型](pages/python/basic_types.md)
