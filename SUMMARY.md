@@ -37,6 +37,7 @@
     * [SGJeecgBoot2 本机角色 postgres 不存在](pages/apple/sgjeecgboot2-local-role.md)
 * Python
     * [Mac下配置Python](pages/python/config_python.md)
+    * [Mac下安装uv](pages/python/install_uv.md)
     * [基础类型](pages/python/basic_types.md)
     * [操作符](pages/python/operator.md)
     * [控制语句](pages/python/control.md)

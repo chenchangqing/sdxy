@@ -1,6 +1,48 @@
 # Mac下配置Python
 
 * 24.8.24 created
+* 26.12.15 补充：当前 Mac 用 Homebrew 安装 Python
+
+## 当前 Mac 的情况
+
+这台 Mac（macOS 27，Apple Silicon）没有自带能用来开发的 Python：
+
+- `/usr/bin/python3` 是 Command Line Tools 附带的 Python 3.9.6
+- 命令 `python` 不存在
+- 课程项目要求 Python ≥ 3.12（见 `pyproject.toml` 的 `requires-python`）
+- Homebrew 已安装在 `/opt/homebrew/bin/brew`
+
+开发环境用 Homebrew 安装的 Python 3。
+
+## 用 Homebrew 安装 Python
+
+1、安装当前的 Python 3：
+
+```bash
+brew install python
+```
+
+2、确认用的是 Homebrew 的版本：
+
+```bash
+/opt/homebrew/bin/python3 --version
+which python3
+```
+
+`which python3` 应指向 `/opt/homebrew/bin/python3`。
+
+3、如果 `which python3` 仍是 `/usr/bin/python3`，把 Homebrew 放到 PATH 前面，然后重开终端：
+
+```bash
+echo 'export PATH="/opt/homebrew/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
+```
+
+4、Homebrew 提供的命令是 `python3`。需要 `python` 命令时：
+
+```bash
+ln -sf /opt/homebrew/bin/python3 /opt/homebrew/bin/python
+```
 
 ## 安装anaconda
 
