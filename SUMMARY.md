@@ -26,6 +26,9 @@
         * [Build an Agentic RAG System](pages/langgraph/build_an_agentic_rag_system.md)
     * MCP
         * [MCP Foundations](pages/mcp/mcp_foundations.md)
+        * [Deep Agents Code](pages/mcp/deep_agents_code.md)
+        * [Server, client and host](pages/mcp/server_client_and_host.md)
+        * [Building MCP Servers and Clients with LangChain](pages/mcp/building_mcp_servers_and_clients_with_langchain.md)
 * Apple
     * [数据库迁移](pages/apple/db.md)
     * [Gitbook](pages/apple/gitbook.md)

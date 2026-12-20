@@ -12,6 +12,7 @@
 * [langchain-ai/mcpdoc](https://github.com/langchain-ai/mcpdoc)
 * [Use docs programmatically](https://docs.langchain.com/use-these-docs)
 * [Chat LangChain](https://chat.langchain.com)
+* [LangChain MCP](https://docs.langchain.com/oss/python/langchain/mcp)
 
 ## Protocol Gist（协议核心交互流程）
 

@@ -4,6 +4,10 @@
 
 这台 Mac 是 Apple Silicon。下面用官方安装脚本把 `uv` 装到 `~/.local/bin`，再让当前 zsh 找得到它。
 
+## Resources 
+
+* [Installing uv](https://docs.astral.sh/uv/getting-started/installation/)
+
 ## 安装
 
 在终端执行：
