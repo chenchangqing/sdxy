@@ -1,4 +1,4 @@
-# Deploying Our MCP Server to the Cloud whth FastMCP Gateway
+# Deploying Our MCP Server to the Cloud with FastMCP Gateway
 
 ## Resources
 
@@ -55,7 +55,7 @@ Hosted 表示 Gateway 自己托管这个 server：从 GitHub 构建、部署，�
 
 选好仓库后进入 **Deploy Your Server** 页。顶部步骤是 Connect → Select → Deploy。当前是第三步，仓库和分支显示在表单上方。
 
-<img src="images/mcp_05.png" width=80%/>
+![](images/mcp_05.png)
 
 图中这次填写的是：
 
