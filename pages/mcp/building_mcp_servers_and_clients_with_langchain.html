@@ -471,7 +471,20 @@
             
         </li>
     
-        <li class="chapter " data-level="1.1.4.2" data-path="deep_agents_code.html">
+        <li class="chapter " data-level="1.1.4.2" data-path="mcp_inspector.html">
+            
+                <a href="mcp_inspector.html">
+            
+                    
+                    MCP Inspector
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.4.3" data-path="deep_agents_code.html">
             
                 <a href="deep_agents_code.html">
             
@@ -484,7 +497,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.1.4.3" data-path="server_client_and_host.html">
+        <li class="chapter " data-level="1.1.4.4" data-path="server_client_and_host.html">
             
                 <a href="server_client_and_host.html">
             
@@ -497,7 +510,7 @@
             
         </li>
     
-        <li class="chapter active" data-level="1.1.4.4" data-path="building_mcp_servers_and_clients_with_langchain.html">
+        <li class="chapter active" data-level="1.1.4.5" data-path="building_mcp_servers_and_clients_with_langchain.html">
             
                 <a href="building_mcp_servers_and_clients_with_langchain.html">
             
@@ -4149,11 +4162,1088 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <div id="anchor-navigation-ex-navbar"><i class="fa fa-navicon"></i><ul><li><span class="title-icon "></span><a href="#building-mcp-servers-and-clients-with-langchain"><b>1. </b>Building MCP Servers and Clients with LangChain</a></li><ul><li><span class="title-icon "></span><a href="#resources"><b>1.1. </b>Resources</a></li></ul></ul></div><a href="#building-mcp-servers-and-clients-with-langchain" id="anchorNavigationExGoTop"><i class="fa fa-arrow-up"></i></a><h1 id="building-mcp-servers-and-clients-with-langchain"><a name="building-mcp-servers-and-clients-with-langchain" class="anchor-navigation-ex-anchor" href="#building-mcp-servers-and-clients-with-langchain"><i class="fa fa-link" aria-hidden="true"></i></a>1. Building MCP Servers and Clients with LangChain</h1>
+                                <div id="anchor-navigation-ex-navbar"><i class="fa fa-navicon"></i><ul><li><span class="title-icon "></span><a href="#building-mcp-servers-and-clients-with-langchain"><b>1. </b>Building MCP Servers and Clients with LangChain</a></li><ul><li><span class="title-icon "></span><a href="#resources"><b>1.1. </b>Resources</a></li><li><span class="title-icon "></span><a href="#&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x5199;&#x51FA;-searchdocs-&#x548C;-readdoc"><b>1.2. </b>&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x5199;&#x51FA; search_docs &#x548C; read_doc</a></li><ul><li><span class="title-icon "></span><a href="#1-&#x9879;&#x76EE;&#x4F9D;&#x8D56;&#x6539;&#x6210;-mcp-&#x8BFE;&#x9700;&#x8981;&#x7684;&#x5305;"><b>1.2.1. </b>1. &#x9879;&#x76EE;&#x4F9D;&#x8D56;&#x6539;&#x6210; MCP &#x8BFE;&#x9700;&#x8981;&#x7684;&#x5305;</a></li><li><span class="title-icon "></span><a href="#2-docspy&#xFF1A;&#x5148;&#x52A0;&#x8F7D;&#xFF0C;&#x518D;&#x641C;&#x7D22;&#xFF0C;&#x518D;&#x6309;-url-&#x9605;&#x8BFB;"><b>1.2.2. </b>2. docs.py&#xFF1A;&#x5148;&#x52A0;&#x8F7D;&#xFF0C;&#x518D;&#x641C;&#x7D22;&#xFF0C;&#x518D;&#x6309; URL &#x9605;&#x8BFB;</a></li><li><span class="title-icon "></span><a href="#3-&#x7EC8;&#x7AEF;&#x91CC;&#x5148;&#x641C;-mcp-&#x8DEF;&#x5F84;&#xFF0C;&#x518D;&#x6253;&#x5F00;-overview"><b>1.2.3. </b>3. &#x7EC8;&#x7AEF;&#x91CC;&#x5148;&#x641C; MCP &#x8DEF;&#x5F84;&#xFF0C;&#x518D;&#x6253;&#x5F00; overview</a></li></ul><li><span class="title-icon "></span><a href="#&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x628A;&#x540C;&#x4E00;&#x5BF9;&#x51FD;&#x6570;&#x6CE8;&#x518C;&#x6210;-mydocs"><b>1.3. </b>&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x628A;&#x540C;&#x4E00;&#x5BF9;&#x51FD;&#x6570;&#x6CE8;&#x518C;&#x6210; mydocs</a></li><ul><li><span class="title-icon "></span><a href="#1-&#x4E24;&#x79CD;&#x6CE8;&#x518C;&#x5199;&#x6CD5;&#xFF0C;&#x5F53;&#x524D;&#x542F;&#x7528;&#x7684;&#x662F;-servertool"><b>1.3.1. </b>1. &#x4E24;&#x79CD;&#x6CE8;&#x518C;&#x5199;&#x6CD5;&#xFF0C;&#x5F53;&#x524D;&#x542F;&#x7528;&#x7684;&#x662F; server.tool</a></li><li><span class="title-icon "></span><a href="#2-&#x7528;-fastmcp-list-&#x6838;&#x5BF9;&#x5DE5;&#x5177;&#x540D;&#x548C;&#x8F93;&#x5165;&#x5B57;&#x6BB5;"><b>1.3.2. </b>2. &#x7528; fastmcp list &#x6838;&#x5BF9;&#x5DE5;&#x5177;&#x540D;&#x548C;&#x8F93;&#x5165;&#x5B57;&#x6BB5;</a></li><li><span class="title-icon "></span><a href="#3-&#x76F4;&#x63A5;&#x8FD0;&#x884C;-uv-run-docspy-&#x4F1A;&#x505C;&#x5728;-stdio-&#x7B49;&#x5F85;"><b>1.3.3. </b>3. &#x76F4;&#x63A5;&#x8FD0;&#x884C; uv run docs.py &#x4F1A;&#x505C;&#x5728; stdio &#x7B49;&#x5F85;</a></li><li><span class="title-icon "></span><a href="#4-&#x6253;&#x5F00;-banner-&#x540E;&#xFF0C;&#x80FD;&#x76F4;&#x63A5;&#x770B;&#x5230;&#x670D;&#x52A1;&#x540D;-mydocs"><b>1.3.4. </b>4. &#x6253;&#x5F00; banner &#x540E;&#xFF0C;&#x80FD;&#x76F4;&#x63A5;&#x770B;&#x5230;&#x670D;&#x52A1;&#x540D; mydocs</a></li><li><span class="title-icon "></span><a href="#5-&#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;"><b>1.3.5. </b>5. &#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;</a></li></ul><li><span class="title-icon "></span><a href="#&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x7528;-python-client-&#x6309;&#x56FA;&#x5B9A;&#x987A;&#x5E8F;&#x8C03;&#x7528;&#x5DE5;&#x5177;"><b>1.4. </b>&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x7528; Python client &#x6309;&#x56FA;&#x5B9A;&#x987A;&#x5E8F;&#x8C03;&#x7528;&#x5DE5;&#x5177;</a></li><ul><li><span class="title-icon "></span><a href="#1-clientserverfile-&#x4F1A;&#x628A;-docspy-&#x5F53;-stdio-&#x5B50;&#x8FDB;&#x7A0B;&#x62C9;&#x8D77;"><b>1.4.1. </b>1. Client(SERVER_FILE) &#x4F1A;&#x628A; docs.py &#x5F53; stdio &#x5B50;&#x8FDB;&#x7A0B;&#x62C9;&#x8D77;</a></li><li><span class="title-icon "></span><a href="#2-data-&#x62FF;&#x5230;&#x7684;&#x662F;&#x89E3;&#x5F00;&#x5305;&#x88C5;&#x540E;&#x7684;-python-&#x503C;"><b>1.4.2. </b>2. .data &#x62FF;&#x5230;&#x7684;&#x662F;&#x89E3;&#x5F00;&#x5305;&#x88C5;&#x540E;&#x7684; Python &#x503C;</a></li><li><span class="title-icon "></span><a href="#3-&#x7EC8;&#x7AEF;&#x5148;&#x6253;&#x51FA;-banner&#xFF0C;&#x518D;&#x5217;&#x51FA;&#x5DE5;&#x5177;&#x548C;-4-&#x4E2A;&#x5730;&#x5740;"><b>1.4.3. </b>3. &#x7EC8;&#x7AEF;&#x5148;&#x6253;&#x51FA; banner&#xFF0C;&#x518D;&#x5217;&#x51FA;&#x5DE5;&#x5177;&#x548C; 4 &#x4E2A;&#x5730;&#x5740;</a></li><li><span class="title-icon "></span><a href="#4-&#x8D34;&#x4E0A;-index-&#x5730;&#x5740;&#x540E;&#xFF0C;&#x8BFB;&#x5230;-overview&#xFF0C;&#x5E76;&#x80FD;&#x626B;&#x5230;&#x90A3;&#x53E5;-import"><b>1.4.4. </b>4. &#x8D34;&#x4E0A; /index &#x5730;&#x5740;&#x540E;&#xFF0C;&#x8BFB;&#x5230; overview&#xFF0C;&#x5E76;&#x80FD;&#x626B;&#x5230;&#x90A3;&#x53E5; import</a></li><li><span class="title-icon "></span><a href="#5-&#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;_1"><b>1.4.5. </b>5. &#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;</a></li></ul><li><span class="title-icon "></span><a href="#&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x8BA9;&#x6A21;&#x578B;&#x81EA;&#x5DF1;&#x9009;&#x5DE5;&#x5177;&#xFF0C;&#x5E76;&#x628A;-openai-&#x6362;&#x6210;-glm"><b>1.5. </b>&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x8BA9;&#x6A21;&#x578B;&#x81EA;&#x5DF1;&#x9009;&#x5DE5;&#x5177;&#xFF0C;&#x5E76;&#x628A; OpenAI &#x6362;&#x6210; GLM</a></li><ul><li><span class="title-icon "></span><a href="#1-mcpadapter-&#x628A;-docspy-&#x62C9;&#x8D77;&#x6765;&#xFF0C;&#x518D;&#x628A;-mcp-&#x5DE5;&#x5177;&#x8F6C;&#x6210;-langchain-&#x5DE5;&#x5177;"><b>1.5.1. </b>1. MCPAdapter &#x628A; docs.py &#x62C9;&#x8D77;&#x6765;&#xFF0C;&#x518D;&#x628A; MCP &#x5DE5;&#x5177;&#x8F6C;&#x6210; LangChain &#x5DE5;&#x5177;</a></li><li><span class="title-icon "></span><a href="#2-&#x6CE8;&#x91CA;-openai&#xFF0C;&#x6539;&#x7528;&#x667A;&#x8C31;&#x7684;-openai-&#x517C;&#x5BB9;&#x63A5;&#x53E3;"><b>1.5.2. </b>2. &#x6CE8;&#x91CA; OpenAI&#xFF0C;&#x6539;&#x7528;&#x667A;&#x8C31;&#x7684; OpenAI &#x517C;&#x5BB9;&#x63A5;&#x53E3;</a></li><li><span class="title-icon "></span><a href="#3-&#x8DD1;&#x8D77;&#x6765;&#x540E;&#xFF0C;&#x5148;&#x770B;&#x5230;-available&#xFF0C;&#x518D;&#x770B;&#x5230;&#x6A21;&#x578B;&#x81EA;&#x5DF1;&#x7684;-requested"><b>1.5.3. </b>3. &#x8DD1;&#x8D77;&#x6765;&#x540E;&#xFF0C;&#x5148;&#x770B;&#x5230; Available&#xFF0C;&#x518D;&#x770B;&#x5230;&#x6A21;&#x578B;&#x81EA;&#x5DF1;&#x7684; Requested</a></li><li><span class="title-icon "></span><a href="#4-&#x5E26;&#x7A7A;&#x683C;&#x7684;&#x67E5;&#x8BE2;&#x5BF9;&#x4E0D;&#x4E0A;-url&#xFF0C;&#x6A21;&#x578B;&#x540E;&#x6765;&#x6539;&#x641C;-mcp-&#x624D;&#x8BFB;&#x5230;&#x9875;&#x9762;"><b>1.5.4. </b>4. &#x5E26;&#x7A7A;&#x683C;&#x7684;&#x67E5;&#x8BE2;&#x5BF9;&#x4E0D;&#x4E0A; URL&#xFF0C;&#x6A21;&#x578B;&#x540E;&#x6765;&#x6539;&#x641C; MCP &#x624D;&#x8BFB;&#x5230;&#x9875;&#x9762;</a></li><li><span class="title-icon "></span><a href="#5-langsmith-&#x91CC;&#x80FD;&#x770B;&#x5230;&#xFF1A;&#x540C;&#x4E00;&#x4E2A;&#x56DE;&#x5408;&#x540C;&#x65F6;&#x8C03;&#x7528;&#x4E86;&#x4E24;&#x4E2A;-readdoc"><b>1.5.5. </b>5. LangSmith &#x91CC;&#x80FD;&#x770B;&#x5230;&#xFF1A;&#x540C;&#x4E00;&#x4E2A;&#x56DE;&#x5408;&#x540C;&#x65F6;&#x8C03;&#x7528;&#x4E86;&#x4E24;&#x4E2A; read_doc</a></li><li><span class="title-icon "></span><a href="#6-&#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;"><b>1.5.6. </b>6. &#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;</a></li></ul><li><span class="title-icon "></span><a href="#&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x8BA9;&#x540C;&#x4E00;&#x4E2A;-agent-&#x540C;&#x65F6;&#x62FF;&#x5230;&#x4E24;&#x4E2A;-server-&#x7684;&#x5DE5;&#x5177;"><b>1.6. </b>&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x8BA9;&#x540C;&#x4E00;&#x4E2A; agent &#x540C;&#x65F6;&#x62FF;&#x5230;&#x4E24;&#x4E2A; server &#x7684;&#x5DE5;&#x5177;</a></li><ul><li><span class="title-icon "></span><a href="#1-linkspy&#xFF1A;&#x4ECE;-url-&#x91CC;&#x53D6;&#x51FA;&#x4E3B;&#x673A;&#x540D;&#xFF0C;&#x4E0D;&#x53BB;&#x6293;&#x9875;&#x9762;"><b>1.6.1. </b>1. links.py&#xFF1A;&#x4ECE; URL &#x91CC;&#x53D6;&#x51FA;&#x4E3B;&#x673A;&#x540D;&#xFF0C;&#x4E0D;&#x53BB;&#x6293;&#x9875;&#x9762;</a></li><li><span class="title-icon "></span><a href="#2-clientgroup-&#x7ED9;&#x6BCF;&#x4E2A;-server-&#x4E00;&#x6761;&#x81EA;&#x5DF1;&#x7684;&#x8FDE;&#x63A5;&#xFF0C;&#x5DE5;&#x5177;&#x540D;&#x5E26;&#x4E0A;&#x5B57;&#x5178;&#x7684;&#x952E;"><b>1.6.2. </b>2. ClientGroup &#x7ED9;&#x6BCF;&#x4E2A; server &#x4E00;&#x6761;&#x81EA;&#x5DF1;&#x7684;&#x8FDE;&#x63A5;&#xFF0C;&#x5DE5;&#x5177;&#x540D;&#x5E26;&#x4E0A;&#x5B57;&#x5178;&#x7684;&#x952E;</a></li><li><span class="title-icon "></span><a href="#3-&#x7EC8;&#x7AEF;&#x91CC;&#x5148;&#x51FA;&#x73B0;&#x4E24;&#x5757;-banner&#xFF0C;&#x518D;&#x6253;&#x5370;&#x4E09;&#x4E2A;&#x5DE5;&#x5177;&#x540D;"><b>1.6.3. </b>3. &#x7EC8;&#x7AEF;&#x91CC;&#x5148;&#x51FA;&#x73B0;&#x4E24;&#x5757; banner&#xFF0C;&#x518D;&#x6253;&#x5370;&#x4E09;&#x4E2A;&#x5DE5;&#x5177;&#x540D;</a></li><li><span class="title-icon "></span><a href="#4-&#x6700;&#x7EC8;&#x56DE;&#x7B54;&#x540C;&#x65F6;&#x7ED9;&#x51FA;-overview-&#x5730;&#x5740;&#x548C;&#x4E3B;&#x673A;&#x540D;"><b>1.6.4. </b>4. &#x6700;&#x7EC8;&#x56DE;&#x7B54;&#x540C;&#x65F6;&#x7ED9;&#x51FA; overview &#x5730;&#x5740;&#x548C;&#x4E3B;&#x673A;&#x540D;</a></li><li><span class="title-icon "></span><a href="#5-&#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;_2"><b>1.6.5. </b>5. &#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;</a></li></ul><li><span class="title-icon "></span><a href="#&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;docs-&#x6539;&#x8D70;-http&#xFF0C;links-&#x7EE7;&#x7EED;&#x8D70;-stdio"><b>1.7. </b>&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;docs &#x6539;&#x8D70; HTTP&#xFF0C;links &#x7EE7;&#x7EED;&#x8D70; stdio</a></li><ul><li><span class="title-icon "></span><a href="#1-&#x5148;&#x5355;&#x72EC;&#x628A;-docspy-&#x7528;-http-&#x8DD1;&#x5728;-8000"><b>1.7.1. </b>1. &#x5148;&#x5355;&#x72EC;&#x628A; docs.py &#x7528; HTTP &#x8DD1;&#x5728; 8000</a></li><li><span class="title-icon "></span><a href="#2-06mixedpy&#xFF1A;guide-&#x6539;&#x6210;-url&#xFF0C;links-&#x4ECD;&#x662F;&#x6587;&#x4EF6;"><b>1.7.2. </b>2. 06_mixed.py&#xFF1A;guide &#x6539;&#x6210; URL&#xFF0C;links &#x4ECD;&#x662F;&#x6587;&#x4EF6;</a></li><li><span class="title-icon "></span><a href="#3-&#x7EC8;&#x7AEF;&#x91CC;&#x53EA;&#x5269;-links-&#x7684;-banner&#xFF0C;&#x4E09;&#x4E2A;&#x5DE5;&#x5177;&#x540D;&#x8FD8;&#x5728;"><b>1.7.3. </b>3. &#x7EC8;&#x7AEF;&#x91CC;&#x53EA;&#x5269; links &#x7684; banner&#xFF0C;&#x4E09;&#x4E2A;&#x5DE5;&#x5177;&#x540D;&#x8FD8;&#x5728;</a></li><li><span class="title-icon "></span><a href="#4-&#x6A21;&#x578B;&#x8BF7;&#x6C42;&#x88AB;-429-&#x6321;&#x4F4F;&#xFF0C;&#x8FD8;&#x6CA1;&#x8D70;&#x5230;&#x5DE5;&#x5177;&#x8C03;&#x7528;"><b>1.7.4. </b>4. &#x6A21;&#x578B;&#x8BF7;&#x6C42;&#x88AB; 429 &#x6321;&#x4F4F;&#xFF0C;&#x8FD8;&#x6CA1;&#x8D70;&#x5230;&#x5DE5;&#x5177;&#x8C03;&#x7528;</a></li><li><span class="title-icon "></span><a href="#5-&#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;_3"><b>1.7.5. </b>5. &#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;</a></li></ul><li><span class="title-icon "></span><a href="#&#x5DE5;&#x7A0B;&#x4EE3;&#x7801;"><b>1.8. </b>&#x5DE5;&#x7A0B;&#x4EE3;&#x7801;</a></li></ul></ul></div><a href="#building-mcp-servers-and-clients-with-langchain" id="anchorNavigationExGoTop"><i class="fa fa-arrow-up"></i></a><h1 id="building-mcp-servers-and-clients-with-langchain"><a name="building-mcp-servers-and-clients-with-langchain" class="anchor-navigation-ex-anchor" href="#building-mcp-servers-and-clients-with-langchain"><i class="fa fa-link" aria-hidden="true"></i></a>1. Building MCP Servers and Clients with LangChain</h1>
 <h2 id="resources"><a name="resources" class="anchor-navigation-ex-anchor" href="#resources"><i class="fa fa-link" aria-hidden="true"></i></a>1.1. Resources</h2>
 <ul>
+<li><a href="https://gitee.com/learnany/langchain.git" target="_blank">Gitee &#x4ED3;&#x5E93; <code>learnany/langchain</code></a></li>
+<li><a href="https://gitee.com/learnany/langchain/tree/project/mcp-hands-on" target="_blank">Gitee &#x5206;&#x652F; <code>project/mcp-hands-on</code></a></li>
 <li><a href="https://github.com/emarco177/langchain-course/blob/project/mcp-hands-on/hands_on/README.md#L7-L13" target="_blank">Hands-on MCP with LangChain</a></li>
+<li><a href="https://docs.langchain.com/llms-full.txt" target="_blank">LangChain documentaion export(llm-full.txt)</a></li>
+<li><a href="https://github.com/emarco177/langchain-course/blob/project/mcp-hands-on/lesson02_starter/docs.py" target="_blank">Start code (docs.py) on Github</a></li>
+<li><a href="https://github.com/emarco177/langchain-course/blob/project/mcp-hands-on/lesson02_solution/docs.py" target="_blank">Python functions solution (docs.py) on Github</a></li>
+<li><a href="https://gofastmcp.com/docs/servers/tools" target="_blank">Fast MCP guide to tool decorators</a></li>
+<li><a href="https://github.com/emarco177/langchain-course/blob/project/mcp-hands-on/hands_on/docs.py" target="_blank">Complete hands-on docs.py on Github</a></li>
+<li><a href="https://gofastmcp.com/docs/cli/overview" target="_blank">FastMCP CLI</a></li>
+<li><a href="https://gofastmcp.com/docs/clients/client" target="_blank">FastMCP guide to the Python client and conections</a></li>
+<li><a href="https://gofastmcp.com/docs/clients/tools" target="_blank">FastMCP guide to listing and calling tools</a></li>
+<li><a href="https://github.com/emarco177/langchain-course/blob/project/mcp-hands-on/hands_on/03_client.py" target="_blank">Python client solution (03_client.py) on Github</a></li>
+<li><a href="https://github.com/emarco177/langchain-course/blob/project/mcp-hands-on/hands_on/04_agent.py" target="_blank">Agent solution (04_agent.py) on Github</a></li>
+<li><a href="https://github.com/emarco177/langchain-course/blob/project/mcp-hands-on/hands_on/05_agent_multi_client.py" target="_blank">Two-server agent (05_agent_multi_client.py) on Github</a></li>
+<li><a href="https://github.com/emarco177/langchain-course/blob/project/mcp-hands-on/hands_on/links.py" target="_blank">Second server (links.py) on Github</a></li>
+<li><a href="https://github.com/emarco177/langchain-course/blob/project/mcp-hands-on/hands_on/06_mixed.py" target="_blank">Mixed transports (06_mixed.py) on Github</a></li>
+<li><a href="https://gofastmcp.com/clients/client-groups" target="_blank">FastMCP ClientGroup</a></li>
+<li><a href="https://gofastmcp.com/docs/deployment/http" target="_blank">FastMCP HTTP deployment</a></li>
+<li><a href="https://docs.langchain.com/oss/python/langchain/mcp/connections#independent-connections-with-clientgroup" target="_blank">Independent connections with ClientGroup</a></li>
+<li><a href="https://docs.langchain.com/oss/python/langchain/mcp/tools#use-mcp-tools-in-an-agent" target="_blank">Use MCP tools in an agent</a></li>
+<li><a href="https://docs.bigmodel.cn/cn/guide/develop/openai/introduction" target="_blank">&#x667A;&#x8C31; OpenAI API &#x517C;&#x5BB9;</a></li>
+<li><a href="deep_agents_code.html">Deep Agents Code</a></li>
+<li><a href="mcp_inspector.html">MCP Inspector</a></li>
 </ul>
+<h2 id="&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x5199;&#x51FA;-searchdocs-&#x548C;-readdoc"><a name="&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x5199;&#x51FA;-searchdocs-&#x548C;-readdoc" class="anchor-navigation-ex-anchor" href="#&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x5199;&#x51FA;-searchdocs-&#x548C;-readdoc"><i class="fa fa-link" aria-hidden="true"></i></a>1.2. &#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x5199;&#x51FA; search_docs &#x548C; read_doc</h2>
+<p>&#x5DE5;&#x4F5C;&#x76EE;&#x5F55;&#x662F; <code>/Users/admin/Codes/langchain</code>&#xFF0C;&#x5206;&#x652F;&#x662F; <code>project/mcp-hands-on</code>&#x3002;&#x8FD9;&#x4E00;&#x6B65;&#x5BF9;&#x5E94;&#x8BFE;&#x7A0B;&#x8DEF;&#x7EBF;&#x91CC;&#x7684; <strong>Python tools</strong>&#xFF1A;&#x5148;&#x628A;&#x6587;&#x6863;&#x68C0;&#x7D22;&#x505A;&#x6210;&#x5F53;&#x524D;&#x8FDB;&#x7A0B;&#x91CC;&#x7684;&#x666E;&#x901A;&#x51FD;&#x6570;&#x3002;&#x540E;&#x9762;&#x518D;&#x628A;&#x540C;&#x4E00;&#x5BF9;&#x51FD;&#x6570;&#x6CE8;&#x518C;&#x6210; MCP server&#x3002;&#x89D2;&#x8272;&#x62C6;&#x5206;&#x89C1; <a href="server_client_and_host.html">Server, client and host</a>&#x3002;</p>
+<p>&#x8FD9;&#x6B21;&#x6539;&#x4E86;&#x56DB;&#x4EFD;&#x6587;&#x4EF6;&#xFF1A;</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">&#x6587;&#x4EF6;</th>
+<th style="text-align:left">&#x6539;&#x52A8;</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>pyproject.toml</code> / <code>uv.lock</code></td>
+<td style="text-align:left">&#x9879;&#x76EE;&#x6539;&#x6210; <code>mcp-lessons</code>&#xFF0C;&#x4F9D;&#x8D56;&#x6362;&#x6210;&#x8FD9;&#x8282;&#x8BFE;&#x8981;&#x7528;&#x7684;&#x5305;</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>.gitignore</code></td>
+<td style="text-align:left">&#x5FFD;&#x7565;&#x672C;&#x5730;&#x7F13;&#x5B58; <code>llms-full.txt</code>&#x3001;<code>.mcp.json</code>&#x3001;<code>page.txt</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>docs.py</code></td>
+<td style="text-align:left">&#x4FDD;&#x7559;&#x52A0;&#x8F7D;&#x5668;&#xFF0C;&#x65B0;&#x589E; <code>search_docs</code>&#x3001;<code>read_doc</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="1-&#x9879;&#x76EE;&#x4F9D;&#x8D56;&#x6539;&#x6210;-mcp-&#x8BFE;&#x9700;&#x8981;&#x7684;&#x5305;"><a name="1-&#x9879;&#x76EE;&#x4F9D;&#x8D56;&#x6539;&#x6210;-mcp-&#x8BFE;&#x9700;&#x8981;&#x7684;&#x5305;" class="anchor-navigation-ex-anchor" href="#1-&#x9879;&#x76EE;&#x4F9D;&#x8D56;&#x6539;&#x6210;-mcp-&#x8BFE;&#x9700;&#x8981;&#x7684;&#x5305;"><i class="fa fa-link" aria-hidden="true"></i></a>1.2.1. 1. &#x9879;&#x76EE;&#x4F9D;&#x8D56;&#x6539;&#x6210; MCP &#x8BFE;&#x9700;&#x8981;&#x7684;&#x5305;</h3>
+<p>&#x5207;&#x5230;&#x65B0;&#x5206;&#x652F;&#x540E;&#xFF0C;&#x539F;&#x6765;&#x7684; <code>pyproject.toml</code> &#x8FD8;&#x662F; <code>langchain-demo</code>&#xFF0C;&#x4F9D;&#x8D56;&#x662F; <code>langchain</code>&#x3001;<code>langchain-ollama</code>&#x3001;<code>langchain-openai</code>&#x3002;&#x8FD9;&#x8282;&#x8BFE;&#x8981;&#x4E0B;&#x8F7D;&#x6587;&#x6863;&#x3001;&#x540E;&#x9762;&#x8FD8;&#x8981;&#x7528; FastMCP &#x548C; LangChain &#x7684; MCP &#x96C6;&#x6210;&#xFF0C;&#x6240;&#x4EE5;&#x6539;&#x6210;&#xFF1A;</p>
+<pre class="language-"><code class="lang-toml"><span class="token punctuation">[</span><span class="token table class-name">project</span><span class="token punctuation">]</span>
+<span class="token key property">name</span> <span class="token punctuation">=</span> <span class="token string">&quot;mcp-lessons&quot;</span>
+<span class="token key property">version</span> <span class="token punctuation">=</span> <span class="token string">&quot;0.1.0&quot;</span>
+<span class="token key property">description</span> <span class="token punctuation">=</span> <span class="token string">&quot;Connect MCP tools to LangChain agents and LangGraph graphs&quot;</span>
+<span class="token key property">readme</span> <span class="token punctuation">=</span> <span class="token string">&quot;README.md&quot;</span>
+<span class="token key property">requires-python</span> <span class="token punctuation">=</span> <span class="token string">&quot;&gt;=3.11&quot;</span>
+<span class="token key property">dependencies</span> <span class="token punctuation">=</span> <span class="token punctuation">[</span>
+    <span class="token string">&quot;fastmcp&gt;=4.2.0&quot;</span><span class="token punctuation">,</span>
+    <span class="token string">&quot;httpx&gt;=0.28.0&quot;</span><span class="token punctuation">,</span>
+    <span class="token string">&quot;langchain[mcp]&gt;=1.5.0&quot;</span><span class="token punctuation">,</span>
+    <span class="token string">&quot;langchain-openai&gt;=1.0.0&quot;</span><span class="token punctuation">,</span>
+    <span class="token string">&quot;langgraph&gt;=1.2.0&quot;</span><span class="token punctuation">,</span>
+    <span class="token string">&quot;langsmith&gt;=0.14.17&quot;</span><span class="token punctuation">,</span>
+    <span class="token string">&quot;python-dotenv&gt;=1.0.0&quot;</span><span class="token punctuation">,</span>
+<span class="token punctuation">]</span>
+</code></pre>
+<p><code>httpx</code> &#x7ED9; <code>docs.py</code> &#x4E0B;&#x8F7D; <code>llms-full.txt</code>&#x3002;<code>langchain[mcp]</code> &#x4F1A;&#x5E26;&#x4E0A; FastMCP&#xFF0C;&#x540E;&#x9762; <code>from langchain.mcp import MCPAdapter</code> &#x8D70;&#x7684;&#x5C31;&#x662F;&#x8FD9;&#x4E2A; extra&#x3002;<code>black</code>&#x3001;<code>isort</code> &#x632A;&#x5230; <code>dev</code> &#x4F9D;&#x8D56;&#x7EC4;&#x3002;Intel Mac &#x53E6;&#x5916;&#x52A0;&#x4E86;&#x4E00;&#x6761; <code>cryptography</code> &#x7EA6;&#x675F;&#xFF0C;&#x65B9;&#x4FBF;&#x88C5;&#x5230;&#x9884;&#x7F16;&#x8BD1; wheel&#x3002;</p>
+<p>&#x5207;&#x51FA;&#x5206;&#x652F;&#x540E;&#x5148;&#x6267;&#x884C;&#x4E86; <code>uv sync --locked</code>&#x3002;&#x5F53;&#x65F6; <code>pyproject.toml</code> &#x5DF2;&#x662F; <code>requires-python = &quot;&gt;=3.12&quot;</code>&#xFF0C;<code>uv.lock</code> &#x4ECD;&#x5199;&#x7740; <code>&gt;=3.11</code>&#xFF0C;uv &#x76F4;&#x63A5;&#x9000;&#x51FA;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">admin@Admins-MacBook-Pro langchain % uv sync --locked
+Using CPython 3.12.16
+Creating virtual environment at: .venv
+Resolved 56 packages in 1.38s
+error: The lockfile at `uv.lock` needs to be updated, but `--locked` was provided.
+  cause: Python requirement changed from `&gt;=3.11` to `&gt;=3.12`
+
+hint: To update the lockfile, run `uv lock`.
+</code></pre>
+<p><code>--locked</code> &#x7684;&#x610F;&#x601D;&#x662F;&#xFF1A;&#x6309;&#x73B0;&#x6709;&#x9501;&#x6587;&#x4EF6;&#x5B89;&#x88C5;&#xFF1B;&#x9501;&#x6587;&#x4EF6;&#x8FC7;&#x671F;&#x5C31;&#x5931;&#x8D25;&#xFF0C;&#x4E0D;&#x81EA;&#x52A8;&#x6539;&#x3002;&#x4F9D;&#x8D56;&#x6539;&#x6210;&#x4E0A;&#x9762;&#x8FD9;&#x5957; MCP &#x8BFE;&#x914D;&#x7F6E;&#x3001;&#x5E76;&#x66F4;&#x65B0; <code>uv.lock</code> &#x4E4B;&#x540E;&#xFF0C;&#x518D;&#x6B21; <code>uv sync --locked</code> &#x6210;&#x529F;&#xFF0C;&#x88C5;&#x4E0A;&#x4E86; <code>fastmcp</code>&#x3001;<code>httpx</code>&#x3001;<code>langchain==1.5.2</code>&#x3001;<code>mcp==2.3.0</code> &#x7B49; 96 &#x4E2A;&#x5305;&#x3002;&#x672C;&#x673A;&#x89E3;&#x91CA;&#x5668;&#x662F; CPython 3.12.16&#xFF0C;<code>.python-version</code> &#x4E5F;&#x662F; <code>3.12</code>&#x3002;</p>
+<p><code>.gitignore</code> &#x672B;&#x5C3E;&#x8865;&#x4E86;&#xFF1A;</p>
+<pre class="language-"><code class="lang-ignore"><span class="token comment"># mcp</span>
+
+<span class="token entry string">.mcp.json</span>
+<span class="token entry string">llms-full.txt</span>
+<span class="token entry string">page.txt</span>
+</code></pre>
+<p><code>llms-full.txt</code> &#x662F;&#x7B2C;&#x4E00;&#x6B21;&#x8FD0;&#x884C;&#x65F6;&#x4E0B;&#x8F7D;&#x7684;&#x6587;&#x6863;&#x5BFC;&#x51FA;&#xFF0C;&#x5927;&#x7EA6; 19.6 MB&#xFF0C;&#x4E0D;&#x8FDB;&#x4ED3;&#x5E93;&#x3002;&#x8981;&#x5237;&#x65B0;&#x7F13;&#x5B58;&#x65F6;&#xFF0C;&#x505C;&#x6389;&#x8FDB;&#x7A0B;&#xFF0C;&#x5220;&#x6389;&#x8FD9;&#x4E2A;&#x6587;&#x4EF6;&#xFF0C;&#x518D;&#x8DD1;&#x4E00;&#x6B21;&#x5373;&#x53EF;&#x3002;</p>
+<h3 id="2-docspy&#xFF1A;&#x5148;&#x52A0;&#x8F7D;&#xFF0C;&#x518D;&#x641C;&#x7D22;&#xFF0C;&#x518D;&#x6309;-url-&#x9605;&#x8BFB;"><a name="2-docspy&#xFF1A;&#x5148;&#x52A0;&#x8F7D;&#xFF0C;&#x518D;&#x641C;&#x7D22;&#xFF0C;&#x518D;&#x6309;-url-&#x9605;&#x8BFB;" class="anchor-navigation-ex-anchor" href="#2-docspy&#xFF1A;&#x5148;&#x52A0;&#x8F7D;&#xFF0C;&#x518D;&#x641C;&#x7D22;&#xFF0C;&#x518D;&#x6309;-url-&#x9605;&#x8BFB;"><i class="fa fa-link" aria-hidden="true"></i></a>1.2.2. 2. docs.py&#xFF1A;&#x5148;&#x52A0;&#x8F7D;&#xFF0C;&#x518D;&#x641C;&#x7D22;&#xFF0C;&#x518D;&#x6309; URL &#x9605;&#x8BFB;</h3>
+<p>&#x8D77;&#x59CB;&#x4EE3;&#x7801;&#x53EA;&#x8D1F;&#x8D23;&#x628A; LangChain &#x7684; Markdown &#x5BFC;&#x51FA;&#x6536;&#x6210;&#x5B57;&#x5178;&#x3002;&#x5BFC;&#x51FA;&#x91CC;&#x6BCF;&#x4E00;&#x9875;&#x90FD;&#x662F;&#x8FD9;&#x79CD;&#x683C;&#x5F0F;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text"># Model Context Protocol (MCP)
+Source: https://docs.langchain.com/oss/python/langchain/mcp/index
+
+Connect LangChain agents to MCP servers with MCPAdapter.
+</code></pre>
+<p><code>load_docs()</code> &#x7528;&#x6B63;&#x5219;&#x6309; <code>\n# &#x6807;&#x9898;\nSource:</code> &#x5207;&#x5F00;&#xFF0C;&#x5B57;&#x5178;&#x7684;&#x952E;&#x662F; <code>Source:</code> &#x540E;&#x9762;&#x7684; URL&#xFF0C;&#x503C;&#x662F;&#x8BE5;&#x9875;&#x6B63;&#x6587;&#x3002;&#x672C;&#x5730;&#x5DF2;&#x6709; <code>llms-full.txt</code> &#x5C31;&#x76F4;&#x63A5;&#x8BFB;&#x7F13;&#x5B58;&#xFF1B;&#x6CA1;&#x6709;&#x624D;&#x7528; <code>httpx.get</code> &#x4E0B;&#x8F7D;&#xFF0C;&#x6210;&#x529F;&#x540E;&#x518D;&#x5199;&#x5165;&#x7F13;&#x5B58;&#x3002;&#x8FD9;&#x6B21;&#x5BFC;&#x51FA;&#x4E00;&#x5171;&#x5207;&#x51FA; <strong>1909</strong> &#x9875;&#x3002;</p>
+<p>&#x6A21;&#x5757;&#x5E95;&#x90E8;&#x6267;&#x884C; <code>docs = load_docs()</code>&#xFF0C;&#x6240;&#x4EE5; <code>import docs</code> &#x65F6;&#x6587;&#x6863;&#x5C31;&#x5DF2;&#x7ECF;&#x5728;&#x5185;&#x5B58;&#x91CC;&#x3002;</p>
+<p>&#x5728;&#x52A0;&#x8F7D;&#x5668;&#x4E0B;&#x9762;&#x8865;&#x4E86;&#x4E24;&#x4E2A;&#x51FD;&#x6570;&#xFF0C;&#x548C;&#x8BFE;&#x7A0B; solution &#x4E00;&#x81F4;&#xFF1A;</p>
+<pre class="language-"><code class="lang-python"><span class="token keyword">def</span> <span class="token function">search_docs</span><span class="token punctuation">(</span>query<span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">list</span><span class="token punctuation">[</span><span class="token builtin">str</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
+    <span class="token triple-quoted-string string">&quot;&quot;&quot;Find URLs by keyword or path, such as &apos;python/langchain/mcp&apos;.&quot;&quot;&quot;</span>
+    <span class="token keyword">return</span> <span class="token punctuation">[</span>url <span class="token keyword">for</span> url <span class="token keyword">in</span> docs <span class="token keyword">if</span> query<span class="token punctuation">.</span>lower<span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword">in</span> url<span class="token punctuation">.</span>lower<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">]</span>
+
+
+<span class="token keyword">def</span> <span class="token function">read_doc</span><span class="token punctuation">(</span>url<span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">str</span><span class="token punctuation">:</span>
+    <span class="token triple-quoted-string string">&quot;&quot;&quot;Read a page using an exact URL returned by search_docs.&quot;&quot;&quot;</span>
+    <span class="token keyword">return</span> docs<span class="token punctuation">.</span>get<span class="token punctuation">(</span>url<span class="token punctuation">,</span> <span class="token string">&quot;Page not found.&quot;</span><span class="token punctuation">)</span>
+</code></pre>
+<p>&#x4E24;&#x4E2A;&#x51FD;&#x6570;&#x5206;&#x5DE5;&#x4E0D;&#x540C;&#xFF1A;</p>
+<ul>
+<li><code>search_docs(query)</code> &#x53EA;&#x770B; URL&#xFF0C;&#x505A;&#x5FFD;&#x7565;&#x5927;&#x5C0F;&#x5199;&#x7684;&#x5B50;&#x4E32;&#x5339;&#x914D;&#xFF0C;&#x8FD4;&#x56DE;&#x5730;&#x5740;&#x5217;&#x8868;&#x3002;&#x67E5;&#x8BE2;&#x8BCD;&#x5199;&#x6210; <code>python/langchain/mcp</code> &#x8FD9;&#x79CD;&#x8DEF;&#x5F84;&#x7247;&#x6BB5;&#xFF0C;&#x7ED3;&#x679C;&#x4F1A;&#x6BD4;&#x8F83;&#x96C6;&#x4E2D;&#x3002;&#x7A7A;&#x5B57;&#x7B26;&#x4E32;&#x4F1A;&#x5339;&#x914D;&#x5168;&#x90E8;&#x5730;&#x5740;&#x3002;</li>
+<li><code>read_doc(url)</code> &#x7528;&#x8C03;&#x7528;&#x65B9;&#x7ED9;&#x51FA;&#x7684;<strong>&#x5B8C;&#x6574; URL</strong> &#x53BB;&#x5B57;&#x5178;&#x91CC;&#x53D6;&#x6B63;&#x6587;&#x3002;&#x5B83;&#x8BFB;&#x7684;&#x662F;&#x5DF2;&#x7ECF;&#x7F13;&#x5B58;&#x7684; Markdown&#xFF0C;&#x4E0D;&#x4F1A;&#x6309;&#x8FD9;&#x4E2A; URL &#x518D;&#x53BB;&#x7F51;&#x4E0A;&#x6293;&#x9875;&#x9762;&#x3002;&#x5730;&#x5740;&#x5BF9;&#x4E0D;&#x4E0A;&#x65F6;&#x8FD4;&#x56DE; <code>&quot;Page not found.&quot;</code>&#x3002;</li>
+</ul>
+<p>&#x5148;&#x641C;&#x518D;&#x8BFB;&#xFF0C;&#x662F;&#x4E3A;&#x4E86;&#x8BA9;&#x540E;&#x9762;&#x7684; Agent &#x5148;&#x62FF;&#x5230;&#x77ED;&#x5217;&#x8868;&#xFF0C;&#x518D;&#x6309;&#x9700;&#x6253;&#x5F00;&#x67D0;&#x4E00;&#x9875;&#xFF0C;&#x907F;&#x514D;&#x4E00;&#x6B21;&#x628A;&#x6574;&#x5E93;&#x6587;&#x6863;&#x585E;&#x8FDB;&#x4E0A;&#x4E0B;&#x6587;&#x3002;</p>
+<p>&#x76F4;&#x63A5;&#x8DD1;&#x811A;&#x672C;&#x65F6;&#xFF0C;&#x8FDB;&#x7A0B;&#x53EA;&#x505A;&#x52A0;&#x8F7D;&#xFF0C;&#x6CA1;&#x6709;&#x6253;&#x5370;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">(langchain-demo) admin@Admins-MacBook-Pro langchain % /Users/admin/Codes/langchain/.venv/bin/python /Users/admin/Codes/langchain/docs.py
+</code></pre>
+<p>&#x7B2C;&#x4E00;&#x6B21;&#x8FD0;&#x884C;&#x4F1A;&#x4E0B;&#x8F7D;&#x5E76;&#x751F;&#x6210;&#x65C1;&#x8FB9;&#x7684; <code>llms-full.txt</code>&#x3002;&#x51FD;&#x6570;&#x8981;&#x5728;&#x89E3;&#x91CA;&#x5668;&#x91CC;&#x8C03;&#x7528;&#xFF0C;&#x624D;&#x80FD;&#x770B;&#x5230;&#x8FD4;&#x56DE;&#x503C;&#x3002;</p>
+<h3 id="3-&#x7EC8;&#x7AEF;&#x91CC;&#x5148;&#x641C;-mcp-&#x8DEF;&#x5F84;&#xFF0C;&#x518D;&#x6253;&#x5F00;-overview"><a name="3-&#x7EC8;&#x7AEF;&#x91CC;&#x5148;&#x641C;-mcp-&#x8DEF;&#x5F84;&#xFF0C;&#x518D;&#x6253;&#x5F00;-overview" class="anchor-navigation-ex-anchor" href="#3-&#x7EC8;&#x7AEF;&#x91CC;&#x5148;&#x641C;-mcp-&#x8DEF;&#x5F84;&#xFF0C;&#x518D;&#x6253;&#x5F00;-overview"><i class="fa fa-link" aria-hidden="true"></i></a>1.2.3. 3. &#x7EC8;&#x7AEF;&#x91CC;&#x5148;&#x641C; MCP &#x8DEF;&#x5F84;&#xFF0C;&#x518D;&#x6253;&#x5F00; overview</h3>
+<p>&#x6309;&#x8BFE;&#x7A0B; README&#xFF0C;&#x5728;&#x9879;&#x76EE;&#x76EE;&#x5F55;&#x6253;&#x5F00;&#x89E3;&#x91CA;&#x5668;&#xFF0C;&#x5BFC;&#x5165;&#x8FD9;&#x4E24;&#x4E2A;&#x51FD;&#x6570;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">(langchain-demo) admin@Admins-MacBook-Pro langchain % uv run python
+Python 3.12.16 (main, Dec 11 2026, 14:30:24) [Clang 23.1.3 ] on darwin
+Type &quot;help&quot;, &quot;copyright&quot;, &quot;credits&quot; or &quot;license&quot; for more information.
+&gt;&gt;&gt; from docs import search_docs, read_doc
+&gt;&gt;&gt; for url in search_docs(&quot;python/langchain/mcp&quot;):
+...     print(url)
+...
+https://docs.langchain.com/oss/python/langchain/mcp/auth
+https://docs.langchain.com/oss/python/langchain/mcp/connections
+https://docs.langchain.com/oss/python/langchain/mcp/index
+https://docs.langchain.com/oss/python/langchain/mcp/tools
+</code></pre>
+<p><code>search_docs(&quot;python/langchain/mcp&quot;)</code> &#x547D;&#x4E2D; 4 &#x4E2A;&#x5730;&#x5740;&#xFF0C;&#x6B63;&#x597D;&#x662F; Python &#x7248; MCP &#x6587;&#x6863;&#x7684;&#x56DB;&#x9875;&#xFF1A;&#x8BA4;&#x8BC1;&#x3001;&#x8FDE;&#x63A5;&#x3001;&#x603B;&#x89C8;&#x3001;&#x5DE5;&#x5177;&#x3002;&#x641C;&#x7D22;&#x53EA;&#x8FD4;&#x56DE; URL&#xFF0C;&#x6B63;&#x6587;&#x8FD8;&#x5728; <code>docs</code> &#x5B57;&#x5178;&#x91CC;&#x3002;</p>
+<p>&#x63A5;&#x7740;&#x7528;&#x603B;&#x89C8;&#x9875;&#x7684;&#x5B8C;&#x6574;&#x5730;&#x5740;&#x8C03;&#x7528; <code>read_doc</code>&#xFF0C;&#x518D;&#x626B;&#x4E00;&#x904D;&#x6B63;&#x6587;&#x91CC;&#x5E26; <code>import MCPAdapter</code> &#x7684;&#x884C;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">&gt;&gt;&gt; guide = read_doc(&quot;https://docs.langchain.com/oss/python/langchain/mcp/index&quot;)
+&gt;&gt;&gt; for line in guide.splitlines():
+...     if &quot;import MCPAdapter&quot; in line:
+...             print(line)
+...
+from langchain.mcp import MCPAdapter
+&gt; from langchain.mcp import MCPAdapter
+from langchain.mcp import MCPAdapter
+</code></pre>
+<p>&#x4E09;&#x884C;&#x90FD;&#x6765;&#x81EA;&#x540C;&#x4E00;&#x9875;&#xFF0C;&#x5BF9;&#x5E94;&#x6587;&#x6863;&#x91CC;&#x4E09;&#x5904;&#x793A;&#x4F8B;&#xFF1A;</p>
+<ol>
+<li>Quickstart &#x4EE3;&#x7801;&#x5757;&#x91CC;&#x7684; <code>from langchain.mcp import MCPAdapter</code></li>
+<li>&#x6298;&#x53E0;&#x5361;&#x7247;&#x91CC;&#x7684;&#x540C;&#x4E00;&#x53E5;&#xFF0C;&#x5BFC;&#x51FA;&#x6210; Markdown &#x540E;&#x884C;&#x9996;&#x5E26;&#x7740; <code>&gt;</code></li>
+<li>Transports &#x4E00;&#x8282;&#x518D;&#x6B21;&#x5BFC;&#x5165; <code>MCPAdapter</code></li>
+</ol>
+<p>&#x8BFE;&#x7A0B;&#x8981;&#x627E;&#x7684;&#x7B54;&#x6848;&#x5C31;&#x662F;&#x8FD9;&#x53E5;&#x5BFC;&#x5165;&#xFF1A;&#x8BA9; <code>create_agent</code> &#x4F7F;&#x7528; LangChain &#x5185;&#x7F6E; Python MCP &#x96C6;&#x6210;&#x7684;&#xFF0C;&#x662F; <code>langchain.mcp</code> &#x91CC;&#x7684; <code>MCPAdapter</code>&#x3002;&#x5B98;&#x65B9;&#x8BF4;&#x660E;&#x89C1; <a href="https://docs.langchain.com/oss/python/langchain/mcp/index" target="_blank">Model Context Protocol (MCP)</a>&#x3002;<code>langchain.mcp</code> &#x9700;&#x8981; <code>langchain[mcp]</code>&#xFF0C;&#x5F53;&#x524D;&#x4ECD;&#x662F; beta&#x3002;</p>
+<p>&#x8FD9;&#x6B21;&#x9A8C;&#x8BC1;&#x8D70;&#x7684;&#x662F;&#x666E;&#x901A; Python &#x8C03;&#x7528;&#xFF1A;<code>from docs import search_docs, read_doc</code>&#x3002;&#x51FD;&#x6570;&#x5DF2;&#x7ECF;&#x80FD;&#x641C;&#x3001;&#x80FD;&#x8BFB;&#x3002;&#x4E0B;&#x4E00;&#x6B65;&#x624D;&#x662F;&#x5728;&#x540C;&#x4E00;&#x4E2A; <code>docs.py</code> &#x91CC;&#x52A0;&#x4E0A; FastMCP&#xFF0C;&#x628A;&#x8FD9;&#x4E24;&#x4E2A;&#x51FD;&#x6570;&#x6CE8;&#x518C;&#x6210;&#x540D;&#x4E3A; <code>mydocs</code> &#x7684; MCP server&#x3002;</p>
+<p>2026-12-21</p>
+<h2 id="&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x628A;&#x540C;&#x4E00;&#x5BF9;&#x51FD;&#x6570;&#x6CE8;&#x518C;&#x6210;-mydocs"><a name="&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x628A;&#x540C;&#x4E00;&#x5BF9;&#x51FD;&#x6570;&#x6CE8;&#x518C;&#x6210;-mydocs" class="anchor-navigation-ex-anchor" href="#&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x628A;&#x540C;&#x4E00;&#x5BF9;&#x51FD;&#x6570;&#x6CE8;&#x518C;&#x6210;-mydocs"><i class="fa fa-link" aria-hidden="true"></i></a>1.3. &#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x628A;&#x540C;&#x4E00;&#x5BF9;&#x51FD;&#x6570;&#x6CE8;&#x518C;&#x6210; mydocs</h2>
+<p>&#x5DE5;&#x4F5C;&#x76EE;&#x5F55;&#x4ECD;&#x662F; <code>/Users/admin/Codes/langchain</code>&#xFF0C;&#x5206;&#x652F;&#x4ECD;&#x662F; <code>project/mcp-hands-on</code>&#x3002;&#x8FD9;&#x4E00;&#x6B65;&#x5BF9;&#x5E94;&#x8BFE;&#x7A0B;&#x8DEF;&#x7EBF;&#x91CC;&#x7684; <strong>MCP server</strong>&#xFF1A;&#x4E0A;&#x4E00;&#x7AE0;&#x7684; <code>search_docs</code>&#x3001;<code>read_doc</code> &#x8FD8;&#x662F;&#x5F53;&#x524D;&#x8FDB;&#x7A0B;&#x91CC;&#x7684;&#x666E;&#x901A;&#x51FD;&#x6570;&#xFF1B;&#x73B0;&#x5728;&#x7528; FastMCP &#x628A;&#x5B83;&#x4EEC;&#x767B;&#x8BB0;&#x6210;&#x540D;&#x4E3A; <code>mydocs</code> &#x7684;&#x670D;&#x52A1;&#xFF0C;&#x5BF9;&#x5916;&#x58F0;&#x660E;&#x5DE5;&#x5177;&#x540D;&#x3001;&#x63CF;&#x8FF0;&#x548C;&#x53C2;&#x6570;&#x3002;&#x89D2;&#x8272;&#x62C6;&#x5206;&#x89C1; <a href="server_client_and_host.html">Server, client and host</a>&#x3002;&#x8BFE;&#x7A0B;&#x6B65;&#x9AA4;&#x89C1; <a href="https://github.com/emarco177/langchain-course/blob/project/mcp-hands-on/hands_on/README.md" target="_blank">Hands-on MCP with LangChain</a> &#x7684; <strong>03 &#xB7; Make the same file an MCP server</strong>&#x3002;</p>
+<p>&#x8FD9;&#x6B21;&#x53EA;&#x6539;&#x4E86; <code>docs.py</code>&#x3002;&#x52A0;&#x8F7D;&#x5668;&#x3001;<code>search_docs</code>&#x3001;<code>read_doc</code> &#x7684;&#x5B9E;&#x73B0;&#x90FD;&#x8FD8;&#x5728;&#x3002;</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">&#x6587;&#x4EF6;</th>
+<th style="text-align:left">&#x6539;&#x52A8;</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>docs.py</code></td>
+<td style="text-align:left">&#x5BFC;&#x5165; <code>FastMCP</code>&#xFF0C;&#x521B;&#x5EFA; <code>mydocs</code>&#xFF0C;&#x6CE8;&#x518C;&#x4E24;&#x4E2A;&#x5DE5;&#x5177;&#xFF0C;&#x7528; stdio &#x542F;&#x52A8;</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1-&#x4E24;&#x79CD;&#x6CE8;&#x518C;&#x5199;&#x6CD5;&#xFF0C;&#x5F53;&#x524D;&#x542F;&#x7528;&#x7684;&#x662F;-servertool"><a name="1-&#x4E24;&#x79CD;&#x6CE8;&#x518C;&#x5199;&#x6CD5;&#xFF0C;&#x5F53;&#x524D;&#x542F;&#x7528;&#x7684;&#x662F;-servertool" class="anchor-navigation-ex-anchor" href="#1-&#x4E24;&#x79CD;&#x6CE8;&#x518C;&#x5199;&#x6CD5;&#xFF0C;&#x5F53;&#x524D;&#x542F;&#x7528;&#x7684;&#x662F;-servertool"><i class="fa fa-link" aria-hidden="true"></i></a>1.3.1. 1. &#x4E24;&#x79CD;&#x6CE8;&#x518C;&#x5199;&#x6CD5;&#xFF0C;&#x5F53;&#x524D;&#x542F;&#x7528;&#x7684;&#x662F; server.tool</h3>
+<p>&#x6587;&#x4EF6;&#x9876;&#x90E8;&#x52A0;&#x4E0A;&#xFF1A;</p>
+<pre class="language-"><code class="lang-python"><span class="token keyword">from</span> fastmcp <span class="token keyword">import</span> FastMCP
+</code></pre>
+<p><code>docs.py</code> &#x91CC;&#x7559;&#x4E86;&#x4E24;&#x5957;&#x5199;&#x6CD5;&#x3002;<code># MCP tool 1</code> &#x662F;&#x88C5;&#x9970;&#x5668;&#x5199;&#x6CD5;&#xFF0C;&#x6574;&#x6BB5;&#x6CE8;&#x91CA;&#x6389;&#x4E86;&#xFF1A;&#x5148;&#x521B;&#x5EFA; <code>server</code>&#xFF0C;&#x518D;&#x7528; <code>@server.tool</code> &#x5305;&#x4F4F;&#x4E24;&#x4E2A;&#x51FD;&#x6570;&#x3002;&#x88C5;&#x9970;&#x5668;&#x4F1A;&#x7ACB;&#x523B;&#x628A;&#x51FD;&#x6570;&#x767B;&#x8BB0;&#x5230; server &#x4E0A;&#xFF0C;FastMCP &#x5165;&#x95E8;&#x793A;&#x4F8B;&#x5E38;&#x7528;&#x8FD9;&#x79CD;&#x5F62;&#x5F0F;&#x3002;&#x5B98;&#x65B9;&#x8BF4;&#x660E;&#x89C1; <a href="https://gofastmcp.com/docs/servers/tools" target="_blank">Tools</a>&#x3002;</p>
+<p>&#x5F53;&#x524D;&#x771F;&#x6B63;&#x751F;&#x6548;&#x7684;&#x662F; <code># MCP tool 2</code>&#xFF0C;&#x548C;&#x8BFE;&#x7A0B; <code>hands_on/docs.py</code> &#x4E00;&#x81F4;&#xFF1A;&#x51FD;&#x6570;&#x672C;&#x8EAB;&#x4FDD;&#x6301;&#x666E;&#x901A; Python&#xFF0C;&#x5199;&#x5B8C;&#x540E;&#x518D;&#x628A;&#x51FD;&#x6570;&#x5BF9;&#x8C61;&#x4EA4;&#x7ED9; server&#x3002;</p>
+<pre class="language-"><code class="lang-python"><span class="token keyword">def</span> <span class="token function">search_docs</span><span class="token punctuation">(</span>query<span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">list</span><span class="token punctuation">[</span><span class="token builtin">str</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
+    <span class="token triple-quoted-string string">&quot;&quot;&quot;Find URLs by keyword or path, such as &apos;python/langchain/mcp&apos;.&quot;&quot;&quot;</span>
+    <span class="token keyword">return</span> <span class="token punctuation">[</span>url <span class="token keyword">for</span> url <span class="token keyword">in</span> docs <span class="token keyword">if</span> query<span class="token punctuation">.</span>lower<span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword">in</span> url<span class="token punctuation">.</span>lower<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">]</span>
+
+<span class="token keyword">def</span> <span class="token function">read_doc</span><span class="token punctuation">(</span>url<span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">str</span><span class="token punctuation">:</span>
+    <span class="token triple-quoted-string string">&quot;&quot;&quot;Read a page using an exact URL returned by search_docs.&quot;&quot;&quot;</span>
+    <span class="token keyword">return</span> docs<span class="token punctuation">.</span>get<span class="token punctuation">(</span>url<span class="token punctuation">,</span> <span class="token string">&quot;Page not found.&quot;</span><span class="token punctuation">)</span>
+
+server <span class="token operator">=</span> FastMCP<span class="token punctuation">(</span><span class="token string">&quot;mydocs&quot;</span><span class="token punctuation">)</span>
+server<span class="token punctuation">.</span>tool<span class="token punctuation">(</span>search_docs<span class="token punctuation">)</span>
+server<span class="token punctuation">.</span>tool<span class="token punctuation">(</span>read_doc<span class="token punctuation">)</span>
+
+<span class="token keyword">if</span> __name__ <span class="token operator">==</span> <span class="token string">&quot;__main__&quot;</span><span class="token punctuation">:</span>
+    server<span class="token punctuation">.</span>run<span class="token punctuation">(</span>transport<span class="token operator">=</span><span class="token string">&quot;stdio&quot;</span><span class="token punctuation">,</span> show_banner<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span>
+</code></pre>
+<p>&#x8BFE;&#x7A0B;&#x539F;&#x6587;&#x5199;&#x6210; <code>FastMCP(name=&quot;mydocs&quot;)</code> &#x548C; <code>server.tool(name_or_fn=search_docs)</code>&#x3002;&#x8FD9;&#x91CC;&#x7684;&#x4F4D;&#x7F6E;&#x53C2;&#x6570;&#x662F;&#x540C;&#x4E00;&#x4EF6;&#x4E8B;&#xFF1A;&#x670D;&#x52A1;&#x540D;&#x662F; <code>mydocs</code>&#xFF0C;&#x767B;&#x8BB0;&#x7684;&#x662F;&#x51FD;&#x6570;&#x672C;&#x8EAB;&#x3002;</p>
+<p><code>server.tool(search_docs)</code> &#x628A;&#x51FD;&#x6570;&#x5BF9;&#x8C61;&#x4EA4;&#x7ED9; FastMCP&#xFF0C;&#x7B49;&#x5BA2;&#x6237;&#x7AEF;&#x6765;&#x8C03;&#x65F6;&#x518D;&#x6267;&#x884C;&#x3002;&#x767B;&#x8BB0;&#x65F6;&#x5B83;&#x4F1A;&#x8BFB;&#x8FD9;&#x4E9B;&#x4FE1;&#x606F;&#xFF1A;</p>
+<ul>
+<li>&#x5DE5;&#x5177;&#x540D;&#x9ED8;&#x8BA4;&#x7528;&#x51FD;&#x6570;&#x540D;&#xFF1A;<code>search_docs</code>&#x3001;<code>read_doc</code></li>
+<li>&#x5DE5;&#x5177;&#x63CF;&#x8FF0;&#x7528;&#x51FD;&#x6570;&#x7684; docstring</li>
+<li>&#x8F93;&#x5165;&#x5B57;&#x6BB5;&#x548C;&#x7C7B;&#x578B;&#x6765;&#x81EA;&#x53C2;&#x6570;&#x6CE8;&#x89E3;&#xFF1A;<code>query: str</code>&#x3001;<code>url: str</code></li>
+</ul>
+<p><code>load_docs</code> &#x7EE7;&#x7EED;&#x7559;&#x5728;&#x6A21;&#x5757;&#x5185;&#x90E8;&#x3002;&#x5BA2;&#x6237;&#x7AEF;&#x80FD;&#x770B;&#x5230;&#x7684;&#x53EA;&#x6709;&#x8FD9;&#x4E24;&#x4E2A;&#x5DE5;&#x5177;&#x3002;<code>if __name__ == &quot;__main__&quot;</code> &#x4FDD;&#x8BC1;&#xFF1A;&#x76F4;&#x63A5;&#x8FD0;&#x884C; <code>docs.py</code> &#x65F6;&#x624D;&#x542F;&#x52A8;&#x670D;&#x52A1;&#xFF1B;&#x88AB; <code>import docs</code> &#x6216;&#x88AB; <code>fastmcp list</code> &#x52A0;&#x8F7D;&#x65F6;&#xFF0C;&#x53EA;&#x5B8C;&#x6210;&#x6CE8;&#x518C;&#x3002;</p>
+<p><code>transport=&quot;stdio&quot;</code> &#x8868;&#x793A;&#x670D;&#x52A1;&#x4ECE;&#x6807;&#x51C6;&#x8F93;&#x5165;&#x8BFB; JSON-RPC&#xFF0C;&#x5411;&#x6807;&#x51C6;&#x8F93;&#x51FA;&#x5199;&#x54CD;&#x5E94;&#x3002;Host &#x6216; CLI &#x4F1A;&#x628A;&#x8FD9;&#x4E2A;&#x6587;&#x4EF6;&#x5F53;&#x5B50;&#x8FDB;&#x7A0B;&#x62C9;&#x8D77;&#x6765;&#x3002;&#x65E5;&#x5FD7;&#x548C; banner &#x8D70;&#x6807;&#x51C6;&#x9519;&#x8BEF;&#xFF0C;&#x907F;&#x514D;&#x6DF7;&#x8FDB;&#x534F;&#x8BAE;&#x6D41;&#x3002;</p>
+<h3 id="2-&#x7528;-fastmcp-list-&#x6838;&#x5BF9;&#x5DE5;&#x5177;&#x540D;&#x548C;&#x8F93;&#x5165;&#x5B57;&#x6BB5;"><a name="2-&#x7528;-fastmcp-list-&#x6838;&#x5BF9;&#x5DE5;&#x5177;&#x540D;&#x548C;&#x8F93;&#x5165;&#x5B57;&#x6BB5;" class="anchor-navigation-ex-anchor" href="#2-&#x7528;-fastmcp-list-&#x6838;&#x5BF9;&#x5DE5;&#x5177;&#x540D;&#x548C;&#x8F93;&#x5165;&#x5B57;&#x6BB5;"><i class="fa fa-link" aria-hidden="true"></i></a>1.3.2. 2. &#x7528; fastmcp list &#x6838;&#x5BF9;&#x5DE5;&#x5177;&#x540D;&#x548C;&#x8F93;&#x5165;&#x5B57;&#x6BB5;</h3>
+<p>&#x8BFE;&#x7A0B;&#x8981;&#x6C42;&#x7528;&#x8FD9;&#x6761;&#x547D;&#x4EE4;&#x68C0;&#x67E5;&#x8F93;&#x5165;&#x5B57;&#x6BB5;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">(langchain-demo) admin@Admins-MacBook-Pro langchain % uv run fastmcp list docs.py --input-schema
+[12/21/26 10:50:59] INFO     Starting MCP server &apos;mydocs&apos; with transport &apos;stdio&apos;                                             transport.py:241
+Tools (2)
+
+  search_docs(query: str) -&gt; dict
+    Find URLs by keyword or path, such as &apos;python/langchain/mcp&apos;.
+    Input: {&quot;type&quot;: &quot;object&quot;, &quot;additionalProperties&quot;: false, &quot;properties&quot;: {&quot;query&quot;: {&quot;type&quot;: &quot;string&quot;}}, &quot;required&quot;: [&quot;query&quot;]}
+
+  read_doc(url: str) -&gt; dict
+    Read a page using an exact URL returned by search_docs.
+    Input: {&quot;type&quot;: &quot;object&quot;, &quot;additionalProperties&quot;: false, &quot;properties&quot;: {&quot;url&quot;: {&quot;type&quot;: &quot;string&quot;}}, &quot;required&quot;: [&quot;url&quot;]}
+</code></pre>
+<p><code>fastmcp list</code> &#x81EA;&#x5DF1;&#x5F53;&#x4E86;&#x4E00;&#x6B21; MCP client&#xFF1A;&#x52A0;&#x8F7D; <code>docs.py</code>&#xFF0C;&#x627E;&#x5230;&#x540D;&#x4E3A; <code>server</code> &#x7684; FastMCP &#x5B9E;&#x4F8B;&#xFF0C;&#x7528; stdio &#x62C9;&#x8D77;&#x670D;&#x52A1;&#xFF0C;&#x5217;&#x51FA;&#x5DE5;&#x5177;&#x540E;&#x9000;&#x51FA;&#x3002;&#x6240;&#x4EE5;&#x8FD9;&#x6761;&#x547D;&#x4EE4;&#x4F1A;&#x9A6C;&#x4E0A;&#x56DE;&#x5230;&#x63D0;&#x793A;&#x7B26;&#x3002;&#x65E5;&#x5FD7;&#x91CC;&#x7684; <code>mydocs</code> &#x6765;&#x81EA; <code>FastMCP(&quot;mydocs&quot;)</code>&#x3002;</p>
+<p>&#x8F93;&#x51FA;&#x91CC;&#x6709;&#x4E09;&#x5904;&#x548C;&#x6E90;&#x7801;&#x5BF9;&#x5F97;&#x4E0A;&#xFF1A;</p>
+<ul>
+<li><strong>Tools (2)</strong>&#xFF1A;&#x53EA;&#x66B4;&#x9732;&#x4E86; <code>search_docs</code> &#x548C; <code>read_doc</code>&#x3002;</li>
+<li>&#x63CF;&#x8FF0;&#x5C31;&#x662F;&#x4E24;&#x4E2A;&#x51FD;&#x6570;&#x7684; docstring&#x3002;</li>
+<li><code>--input-schema</code> &#x6253;&#x51FA;&#x7684; JSON Schema &#x8981;&#x6C42;&#x5FC5;&#x586B;&#x5B57;&#x7B26;&#x4E32;&#xFF1A;<code>search_docs</code> &#x8981; <code>query</code>&#xFF0C;<code>read_doc</code> &#x8981; <code>url</code>&#x3002;<code>additionalProperties: false</code> &#x8868;&#x793A;&#x591A;&#x4F20;&#x5B57;&#x6BB5;&#x4F1A;&#x88AB;&#x62D2;&#x7EDD;&#x3002;</li>
+</ul>
+<p>&#x7B7E;&#x540D;&#x5199;&#x6210; <code>-&gt; dict</code>&#xFF0C;&#x662F;&#x56E0;&#x4E3A; FastMCP &#x7ED9;&#x5E26;&#x8FD4;&#x56DE;&#x6CE8;&#x89E3;&#x7684;&#x5DE5;&#x5177;&#x751F;&#x6210;&#x4E86;&#x7ED3;&#x6784;&#x5316;&#x8F93;&#x51FA;&#x3002;MCP &#x7684; <code>structuredContent</code> &#x8981;&#x6C42;&#x6839;&#x8282;&#x70B9;&#x662F;&#x5BF9;&#x8C61;&#xFF1B;<code>list[str]</code> &#x548C; <code>str</code> &#x4F1A;&#x88AB;&#x5305;&#x8FDB; <code>{&quot;result&quot;: ...}</code>&#xFF0C;&#x5217;&#x8868;&#x547D;&#x4EE4;&#x56E0;&#x6B64;&#x628A;&#x8FD4;&#x56DE;&#x7C7B;&#x578B;&#x663E;&#x793A;&#x6210; <code>dict</code>&#x3002;Python &#x51FD;&#x6570;&#x5185;&#x90E8;&#x4ECD;&#x7136;&#x8FD4;&#x56DE;&#x5730;&#x5740;&#x5217;&#x8868;&#x6216;&#x9875;&#x9762;&#x6B63;&#x6587;&#x3002;</p>
+<h3 id="3-&#x76F4;&#x63A5;&#x8FD0;&#x884C;-uv-run-docspy-&#x4F1A;&#x505C;&#x5728;-stdio-&#x7B49;&#x5F85;"><a name="3-&#x76F4;&#x63A5;&#x8FD0;&#x884C;-uv-run-docspy-&#x4F1A;&#x505C;&#x5728;-stdio-&#x7B49;&#x5F85;" class="anchor-navigation-ex-anchor" href="#3-&#x76F4;&#x63A5;&#x8FD0;&#x884C;-uv-run-docspy-&#x4F1A;&#x505C;&#x5728;-stdio-&#x7B49;&#x5F85;"><i class="fa fa-link" aria-hidden="true"></i></a>1.3.3. 3. &#x76F4;&#x63A5;&#x8FD0;&#x884C; uv run docs.py &#x4F1A;&#x505C;&#x5728; stdio &#x7B49;&#x5F85;</h3>
+<p>&#x6838;&#x5BF9;&#x5B8C;&#x5DE5;&#x5177;&#x540E;&#xFF0C;&#x5728;&#x540C;&#x4E00;&#x4E2A;&#x7EC8;&#x7AEF;&#x6267;&#x884C;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">(langchain-demo) admin@Admins-MacBook-Pro langchain % uv run docs.py
+[12/21/26 10:52:39] INFO     Starting MCP server &apos;mydocs&apos; with transport &apos;stdio&apos;                                             transport.py:241
+</code></pre>
+<p>&#x65E5;&#x5FD7;&#x51FA;&#x73B0;&#x540E;&#xFF0C;&#x63D0;&#x793A;&#x7B26;&#x6CA1;&#x6709;&#x56DE;&#x6765;&#x3002;&#x5F53;&#x65F6; <code>server.run</code> &#x5199;&#x7684;&#x662F; <code>show_banner=False</code>&#xFF0C;&#x6240;&#x4EE5;&#x7EC8;&#x7AEF;&#x91CC;&#x53EA;&#x6709;&#x8FD9;&#x4E00;&#x884C; INFO&#x3002;&#x8FDB;&#x7A0B;&#x5DF2;&#x7ECF;&#x8D77;&#x6765;&#x4E86;&#xFF0C;&#x6B63;&#x5728;&#x7B49; stdin &#x4E0A;&#x7684; MCP &#x8BF7;&#x6C42;&#x3002;&#x4EBA;&#x624B;&#x5728;&#x7EC8;&#x7AEF;&#x91CC;&#x76F4;&#x63A5;&#x8DD1;&#x5B83;&#x65F6;&#xFF0C;&#x6CA1;&#x6709; client &#x5F80; stdin &#x5199; JSON-RPC&#xFF0C;&#x770B;&#x8D77;&#x6765;&#x5C31;&#x50CF;&#x5361;&#x4F4F;&#x3002;</p>
+<p>&#x8FD9;&#x548C;&#x4E0A;&#x4E00;&#x7AE0;&#x76F4;&#x63A5;&#x8DD1; <code>docs.py</code> &#x4E0D;&#x540C;&#x3002;&#x90A3;&#x65F6;&#x6587;&#x4EF6;&#x672B;&#x5C3E;&#x6CA1;&#x6709; <code>server.run</code>&#xFF0C;&#x8FDB;&#x7A0B;&#x52A0;&#x8F7D;&#x5B8C;&#x6587;&#x6863;&#x5C31;&#x7ED3;&#x675F;&#x3002;&#x73B0;&#x5728; stdio &#x670D;&#x52A1;&#x4F1A;&#x4E00;&#x76F4;&#x6302;&#x7740;&#xFF0C;&#x76F4;&#x5230;&#x5BA2;&#x6237;&#x7AEF;&#x65AD;&#x5F00;&#xFF0C;&#x6216;&#x8005;&#x7528; <code>Ctrl+C</code> &#x505C;&#x6389;&#x3002;</p>
+<p>&#x7B2C;&#x4E00;&#x6B21;&#x505C;&#x4E0B;&#x65F6;&#x6309;&#x4E86; <code>Ctrl+C</code>&#xFF0C;traceback &#x505C;&#x5728;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">  File &quot;/Users/admin/Codes/langchain/docs.py&quot;, line 66, in &lt;module&gt;
+    server.run(transport=&quot;stdio&quot;, show_banner=False)
+...
+KeyboardInterrupt
+</code></pre>
+<p><code>KeyboardInterrupt</code> &#x8868;&#x793A;&#x670D;&#x52A1;&#x662F;&#x88AB;&#x624B;&#x52A8;&#x4E2D;&#x65AD;&#x7684;&#x3002;stdio &#x670D;&#x52A1;&#x672C;&#x6765;&#x5C31;&#x8981;&#x7531; client &#x62C9;&#x8D77;&#x3001;&#x7531; client &#x7ED3;&#x675F;&#xFF1B;&#x8BFE;&#x7A0B;&#x4E5F;&#x5199;&#x4E86;&#x7528; <code>Ctrl+C</code> &#x505C;&#x6B62;&#x3002;</p>
+<h3 id="4-&#x6253;&#x5F00;-banner-&#x540E;&#xFF0C;&#x80FD;&#x76F4;&#x63A5;&#x770B;&#x5230;&#x670D;&#x52A1;&#x540D;-mydocs"><a name="4-&#x6253;&#x5F00;-banner-&#x540E;&#xFF0C;&#x80FD;&#x76F4;&#x63A5;&#x770B;&#x5230;&#x670D;&#x52A1;&#x540D;-mydocs" class="anchor-navigation-ex-anchor" href="#4-&#x6253;&#x5F00;-banner-&#x540E;&#xFF0C;&#x80FD;&#x76F4;&#x63A5;&#x770B;&#x5230;&#x670D;&#x52A1;&#x540D;-mydocs"><i class="fa fa-link" aria-hidden="true"></i></a>1.3.4. 4. &#x6253;&#x5F00; banner &#x540E;&#xFF0C;&#x80FD;&#x76F4;&#x63A5;&#x770B;&#x5230;&#x670D;&#x52A1;&#x540D; mydocs</h3>
+<p>&#x968F;&#x540E;&#x628A;&#x542F;&#x52A8;&#x6539;&#x6210; <code>show_banner=True</code>&#xFF0C;&#x518D;&#x8DD1;&#x4E00;&#x6B21;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">(langchain-demo) admin@Admins-MacBook-Pro langchain % uv run docs.py
+
+                              &#x256D;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x256E;
+                              &#x2502;                         &#x2584;&#x2580;&#x2580; &#x2584;&#x2580;&#x2588; &#x2588;&#x2580;&#x2580; &#x2580;&#x2588;&#x2580; &#x2588;&#x2580;&#x2584;&#x2580;&#x2588; &#x2588;&#x2580;&#x2580; &#x2588;&#x2580;&#x2588;                        &#x2502;
+                              &#x2502;                         &#x2588;&#x2580;  &#x2588;&#x2580;&#x2588; &#x2584;&#x2584;&#x2588;  &#x2588;  &#x2588; &#x2580; &#x2588; &#x2588;&#x2584;&#x2584; &#x2588;&#x2580;&#x2580;                        &#x2502;
+                              &#x2502;                                FastMCP 4.2.0                                 &#x2502;
+                              &#x2502;                            https://gofastmcp.com                             &#x2502;
+                              &#x2502;                  &#x1F5A5;  Server:      mydocs, 4.2.0                               &#x2502;
+                              &#x2502;                  &#x1F680; Deploy free: https://horizon.prefect.io                  &#x2502;
+                              &#x2570;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x256F;
+                              &#x256D;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x256E;
+                              &#x2502;                         &#x1F389; Update available: 4.2.10                          &#x2502;
+                              &#x2502;                      Run: pip install --upgrade fastmcp                      &#x2502;
+                              &#x2570;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x2500;&#x256F;
+
+[12/21/26 10:55:40] INFO     Starting MCP server &apos;mydocs&apos; with transport &apos;stdio&apos;                                             transport.py:241
+</code></pre>
+<p>&#x8BFE;&#x7A0B;&#x8BA9;&#x4F60;&#x5728; banner &#x91CC;&#x627E; <code>mydocs</code>&#x3002;&#x8FD9;&#x4E00;&#x884C; <code>Server: mydocs, 4.2.0</code> &#x5C31;&#x662F;&#x670D;&#x52A1;&#x540D;&#x3002;&#x5F53;&#x524D;&#x73AF;&#x5883;&#x88C5;&#x7684;&#x662F; FastMCP 4.2.0&#xFF0C;banner &#x53E6;&#x5916;&#x63D0;&#x793A;&#x53EF;&#x5347;&#x5230; 4.2.10&#x3002;banner &#x5199;&#x5230; stderr&#xFF0C;stdout &#x4ECD;&#x7559;&#x7ED9; MCP &#x6D88;&#x606F;&#x3002;</p>
+<p><code>fastmcp list</code> &#x90A3;&#x6B21;&#x6CA1;&#x6709;&#x6253;&#x51FA;&#x8FD9;&#x5757; banner&#xFF0C;&#x662F;&#x56E0;&#x4E3A; CLI &#x542F;&#x52A8;&#x670D;&#x52A1;&#x65F6;&#x4F1A;&#x5173;&#x6389;&#x5B83;&#x3002;&#x540E;&#x9762;&#x7528; Inspector &#x65F6;&#xFF0C;FastMCP &#x4E5F;&#x4F1A;&#x52A0;&#x4E0A; <code>--no-banner</code>&#x3002;&#x76F4;&#x63A5; <code>uv run docs.py</code> &#x4E14; <code>show_banner=True</code> &#x65F6;&#xFF0C;&#x624D;&#x80FD;&#x5728;&#x7EC8;&#x7AEF;&#x91CC;&#x770B;&#x5230;&#x8FD9;&#x5757;&#x542F;&#x52A8;&#x753B;&#x9762;&#x3002;</p>
+<h3 id="5-&#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;"><a name="5-&#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;" class="anchor-navigation-ex-anchor" href="#5-&#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;"><i class="fa fa-link" aria-hidden="true"></i></a>1.3.5. 5. &#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;</h3>
+<p>&#x4E0A;&#x4E00;&#x7AE0;&#x7684;&#x4E24;&#x4E2A;&#x51FD;&#x6570;&#x5DF2;&#x7ECF;&#x80FD;&#x5728;&#x89E3;&#x91CA;&#x5668;&#x91CC;&#x641C;&#x6587;&#x6863;&#x3001;&#x8BFB;&#x9875;&#x9762;&#x3002;&#x8FD9;&#x4E00;&#x7AE0;&#x628A;&#x540C;&#x4E00;&#x5BF9;&#x51FD;&#x6570;&#x767B;&#x8BB0;&#x5230; <code>mydocs</code> &#x4E0A;&#xFF0C;&#x5E76;&#x7528;&#x4E24;&#x6761;&#x7EC8;&#x7AEF;&#x547D;&#x4EE4;&#x786E;&#x8BA4;&#x4E86;&#x7ED3;&#x679C;&#xFF1A;</p>
+<ol>
+<li><code>uv run fastmcp list docs.py --input-schema</code>&#xFF1A;client &#x80FD;&#x53D1;&#x73B0;&#x4E24;&#x4E2A;&#x5DE5;&#x5177;&#xFF0C;&#x8F93;&#x5165;&#x5B57;&#x6BB5;&#x5206;&#x522B;&#x662F; <code>query</code> &#x548C; <code>url</code>&#x3002;</li>
+<li><code>uv run docs.py</code>&#xFF1A;stdio &#x670D;&#x52A1;&#x542F;&#x52A8;&#x540E;&#x7B49;&#x5F85;&#x5BA2;&#x6237;&#x7AEF;&#xFF1B;&#x6253;&#x5F00; banner &#x540E;&#x80FD;&#x770B;&#x5230;&#x670D;&#x52A1;&#x540D; <code>mydocs</code>&#x3002;</li>
+</ol>
+<p>&#x51FD;&#x6570;&#x5B9E;&#x73B0;&#x6CA1;&#x6709;&#x6539;&#x3002;&#x53D8;&#x7684;&#x662F;&#x8C03;&#x7528;&#x5165;&#x53E3;&#xFF1A;&#x4EE5;&#x524D;&#x662F; <code>from docs import search_docs, read_doc</code>&#xFF0C;&#x73B0;&#x5728;&#x662F; MCP &#x5DE5;&#x5177;&#x3002;&#x4E0B;&#x4E00;&#x6B65;&#x6309;&#x8BFE;&#x7A0B; <strong>04 &#xB7; Invoke both tools in Inspector</strong>&#xFF0C;&#x7528; <code>uv run fastmcp dev inspector docs.py</code> &#x771F;&#x6B63;&#x8C03;&#x7528; <code>search_docs</code> &#x548C; <code>read_doc</code>&#x3002;</p>
+<p>2026-12-21</p>
+<h2 id="&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x7528;-python-client-&#x6309;&#x56FA;&#x5B9A;&#x987A;&#x5E8F;&#x8C03;&#x7528;&#x5DE5;&#x5177;"><a name="&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x7528;-python-client-&#x6309;&#x56FA;&#x5B9A;&#x987A;&#x5E8F;&#x8C03;&#x7528;&#x5DE5;&#x5177;" class="anchor-navigation-ex-anchor" href="#&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x7528;-python-client-&#x6309;&#x56FA;&#x5B9A;&#x987A;&#x5E8F;&#x8C03;&#x7528;&#x5DE5;&#x5177;"><i class="fa fa-link" aria-hidden="true"></i></a>1.4. &#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x7528; Python client &#x6309;&#x56FA;&#x5B9A;&#x987A;&#x5E8F;&#x8C03;&#x7528;&#x5DE5;&#x5177;</h2>
+<p>&#x5DE5;&#x4F5C;&#x76EE;&#x5F55;&#x4ECD;&#x662F; <code>/Users/admin/Codes/langchain</code>&#xFF0C;&#x5206;&#x652F;&#x4ECD;&#x662F; <code>project/mcp-hands-on</code>&#x3002;&#x8FD9;&#x4E00;&#x6B65;&#x5BF9;&#x5E94;&#x8BFE;&#x7A0B; <strong>06 &#xB7; Make the choice in Python</strong>&#x3002;&#x524D;&#x9762;&#x51E0;&#x6B65;&#x5206;&#x522B;&#x7528;&#x89E3;&#x91CA;&#x5668;&#x3001;Inspector &#x548C; dcode &#x8C03;&#x8FC7; <code>mydocs</code>&#xFF1B;&#x73B0;&#x5728;&#x81EA;&#x5DF1;&#x5199;&#x4E00;&#x4E2A; FastMCP client&#xFF0C;&#x4E0D;&#x7528;&#x6A21;&#x578B;&#xFF0C;&#x6309;&#x56FA;&#x5B9A;&#x987A;&#x5E8F;&#x5148;&#x5217;&#x51FA;&#x5DE5;&#x5177;&#x3001;&#x518D;&#x641C;&#x7D22;&#x3001;&#x518D;&#x7531;&#x4EBA;&#x624B;&#x9009;&#x4E00;&#x9875;&#x6765;&#x8BFB;&#x3002;Host &#x90A3;&#x6B21;&#x8FD0;&#x884C;&#x89C1; <a href="deep_agents_code.html">Deep Agents Code</a>&#x3002;</p>
+<p>&#x8FD9;&#x6B21;&#x65B0;&#x589E; <code>03_client.py</code>&#x3002;<code>docs.py</code> &#x6CA1;&#x6709;&#x6539;&#x3002;</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">&#x6587;&#x4EF6;</th>
+<th style="text-align:left">&#x6539;&#x52A8;</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>03_client.py</code></td>
+<td style="text-align:left">&#x65B0;&#x5EFA; FastMCP client&#xFF1A;&#x5217;&#x51FA;&#x5DE5;&#x5177;&#xFF0C;&#x641C;&#x7D22; MCP &#x8DEF;&#x5F84;&#xFF0C;&#x518D;&#x6309;&#x4EBA;&#x624B;&#x7C98;&#x8D34;&#x7684; URL &#x8BFB;&#x9875;&#x9762;</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1-clientserverfile-&#x4F1A;&#x628A;-docspy-&#x5F53;-stdio-&#x5B50;&#x8FDB;&#x7A0B;&#x62C9;&#x8D77;"><a name="1-clientserverfile-&#x4F1A;&#x628A;-docspy-&#x5F53;-stdio-&#x5B50;&#x8FDB;&#x7A0B;&#x62C9;&#x8D77;" class="anchor-navigation-ex-anchor" href="#1-clientserverfile-&#x4F1A;&#x628A;-docspy-&#x5F53;-stdio-&#x5B50;&#x8FDB;&#x7A0B;&#x62C9;&#x8D77;"><i class="fa fa-link" aria-hidden="true"></i></a>1.4.1. 1. Client(SERVER_FILE) &#x4F1A;&#x628A; docs.py &#x5F53; stdio &#x5B50;&#x8FDB;&#x7A0B;&#x62C9;&#x8D77;</h3>
+<p>&#x8BFE;&#x7A0B;&#x811A;&#x672C;&#x548C;&#x5F53;&#x524D;&#x6587;&#x4EF6;&#x662F;&#x540C;&#x4E00;&#x5957;&#x903B;&#x8F91;&#xFF1A;</p>
+<pre class="language-"><code class="lang-python"><span class="token triple-quoted-string string">&quot;&quot;&quot;Use the tools in a fixed order and choose a guide by hand.&quot;&quot;&quot;</span>
+
+<span class="token keyword">import</span> asyncio
+<span class="token keyword">from</span> pathlib <span class="token keyword">import</span> Path
+
+<span class="token keyword">from</span> fastmcp <span class="token keyword">import</span> Client
+
+SERVER_FILE <span class="token operator">=</span> Path<span class="token punctuation">(</span>__file__<span class="token punctuation">)</span><span class="token punctuation">.</span>with_name<span class="token punctuation">(</span><span class="token string">&quot;docs.py&quot;</span><span class="token punctuation">)</span>
+
+
+<span class="token keyword">async</span> <span class="token keyword">def</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">async</span> <span class="token keyword">with</span> Client<span class="token punctuation">(</span>SERVER_FILE<span class="token punctuation">)</span> <span class="token keyword">as</span> client<span class="token punctuation">:</span>
+        tools <span class="token operator">=</span> <span class="token keyword">await</span> client<span class="token punctuation">.</span>list_tools<span class="token punctuation">(</span><span class="token punctuation">)</span>
+        <span class="token keyword">for</span> tool <span class="token keyword">in</span> tools<span class="token punctuation">:</span>
+            <span class="token keyword">print</span><span class="token punctuation">(</span>tool<span class="token punctuation">.</span>name<span class="token punctuation">)</span>
+
+        search_result <span class="token operator">=</span> <span class="token keyword">await</span> client<span class="token punctuation">.</span>call_tool<span class="token punctuation">(</span>
+            <span class="token string">&quot;search_docs&quot;</span><span class="token punctuation">,</span> <span class="token punctuation">{</span><span class="token string">&quot;query&quot;</span><span class="token punctuation">:</span> <span class="token string">&quot;python/langchain/mcp&quot;</span><span class="token punctuation">}</span>
+        <span class="token punctuation">)</span>
+        <span class="token keyword">for</span> url <span class="token keyword">in</span> search_result<span class="token punctuation">.</span>data<span class="token punctuation">:</span>
+            <span class="token keyword">print</span><span class="token punctuation">(</span>url<span class="token punctuation">)</span>
+
+        guide_url <span class="token operator">=</span> <span class="token builtin">input</span><span class="token punctuation">(</span><span class="token string">&quot;Paste a URL from the results: &quot;</span><span class="token punctuation">)</span><span class="token punctuation">.</span>strip<span class="token punctuation">(</span><span class="token punctuation">)</span>
+        page <span class="token operator">=</span> <span class="token keyword">await</span> client<span class="token punctuation">.</span>call_tool<span class="token punctuation">(</span><span class="token string">&quot;read_doc&quot;</span><span class="token punctuation">,</span> <span class="token punctuation">{</span><span class="token string">&quot;url&quot;</span><span class="token punctuation">:</span> guide_url<span class="token punctuation">}</span><span class="token punctuation">)</span>
+        <span class="token keyword">print</span><span class="token punctuation">(</span>page<span class="token punctuation">.</span>data<span class="token punctuation">)</span>
+
+
+<span class="token keyword">if</span> __name__ <span class="token operator">==</span> <span class="token string">&quot;__main__&quot;</span><span class="token punctuation">:</span>
+    asyncio<span class="token punctuation">.</span>run<span class="token punctuation">(</span>main<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre>
+<p><code>SERVER_FILE</code> &#x6307;&#x5411;&#x65C1;&#x8FB9;&#x7684; <code>docs.py</code>&#x3002;FastMCP client &#x770B;&#x5230;&#x672C;&#x5730; Python &#x6587;&#x4EF6;&#x540E;&#xFF0C;&#x4F1A;&#x63A8;&#x65AD;&#x6210; stdio&#xFF1A;&#x542F;&#x52A8;&#x8FD9;&#x4E2A;&#x811A;&#x672C;&#xFF0C;&#x901A;&#x8FC7;&#x6807;&#x51C6;&#x8F93;&#x5165;&#x8F93;&#x51FA;&#x901A;&#x4FE1;&#x3002;&#x5B98;&#x65B9;&#x8BF4;&#x660E;&#x89C1; <a href="https://gofastmcp.com/docs/clients/client" target="_blank">The FastMCP Client</a>&#x3002;</p>
+<p>&#x8C03;&#x7528;&#x987A;&#x5E8F;&#x662F;&#x5199;&#x6B7B;&#x7684;&#xFF0C;&#x6CA1;&#x6709;&#x5927;&#x6A21;&#x578B;&#x53C2;&#x4E0E;&#xFF1A;</p>
+<ol>
+<li><code>list_tools()</code> &#x5217;&#x51FA; server &#x66B4;&#x9732;&#x7684;&#x5DE5;&#x5177;&#x540D;</li>
+<li><code>call_tool(&quot;search_docs&quot;, {&quot;query&quot;: &quot;python/langchain/mcp&quot;})</code> &#x641C;&#x7D22;</li>
+<li><code>input(...)</code> &#x7B49;&#x4EBA;&#x4ECE;&#x7ED3;&#x679C;&#x91CC;&#x8D34;&#x4E00;&#x4E2A;&#x5B8C;&#x6574; URL</li>
+<li><code>call_tool(&quot;read_doc&quot;, {&quot;url&quot;: guide_url})</code> &#x8BFB;&#x53D6;&#x8BE5;&#x9875;</li>
+</ol>
+<p><code>async with Client(...)</code> &#x8D1F;&#x8D23;&#x8FDE;&#x63A5;&#x548C;&#x6536;&#x5C3E;&#x3002;&#x79BB;&#x5F00;&#x8FD9;&#x4E2A;&#x5757;&#x540E;&#xFF0C;&#x5B50;&#x8FDB;&#x7A0B;&#x91CC;&#x7684; <code>docs.py</code> &#x4E5F;&#x4F1A;&#x7ED3;&#x675F;&#x3002;&#x6574;&#x4E2A;&#x811A;&#x672C;&#x4E0D;&#x9700;&#x8981;&#x6A21;&#x578B; key&#x3002;</p>
+<h3 id="2-data-&#x62FF;&#x5230;&#x7684;&#x662F;&#x89E3;&#x5F00;&#x5305;&#x88C5;&#x540E;&#x7684;-python-&#x503C;"><a name="2-data-&#x62FF;&#x5230;&#x7684;&#x662F;&#x89E3;&#x5F00;&#x5305;&#x88C5;&#x540E;&#x7684;-python-&#x503C;" class="anchor-navigation-ex-anchor" href="#2-data-&#x62FF;&#x5230;&#x7684;&#x662F;&#x89E3;&#x5F00;&#x5305;&#x88C5;&#x540E;&#x7684;-python-&#x503C;"><i class="fa fa-link" aria-hidden="true"></i></a>1.4.2. 2. .data &#x62FF;&#x5230;&#x7684;&#x662F;&#x89E3;&#x5F00;&#x5305;&#x88C5;&#x540E;&#x7684; Python &#x503C;</h3>
+<p>&#x4E0A;&#x4E00;&#x8282; Inspector &#x91CC;&#xFF0C;&#x7ED3;&#x6784;&#x5316;&#x8F93;&#x51FA;&#x662F; <code>{&quot;result&quot;: ...}</code>&#x3002;FastMCP server &#x4F1A;&#x628A; <code>list</code>&#x3001;<code>str</code> &#x8FD9;&#x7C7B;&#x975E;&#x5BF9;&#x8C61;&#x8FD4;&#x56DE;&#x503C;&#x5305;&#x8FDB; <code>result</code>&#xFF1B;FastMCP client &#x8BFB; <code>.data</code> &#x65F6;&#x4F1A;&#x518D;&#x89E3;&#x5F00;&#xFF0C;&#x6240;&#x4EE5;&#xFF1A;</p>
+<ul>
+<li><code>search_result.data</code> &#x662F; URL &#x5217;&#x8868;&#xFF0C;&#x53EF;&#x4EE5;&#x76F4;&#x63A5; <code>for url in search_result.data</code></li>
+<li><code>page.data</code> &#x662F;&#x9875;&#x9762; Markdown &#x5B57;&#x7B26;&#x4E32;&#xFF0C;&#x53EF;&#x4EE5;&#x76F4;&#x63A5; <code>print(page.data)</code></li>
+</ul>
+<p>&#x5982;&#x679C;&#x6539;&#x53BB;&#x770B;&#x539F;&#x59CB; MCP &#x5185;&#x5BB9;&#xFF0C;&#x624D;&#x4F1A;&#x91CD;&#x65B0;&#x78B0;&#x5230;&#x5305;&#x88C5;&#x540E;&#x7684;&#x7ED3;&#x6784;&#x3002;&#x8BFE;&#x7A0B;&#x811A;&#x672C;&#x8D70;&#x7684;&#x662F; <code>.data</code>&#x3002;&#x8BF4;&#x660E;&#x89C1; <a href="https://gofastmcp.com/docs/clients/tools" target="_blank">Calling Tools</a>&#x3002;</p>
+<h3 id="3-&#x7EC8;&#x7AEF;&#x5148;&#x6253;&#x51FA;-banner&#xFF0C;&#x518D;&#x5217;&#x51FA;&#x5DE5;&#x5177;&#x548C;-4-&#x4E2A;&#x5730;&#x5740;"><a name="3-&#x7EC8;&#x7AEF;&#x5148;&#x6253;&#x51FA;-banner&#xFF0C;&#x518D;&#x5217;&#x51FA;&#x5DE5;&#x5177;&#x548C;-4-&#x4E2A;&#x5730;&#x5740;" class="anchor-navigation-ex-anchor" href="#3-&#x7EC8;&#x7AEF;&#x5148;&#x6253;&#x51FA;-banner&#xFF0C;&#x518D;&#x5217;&#x51FA;&#x5DE5;&#x5177;&#x548C;-4-&#x4E2A;&#x5730;&#x5740;"><i class="fa fa-link" aria-hidden="true"></i></a>1.4.3. 3. &#x7EC8;&#x7AEF;&#x5148;&#x6253;&#x51FA; banner&#xFF0C;&#x518D;&#x5217;&#x51FA;&#x5DE5;&#x5177;&#x548C; 4 &#x4E2A;&#x5730;&#x5740;</h3>
+<p>&#x5728;&#x9879;&#x76EE;&#x76EE;&#x5F55;&#x6267;&#x884C;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">(langchain-demo) admin@Admins-MacBook-Pro langchain % uv run 03_client.py
+</code></pre>
+<p>&#x968F;&#x540E;&#x51FA;&#x73B0;&#x548C;&#x76F4;&#x63A5;&#x8FD0;&#x884C; <code>docs.py</code> &#x65F6;&#x4E00;&#x6837;&#x7684; FastMCP banner&#xFF0C;&#x4EE5;&#x53CA;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">[12/21/26 13:12:36] INFO     Starting MCP server &apos;mydocs&apos; with transport &apos;stdio&apos;                                             transport.py:241
+search_docs
+read_doc
+https://docs.langchain.com/oss/python/langchain/mcp/auth
+https://docs.langchain.com/oss/python/langchain/mcp/connections
+https://docs.langchain.com/oss/python/langchain/mcp/index
+https://docs.langchain.com/oss/python/langchain/mcp/tools
+Paste a URL from the results:
+</code></pre>
+<p>&#x8FD9;&#x51E0;&#x884C;&#x5206;&#x522B;&#x5BF9;&#x5E94;&#x811A;&#x672C;&#x91CC;&#x7684;&#x4E09;&#x6B65;&#xFF1A;</p>
+<ul>
+<li>banner &#x548C; <code>Starting MCP server &apos;mydocs&apos;</code>&#xFF1A;client &#x5DF2;&#x7ECF;&#x628A; <code>docs.py</code> &#x62C9;&#x8D77;&#x6765;&#x4E86;&#x3002;<code>docs.py</code> &#x91CC;&#x4ECD;&#x662F; <code>show_banner=True</code>&#xFF0C;&#x6240;&#x4EE5;&#x8FD9;&#x6B21;&#x770B;&#x5F97;&#x5230;&#x542F;&#x52A8;&#x753B;&#x9762;&#x3002;Inspector &#x5F53;&#x65F6;&#x52A0;&#x4E86; <code>--no-banner</code>&#xFF0C;&#x753B;&#x9762;&#x88AB;&#x5173;&#x6389;&#x3002;</li>
+<li><code>search_docs</code>&#x3001;<code>read_doc</code>&#xFF1A;<code>list_tools()</code> &#x7684;&#x7ED3;&#x679C;&#x3002;&#x8FD9;&#x91CC;&#x6253;&#x5370;&#x7684;&#x662F; MCP &#x5DE5;&#x5177;&#x539F;&#x540D;&#xFF0C;&#x6CA1;&#x6709; dcode &#x90A3;&#x79CD; <code>mydocs_</code> &#x524D;&#x7F00;&#x3002;</li>
+<li>4 &#x4E2A; URL&#xFF1A;<code>search_docs</code> &#x5BF9; <code>python/langchain/mcp</code> &#x7684;&#x547D;&#x4E2D;&#xFF0C;&#x548C;&#x7B2C;&#x4E00;&#x7AE0;&#x5728;&#x89E3;&#x91CA;&#x5668;&#x91CC;&#x3001;&#x7B2C;&#x56DB;&#x7AE0;&#x5728; Inspector &#x91CC;&#x770B;&#x5230;&#x7684;&#x76F8;&#x540C;&#x3002;</li>
+<li><code>Paste a URL from the results:</code>&#xFF1A;&#x811A;&#x672C;&#x505C;&#x5728; <code>input()</code>&#xFF0C;&#x7B49;&#x4F60;&#x4ECE;&#x4E0A;&#x9762;&#x7684;&#x5217;&#x8868;&#x91CC;&#x8D34;&#x4E00;&#x4E2A;&#x5B8C;&#x6574;&#x5730;&#x5740;&#x3002;</li>
+</ul>
+<p>&#x8FD9;&#x65F6;&#x8FDB;&#x7A0B;&#x5728;&#x7B49; stdin&#xFF0C;&#x548C;&#x76F4;&#x63A5;&#x8DD1; <code>docs.py</code> &#x65F6;&#x201C;&#x770B;&#x8D77;&#x6765;&#x5361;&#x4F4F;&#x201D;&#x4E0D;&#x662F;&#x540C;&#x4E00;&#x4EF6;&#x4E8B;&#xFF1A;client &#x5DF2;&#x7ECF;&#x8FDE;&#x4E0A;&#x4E86;&#xFF0C;&#x53EA;&#x662F;&#x5728;&#x7B49;&#x4F60;&#x9009;&#x9875;&#x3002;</p>
+<h3 id="4-&#x8D34;&#x4E0A;-index-&#x5730;&#x5740;&#x540E;&#xFF0C;&#x8BFB;&#x5230;-overview&#xFF0C;&#x5E76;&#x80FD;&#x626B;&#x5230;&#x90A3;&#x53E5;-import"><a name="4-&#x8D34;&#x4E0A;-index-&#x5730;&#x5740;&#x540E;&#xFF0C;&#x8BFB;&#x5230;-overview&#xFF0C;&#x5E76;&#x80FD;&#x626B;&#x5230;&#x90A3;&#x53E5;-import" class="anchor-navigation-ex-anchor" href="#4-&#x8D34;&#x4E0A;-index-&#x5730;&#x5740;&#x540E;&#xFF0C;&#x8BFB;&#x5230;-overview&#xFF0C;&#x5E76;&#x80FD;&#x626B;&#x5230;&#x90A3;&#x53E5;-import"><i class="fa fa-link" aria-hidden="true"></i></a>1.4.4. 4. &#x8D34;&#x4E0A; /index &#x5730;&#x5740;&#x540E;&#xFF0C;&#x8BFB;&#x5230; overview&#xFF0C;&#x5E76;&#x80FD;&#x626B;&#x5230;&#x90A3;&#x53E5; import</h3>
+<p>&#x8BFE;&#x7A0B;&#x8981;&#x6C42;&#x8D34;&#x5217;&#x8868;&#x91CC;&#x7684;&#x5B8C;&#x6574; URL&#x3002;&#x8FD9;&#x6B21;&#x8D34;&#x8FDB;&#x53BB;&#x7684;&#x662F; overview &#x5730;&#x5740;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">Paste a URL from the results: https://docs.langchain.com/oss/python/langchain/mcp/index
+Connect LangChain agents to MCP servers with MCPAdapter.
+</code></pre>
+<p>client &#x63A5;&#x7740;&#x8C03;&#x7528; <code>read_doc</code>&#xFF0C;&#x7EC8;&#x7AEF;&#x6253;&#x5370;&#x8BE5;&#x9875;&#x7F13;&#x5B58;&#x7684; Markdown&#xFF0C;&#x5F00;&#x5934;&#x662F;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">Connect LangChain agents to MCP servers with MCPAdapter.
+</code></pre>
+<p>&#x540E;&#x9762;&#x4ECD;&#x662F;&#x5B89;&#x88C5;&#x3001;Quickstart&#x3001;Transports &#x8FD9;&#x4E9B;&#x6BB5;&#x843D;&#x3002;&#x8BFE;&#x7A0B;&#x8FD8;&#x7ED9;&#x51FA;&#x4E00;&#x79CD;&#x590D;&#x67E5;&#x529E;&#x6CD5;&#xFF1A;&#x7528; <code>tee</code> &#x628A;&#x8F93;&#x51FA;&#x5B58;&#x4E0B;&#x6765;&#xFF0C;&#x518D; grep &#x90A3;&#x53E5;&#x5BFC;&#x5165;&#x3002;<code>.gitignore</code> &#x5DF2;&#x7ECF;&#x5FFD;&#x7565; <code>page.txt</code>&#x3002;</p>
+<pre class="language-"><code class="lang-bash">uv run python <span class="token parameter variable">-u</span> 03_client.py <span class="token operator">|</span> <span class="token function">tee</span> page.txt
+<span class="token function">grep</span> <span class="token string">&apos;from langchain.mcp import&apos;</span> page.txt
+</code></pre>
+<p>&#x5BF9;&#x8FD9;&#x6B21;&#x8BFB;&#x5230;&#x7684; overview &#x6267;&#x884C; grep&#xFF0C;&#x7ED3;&#x679C;&#x4ECD;&#x662F;&#x4E09;&#x884C;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">from langchain.mcp import MCPAdapter
+&gt; from langchain.mcp import MCPAdapter
+from langchain.mcp import MCPAdapter
+</code></pre>
+<p><code>-u</code> &#x5173;&#x6389; Python &#x7684;&#x8F93;&#x51FA;&#x7F13;&#x51B2;&#xFF0C;&#x7BA1;&#x9053;&#x53E6;&#x4E00;&#x5934;&#x624D;&#x80FD;&#x53CA;&#x65F6;&#x770B;&#x5230;&#x5217;&#x8868;&#x548C;&#x63D0;&#x793A;&#x3002;<code>read_doc</code> &#x8BFB;&#x7684;&#x4ECD;&#x662F;&#x672C;&#x5730; <code>llms-full.txt</code>&#xFF0C;&#x4E0D;&#x4F1A;&#x6309;&#x8FD9;&#x4E2A; URL &#x518D;&#x53BB;&#x7F51;&#x4E0A;&#x6293;&#x9875;&#x9762;&#x3002;&#x5730;&#x5740;&#x5FC5;&#x987B;&#x662F;&#x641C;&#x7D22;&#x7ED3;&#x679C;&#x91CC;&#x7684;&#x5B8C;&#x6574; URL&#xFF1B;&#x5C11;&#x4E00;&#x6BB5;&#x8DEF;&#x5F84;&#xFF0C;&#x5DE5;&#x5177;&#x4F1A;&#x8FD4;&#x56DE; <code>Page not found.</code>&#x3002;</p>
+<h3 id="5-&#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;_1"><a name="5-&#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;_1" class="anchor-navigation-ex-anchor" href="#5-&#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;_1"><i class="fa fa-link" aria-hidden="true"></i></a>1.4.5. 5. &#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;</h3>
+<p>&#x540C;&#x4E00;&#x5BF9;&#x5DE5;&#x5177;&#x73B0;&#x5728;&#x6709;&#x4E86;&#x7B2C;&#x56DB;&#x79CD;&#x8C03;&#x7528;&#x65B9;&#x5F0F;&#xFF1A;&#x81EA;&#x5DF1;&#x5199;&#x7684; Python client&#x3002;</p>
+<ol>
+<li>&#x65B0;&#x589E; <code>03_client.py</code>&#xFF0C;&#x7528; <code>Client(Path(&quot;docs.py&quot;))</code> &#x901A;&#x8FC7; stdio &#x8FDE;&#x63A5; <code>mydocs</code>&#x3002;</li>
+<li>&#x8FD0;&#x884C;&#x540E;&#x5217;&#x51FA; <code>search_docs</code>&#x3001;<code>read_doc</code>&#xFF0C;&#x5E76;&#x6253;&#x5370; 4 &#x4E2A; MCP &#x6587;&#x6863;&#x5730;&#x5740;&#x3002;</li>
+<li>&#x4EBA;&#x624B;&#x8D34;&#x4E0A; <code>/index</code> &#x540E;&#xFF0C;&#x8BFB;&#x5230; overview&#xFF0C;grep &#x4ECD;&#x80FD;&#x627E;&#x5230; <code>from langchain.mcp import MCPAdapter</code>&#x3002;</li>
+<li>&#x8FD9;&#x4E00;&#x6B65;&#x6CA1;&#x6709;&#x6A21;&#x578B;&#xFF0C;&#x4E5F;&#x6CA1;&#x6709; dcode&#x3002;&#x9009;&#x54EA;&#x4E00;&#x9875;&#x7531;&#x4EBA;&#x51B3;&#x5B9A;&#xFF0C;&#x987A;&#x5E8F;&#x7531;&#x811A;&#x672C;&#x51B3;&#x5B9A;&#x3002;</li>
+</ol>
+<p><code>docs.py</code> &#x4E0D;&#x7528;&#x6539;&#x3002;&#x4E0B;&#x4E00;&#x6B65;&#x6309;&#x8BFE;&#x7A0B; <strong>07A &#xB7; Let the model choose</strong>&#xFF0C;&#x628A; <code>adapter.list_tools()</code> &#x8FD4;&#x56DE;&#x7684;&#x5DE5;&#x5177;&#x4EA4;&#x7ED9; agent&#xFF0C;&#x8BA9;&#x6A21;&#x578B;&#x81EA;&#x5DF1;&#x51B3;&#x5B9A;&#x5148;&#x641C;&#x8FD8;&#x662F;&#x5148;&#x8BFB;&#x3002;</p>
+<p>2026-12-21</p>
+<h2 id="&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x8BA9;&#x6A21;&#x578B;&#x81EA;&#x5DF1;&#x9009;&#x5DE5;&#x5177;&#xFF0C;&#x5E76;&#x628A;-openai-&#x6362;&#x6210;-glm"><a name="&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x8BA9;&#x6A21;&#x578B;&#x81EA;&#x5DF1;&#x9009;&#x5DE5;&#x5177;&#xFF0C;&#x5E76;&#x628A;-openai-&#x6362;&#x6210;-glm" class="anchor-navigation-ex-anchor" href="#&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x8BA9;&#x6A21;&#x578B;&#x81EA;&#x5DF1;&#x9009;&#x5DE5;&#x5177;&#xFF0C;&#x5E76;&#x628A;-openai-&#x6362;&#x6210;-glm"><i class="fa fa-link" aria-hidden="true"></i></a>1.5. &#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x8BA9;&#x6A21;&#x578B;&#x81EA;&#x5DF1;&#x9009;&#x5DE5;&#x5177;&#xFF0C;&#x5E76;&#x628A; OpenAI &#x6362;&#x6210; GLM</h2>
+<p>&#x5DE5;&#x4F5C;&#x76EE;&#x5F55;&#x4ECD;&#x662F; <code>/Users/admin/Codes/langchain</code>&#xFF0C;&#x5206;&#x652F;&#x4ECD;&#x662F; <code>project/mcp-hands-on</code>&#x3002;&#x8FD9;&#x4E00;&#x6B65;&#x5BF9;&#x5E94;&#x8BFE;&#x7A0B; <strong>07A &#xB7; Let the model choose</strong>&#x3002;&#x4E0A;&#x4E00;&#x7AE0;&#x7684; <code>03_client.py</code> &#x7531;&#x811A;&#x672C;&#x6309;&#x56FA;&#x5B9A;&#x987A;&#x5E8F;&#x8C03;&#x7528;&#x5DE5;&#x5177;&#xFF0C;&#x9009;&#x54EA;&#x4E00;&#x9875;&#x7531;&#x4EBA;&#x51B3;&#x5B9A;&#x3002;&#x73B0;&#x5728;&#x628A; <code>adapter.list_tools()</code> &#x8FD4;&#x56DE;&#x7684;&#x5DE5;&#x5177;&#x4EA4;&#x7ED9; <code>create_agent</code>&#xFF0C;&#x8BA9;&#x6A21;&#x578B;&#x81EA;&#x5DF1;&#x51B3;&#x5B9A;&#x5148;&#x641C;&#x8FD8;&#x662F;&#x5148;&#x8BFB;&#x3002;&#x5B98;&#x65B9;&#x8BF4;&#x660E;&#x89C1; <a href="https://docs.langchain.com/oss/python/langchain/mcp/tools#use-mcp-tools-in-an-agent" target="_blank">Use MCP tools in an agent</a>&#x3002;&#x8BFE;&#x7A0B;&#x5F55;&#x50CF;&#x7528;&#x7684;&#x662F; <code>openai:gpt-6.3-astra</code>&#xFF1B;&#x672C;&#x673A;&#x8FDE;&#x4E0D;&#x4E0A; OpenAI&#xFF0C;&#x6A21;&#x578B;&#x6539;&#x6210;&#x5DF2;&#x7ECF;&#x80FD;&#x7528;&#x7684;&#x667A;&#x8C31; GLM&#x3002;dcode &#x90A3;&#x6B21; Host &#x8FD0;&#x884C;&#x89C1; <a href="deep_agents_code.html">Deep Agents Code</a>&#x3002;</p>
+<p>&#x8FD9;&#x6B21;&#x65B0;&#x589E; <code>04_agent.py</code>&#xFF0C;&#x5E76;&#x5728;&#x672C;&#x5730;&#x51C6;&#x5907; <code>.env</code>&#x3002;<code>docs.py</code>&#x3001;<code>03_client.py</code> &#x6CA1;&#x6709;&#x6539;&#x3002;</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">&#x6587;&#x4EF6;</th>
+<th style="text-align:left">&#x6539;&#x52A8;</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>04_agent.py</code></td>
+<td style="text-align:left">&#x7528; <code>MCPAdapter</code> &#x53D1;&#x73B0;&#x5DE5;&#x5177;&#xFF0C;&#x4EA4;&#x7ED9; agent&#xFF1B;&#x6CE8;&#x91CA; OpenAI&#xFF0C;&#x6539;&#x8D70;&#x667A;&#x8C31; GLM</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>.env</code></td>
+<td style="text-align:left">&#x5199;&#x5165; <code>ZHIPUAI_API_KEY</code>&#x3002;&#x8BE5;&#x6587;&#x4EF6;&#x5DF2;&#x88AB; <code>.gitignore</code> &#x5FFD;&#x7565;&#xFF0C;&#x6587;&#x6863;&#x4E0D;&#x8BB0;&#x5F55;&#x5BC6;&#x94A5;&#x539F;&#x6587;</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1-mcpadapter-&#x628A;-docspy-&#x62C9;&#x8D77;&#x6765;&#xFF0C;&#x518D;&#x628A;-mcp-&#x5DE5;&#x5177;&#x8F6C;&#x6210;-langchain-&#x5DE5;&#x5177;"><a name="1-mcpadapter-&#x628A;-docspy-&#x62C9;&#x8D77;&#x6765;&#xFF0C;&#x518D;&#x628A;-mcp-&#x5DE5;&#x5177;&#x8F6C;&#x6210;-langchain-&#x5DE5;&#x5177;" class="anchor-navigation-ex-anchor" href="#1-mcpadapter-&#x628A;-docspy-&#x62C9;&#x8D77;&#x6765;&#xFF0C;&#x518D;&#x628A;-mcp-&#x5DE5;&#x5177;&#x8F6C;&#x6210;-langchain-&#x5DE5;&#x5177;"><i class="fa fa-link" aria-hidden="true"></i></a>1.5.1. 1. MCPAdapter &#x628A; docs.py &#x62C9;&#x8D77;&#x6765;&#xFF0C;&#x518D;&#x628A; MCP &#x5DE5;&#x5177;&#x8F6C;&#x6210; LangChain &#x5DE5;&#x5177;</h3>
+<p>&#x8BFE;&#x7A0B;&#x811A;&#x672C;&#x7684;&#x9AA8;&#x67B6;&#x8FD8;&#x5728;&#xFF0C;&#x5F53;&#x524D;&#x6587;&#x4EF6;&#x662F;&#xFF1A;</p>
+<pre class="language-"><code class="lang-python"><span class="token triple-quoted-string string">&quot;&quot;&quot;Lecture 07. Run from hands_on with uv run 04_agent.py.&quot;&quot;&quot;</span>
+
+<span class="token keyword">import</span> asyncio
+<span class="token keyword">import</span> os
+<span class="token keyword">from</span> pathlib <span class="token keyword">import</span> Path
+
+<span class="token keyword">from</span> dotenv <span class="token keyword">import</span> load_dotenv
+<span class="token keyword">from</span> langchain<span class="token punctuation">.</span>agents <span class="token keyword">import</span> create_agent
+<span class="token keyword">from</span> langchain<span class="token punctuation">.</span>chat_models <span class="token keyword">import</span> init_chat_model
+<span class="token keyword">from</span> langchain<span class="token punctuation">.</span>mcp <span class="token keyword">import</span> MCPAdapter
+
+SERVER_FILE <span class="token operator">=</span> Path<span class="token punctuation">(</span>__file__<span class="token punctuation">)</span><span class="token punctuation">.</span>with_name<span class="token punctuation">(</span>name<span class="token operator">=</span><span class="token string">&quot;docs.py&quot;</span><span class="token punctuation">)</span>
+
+
+<span class="token keyword">async</span> <span class="token keyword">def</span> <span class="token function">ask_docs</span><span class="token punctuation">(</span>server_address<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    load_dotenv<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token keyword">async</span> <span class="token keyword">with</span> MCPAdapter<span class="token punctuation">(</span>target<span class="token operator">=</span>server_address<span class="token punctuation">)</span> <span class="token keyword">as</span> adapter<span class="token punctuation">:</span>
+        <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">&quot;MCP client:&quot;</span><span class="token punctuation">,</span> <span class="token builtin">type</span><span class="token punctuation">(</span>adapter<span class="token punctuation">.</span>client<span class="token punctuation">)</span><span class="token punctuation">.</span>__name__<span class="token punctuation">)</span>
+        tools <span class="token operator">=</span> <span class="token keyword">await</span> adapter<span class="token punctuation">.</span>list_tools<span class="token punctuation">(</span><span class="token punctuation">)</span>
+        <span class="token keyword">for</span> tool <span class="token keyword">in</span> tools<span class="token punctuation">:</span>
+            <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">&quot;Available:&quot;</span><span class="token punctuation">,</span> tool<span class="token punctuation">.</span>name<span class="token punctuation">,</span> <span class="token string">&quot;-&quot;</span><span class="token punctuation">,</span> tool<span class="token punctuation">.</span>description<span class="token punctuation">)</span>
+            <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">&quot;LangChain tool:&quot;</span><span class="token punctuation">,</span> <span class="token builtin">type</span><span class="token punctuation">(</span>tool<span class="token punctuation">)</span><span class="token punctuation">.</span>__name__<span class="token punctuation">,</span> <span class="token string">&quot;Inputs:&quot;</span><span class="token punctuation">,</span> tool<span class="token punctuation">.</span>args<span class="token punctuation">)</span>
+
+        <span class="token keyword">if</span> <span class="token keyword">not</span> tools<span class="token punctuation">:</span>
+            <span class="token keyword">raise</span> RuntimeError<span class="token punctuation">(</span><span class="token string">&quot;Check the available tool names.&quot;</span><span class="token punctuation">)</span>
+
+        <span class="token comment"># model = init_chat_model(</span>
+        <span class="token comment">#     model=&quot;openai:gpt-6.3-astra&quot;,</span>
+        <span class="token comment">#     reasoning_effort=&quot;medium&quot;,</span>
+        <span class="token comment"># )</span>
+        model <span class="token operator">=</span> init_chat_model<span class="token punctuation">(</span>
+            model<span class="token operator">=</span><span class="token string">&quot;glm-4.7-flash&quot;</span><span class="token punctuation">,</span>
+            model_provider<span class="token operator">=</span><span class="token string">&quot;openai&quot;</span><span class="token punctuation">,</span>
+            base_url<span class="token operator">=</span><span class="token string">&quot;https://open.bigmodel.cn/api/paas/v4/&quot;</span><span class="token punctuation">,</span>
+            api_key<span class="token operator">=</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">&quot;ZHIPUAI_API_KEY&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            use_responses_api<span class="token operator">=</span><span class="token boolean">False</span><span class="token punctuation">,</span>
+        <span class="token punctuation">)</span>
+        agent <span class="token operator">=</span> create_agent<span class="token punctuation">(</span>
+            model<span class="token operator">=</span>model<span class="token punctuation">,</span>
+            tools<span class="token operator">=</span>tools<span class="token punctuation">,</span>
+            system_prompt<span class="token operator">=</span><span class="token string">&quot;Check the official documentation before answering.&quot;</span><span class="token punctuation">,</span>
+        <span class="token punctuation">)</span>
+        result <span class="token operator">=</span> <span class="token keyword">await</span> agent<span class="token punctuation">.</span>ainvoke<span class="token punctuation">(</span>
+            <span class="token builtin">input</span><span class="token operator">=</span><span class="token punctuation">{</span>
+                <span class="token string">&quot;messages&quot;</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>
+                    <span class="token punctuation">{</span>
+                        <span class="token string">&quot;role&quot;</span><span class="token punctuation">:</span> <span class="token string">&quot;user&quot;</span><span class="token punctuation">,</span>
+                        <span class="token string">&quot;content&quot;</span><span class="token punctuation">:</span> <span class="token punctuation">(</span>
+                            <span class="token string">&quot;Which import lets create_agent use MCP tools with &quot;</span>
+                            <span class="token string">&quot;LangChain&apos;s built-in Python integration? Link the guide.&quot;</span>
+                        <span class="token punctuation">)</span><span class="token punctuation">,</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">]</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">)</span>
+
+    <span class="token keyword">for</span> message <span class="token keyword">in</span> result<span class="token punctuation">[</span><span class="token string">&quot;messages&quot;</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
+        <span class="token keyword">if</span> message<span class="token punctuation">.</span><span class="token builtin">type</span> <span class="token operator">==</span> <span class="token string">&quot;ai&quot;</span><span class="token punctuation">:</span>
+            <span class="token keyword">for</span> call <span class="token keyword">in</span> message<span class="token punctuation">.</span>tool_calls<span class="token punctuation">:</span>
+                <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">&quot;Requested:&quot;</span><span class="token punctuation">,</span> call<span class="token punctuation">[</span><span class="token string">&quot;name&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span> call<span class="token punctuation">[</span><span class="token string">&quot;args&quot;</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+        <span class="token keyword">elif</span> message<span class="token punctuation">.</span><span class="token builtin">type</span> <span class="token operator">==</span> <span class="token string">&quot;tool&quot;</span><span class="token punctuation">:</span>
+            <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">&quot;Returned:&quot;</span><span class="token punctuation">,</span> message<span class="token punctuation">.</span>name<span class="token punctuation">,</span> message<span class="token punctuation">.</span>status<span class="token punctuation">)</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span>result<span class="token punctuation">[</span><span class="token string">&quot;messages&quot;</span><span class="token punctuation">]</span><span class="token punctuation">[</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">.</span>text<span class="token punctuation">)</span>
+
+
+<span class="token keyword">if</span> __name__ <span class="token operator">==</span> <span class="token string">&quot;__main__&quot;</span><span class="token punctuation">:</span>
+    asyncio<span class="token punctuation">.</span>run<span class="token punctuation">(</span>main<span class="token operator">=</span>ask_docs<span class="token punctuation">(</span>server_address<span class="token operator">=</span>SERVER_FILE<span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre>
+<p>&#x548C;&#x4E0A;&#x4E00;&#x7AE0;&#x76F8;&#x6BD4;&#xFF0C;&#x6709;&#x4E09;&#x5904;&#x5165;&#x53E3;&#x53D8;&#x4E86;&#xFF1A;</p>
+<ul>
+<li><code>03_client.py</code> &#x7528;&#x7684;&#x662F; <code>from fastmcp import Client</code>&#x3002;&#x8FD9;&#x91CC;&#x6539;&#x6210; <code>from langchain.mcp import MCPAdapter</code>&#x3002;&#x5BFC;&#x5165;&#x8FD9;&#x4E2A; beta &#x547D;&#x540D;&#x7A7A;&#x95F4;&#x65F6;&#xFF0C;&#x8FDB;&#x7A0B;&#x4F1A;&#x6253;&#x51FA;&#x4E00;&#x6B21; <code>LangChainBetaWarning</code>&#x3002;</li>
+<li><code>SERVER_FILE</code> &#x4ECD;&#x6307;&#x5411;&#x65C1;&#x8FB9;&#x7684; <code>docs.py</code>&#x3002;<code>MCPAdapter</code> &#x5E95;&#x4E0B;&#x8FD8;&#x662F; FastMCP client&#xFF1A;&#x770B;&#x5230;&#x672C;&#x5730;&#x811A;&#x672C;&#x8DEF;&#x5F84;&#x540E;&#xFF0C;&#x7528; stdio &#x628A; <code>mydocs</code> &#x62C9;&#x8D77;&#x6765;&#x3002;</li>
+<li><code>adapter.list_tools()</code> &#x8FD4;&#x56DE;&#x7684;&#x5DF2;&#x7ECF;&#x662F; LangChain &#x5DE5;&#x5177;&#xFF0C;&#x53EF;&#x4EE5;&#x76F4;&#x63A5;&#x4EA4;&#x7ED9; <code>create_agent</code>&#x3002;&#x6A21;&#x578B;&#x9009;&#x5DE5;&#x5177;&#x3001;LangChain &#x53BB;&#x8C03; MCP&#x3001;&#x7ED3;&#x679C;&#x518D;&#x56DE;&#x5230;&#x6A21;&#x578B;&#x3002;&#x5B98;&#x65B9; quickstart &#x4E5F;&#x662F;&#x8FD9;&#x4E2A;&#x987A;&#x5E8F;&#xFF1A;&#x5148; <code>list_tools()</code>&#xFF0C;&#x518D; <code>create_agent</code>&#x3002;</li>
+</ul>
+<p><code>async with MCPAdapter(...)</code> &#x5FC5;&#x987B;&#x5305;&#x4F4F; <code>agent.ainvoke</code>&#x3002;&#x5DE5;&#x5177;&#x5BF9;&#x8C61;&#x63E1;&#x7740;&#x8FD9;&#x6761; client &#x8FDE;&#x63A5;&#xFF1B;adapter &#x4E00;&#x9000;&#x51FA;&#xFF0C;&#x540E;&#x9762;&#x5C31;&#x4E0D;&#x80FD;&#x518D;&#x8C03; <code>search_docs</code>&#x3001;<code>read_doc</code>&#x3002;&#x6253;&#x5370; <code>Requested</code> / <code>Returned</code> &#x653E;&#x5728; <code>async with</code> &#x5916;&#x9762;&#xFF0C;&#x56E0;&#x4E3A;&#x90A3;&#x65F6;&#x6D88;&#x606F;&#x5217;&#x8868;&#x5DF2;&#x7ECF;&#x9F50;&#x4E86;&#xFF0C;&#x53EA;&#x662F;&#x56DE;&#x770B;&#x8FD9;&#x6B21;&#x8DD1;&#x8FC7;&#x54EA;&#x4E9B;&#x8C03;&#x7528;&#x3002;</p>
+<p>&#x8BFE;&#x7A0B;&#x539F;&#x9898;&#x6CA1;&#x53D8;&#xFF1A;</p>
+<blockquote>
+<p>Which import lets create_agent use MCP tools with LangChain&apos;s built-in Python integration? Link the guide.</p>
+</blockquote>
+<p>&#x7CFB;&#x7EDF;&#x63D0;&#x793A;&#x662F; <code>Check the official documentation before answering.</code>&#xFF0C;&#x8981;&#x6C42;&#x5148;&#x67E5;&#x6587;&#x6863;&#x518D;&#x56DE;&#x7B54;&#x3002;</p>
+<h3 id="2-&#x6CE8;&#x91CA;-openai&#xFF0C;&#x6539;&#x7528;&#x667A;&#x8C31;&#x7684;-openai-&#x517C;&#x5BB9;&#x63A5;&#x53E3;"><a name="2-&#x6CE8;&#x91CA;-openai&#xFF0C;&#x6539;&#x7528;&#x667A;&#x8C31;&#x7684;-openai-&#x517C;&#x5BB9;&#x63A5;&#x53E3;" class="anchor-navigation-ex-anchor" href="#2-&#x6CE8;&#x91CA;-openai&#xFF0C;&#x6539;&#x7528;&#x667A;&#x8C31;&#x7684;-openai-&#x517C;&#x5BB9;&#x63A5;&#x53E3;"><i class="fa fa-link" aria-hidden="true"></i></a>1.5.2. 2. &#x6CE8;&#x91CA; OpenAI&#xFF0C;&#x6539;&#x7528;&#x667A;&#x8C31;&#x7684; OpenAI &#x517C;&#x5BB9;&#x63A5;&#x53E3;</h3>
+<p>&#x8BFE;&#x7A0B;&#x793A;&#x4F8B;&#x5199;&#x7684;&#x662F;&#xFF1A;</p>
+<pre class="language-"><code class="lang-python">model <span class="token operator">=</span> init_chat_model<span class="token punctuation">(</span>
+    model<span class="token operator">=</span><span class="token string">&quot;openai:gpt-6.3-astra&quot;</span><span class="token punctuation">,</span>
+    reasoning_effort<span class="token operator">=</span><span class="token string">&quot;medium&quot;</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+</code></pre>
+<p>&#x8FD9;&#x4F1A;&#x53BB;&#x8C03; OpenAI&#x3002;&#x672C;&#x673A;&#x524D;&#x9762;&#x5DF2;&#x7ECF;&#x786E;&#x8BA4;&#x8FC7;&#xFF0C;&#x76F4;&#x8FDE; <code>api.openai.com</code> &#x4F1A;&#x5728;&#x8FDE;&#x63A5;&#x9636;&#x6BB5;&#x5931;&#x8D25;&#x3002;&#x8BFE;&#x7A0B; README &#x4E5F;&#x5199;&#x4E86;&#xFF1A;&#x7528;&#x4F60;&#x80FD;&#x8BBF;&#x95EE;&#x7684;&#x6A21;&#x578B;&#xFF0C;&#x5FC5;&#x8981;&#x65F6;&#x6539; reasoning &#x9009;&#x9879;&#x3002;&#x6240;&#x4EE5;&#x628A; GPT &#x90A3;&#x6BB5;&#x7559;&#x5728;&#x6CE8;&#x91CA;&#x91CC;&#xFF0C;&#x6539;&#x6210;&#x667A;&#x8C31;&#x3002;</p>
+<p>&#x667A;&#x8C31;&#x63D0;&#x4F9B; OpenAI &#x517C;&#x5BB9;&#x63A5;&#x53E3;&#xFF0C;&#x5730;&#x5740;&#x662F; <code>https://open.bigmodel.cn/api/paas/v4/</code>&#x3002;<code>init_chat_model</code> &#x7EE7;&#x7EED;&#x7528; <code>model_provider=&quot;openai&quot;</code>&#xFF0C;&#x4F46;&#x8981;&#x53E6;&#x5916;&#x5199;&#x4E0A;&#xFF1A;</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">&#x53C2;&#x6570;</th>
+<th style="text-align:left">&#x4F5C;&#x7528;</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>base_url</code></td>
+<td style="text-align:left">&#x628A;&#x8BF7;&#x6C42;&#x4ECE; OpenAI &#x6307;&#x5230;&#x667A;&#x8C31;</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>api_key</code></td>
+<td style="text-align:left">&#x8BFB; <code>.env</code> &#x91CC;&#x7684; <code>ZHIPUAI_API_KEY</code>&#x3002;<code>ChatOpenAI</code> &#x9ED8;&#x8BA4;&#x627E;&#x7684;&#x662F; <code>OPENAI_API_KEY</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>use_responses_api=False</code></td>
+<td style="text-align:left">&#x667A;&#x8C31;&#x8D70; Chat Completions&#x3002;&#x4E0D;&#x5173;&#x7684;&#x8BDD;&#xFF0C;&#x90E8;&#x5206; OpenAI &#x8DEF;&#x5F84;&#x4F1A;&#x53BB;&#x6253; Responses API</td>
+</tr>
+</tbody>
+</table>
+<p>dcode &#x91CC;&#x914D; GLM &#x65F6;&#x4E5F;&#x662F;&#x540C;&#x4E00;&#x5957;&#x5730;&#x5740;&#xFF0C;&#x5E76;&#x4E14;&#x5173;&#x6389;&#x4E86; Responses API&#x3002;&#x5BC6;&#x94A5;&#x4ECE; <a href="https://bigmodel.cn/usercenter/proj-mgmt/apikeys" target="_blank">&#x667A;&#x8C31; API Keys</a> &#x6765;&#xFF0C;&#x8FD9;&#x91CC;&#x53EA;&#x5199;&#x73AF;&#x5883;&#x53D8;&#x91CF;&#x540D;&#x3002;</p>
+<p>&#x8BFE;&#x7A0B;&#x539F;&#x6765;&#x7684; <code>reasoning_effort=&quot;medium&quot;</code> &#x4E0D;&#x80FD;&#x539F;&#x6837;&#x7559;&#x7ED9; GLM 5.3&#x3002;&#x7B2C;&#x4E00;&#x6B21;&#x6309; <code>glm-5.3-flash</code>&#x3001;<code>reasoning_effort=&quot;medium&quot;</code> &#x8DD1;&#x65F6;&#xFF0C;&#x5DE5;&#x5177;&#x5DF2;&#x7ECF;&#x5217;&#x51FA;&#x6765;&#x4E86;&#xFF0C;&#x6A21;&#x578B;&#x8BF7;&#x6C42;&#x88AB;&#x667A;&#x8C31;&#x62D2;&#x7EDD;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">openai.BadRequestError: Error code: 400 - &#x8BE5;&#x6A21;&#x578B;&#x59CB;&#x7EC8;&#x601D;&#x8003;&#xFF0C;&#x4E0D;&#x652F;&#x6301;&#x5173;&#x95ED;&#x601D;&#x8003;&#xFF1B;&#x8BF7;&#x4F7F;&#x7528; low&#x3001;high &#x6216; max&#x3002;
+</code></pre>
+<p>&#x6539;&#x6210; <code>high</code> &#x540E;&#x518D;&#x8DD1;&#xFF0C;&#x63A5;&#x53E3;&#x5DF2;&#x7ECF;&#x63A5;&#x53D7;&#x53C2;&#x6570;&#xFF0C;&#x4F46;&#x8D26;&#x53F7;&#x8FD4;&#x56DE;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">openai.RateLimitError: Error code: 429 - &#x4F59;&#x989D;&#x4E0D;&#x8DB3;&#x6216;&#x65E0;&#x53EF;&#x7528;&#x8D44;&#x6E90;&#x5305;,&#x8BF7;&#x5145;&#x503C;&#x3002;
+</code></pre>
+<p>&#x968F;&#x540E;&#x5BF9;&#x51E0;&#x4E2A; GLM &#x540D;&#x5B57;&#x505A;&#x4E86;&#x4E00;&#x6B21;&#x77ED;&#x8BF7;&#x6C42;&#x3002;<code>glm-5.3-flash</code>&#x3001;<code>glm-5.3-flashx</code>&#x3001;<code>glm-5.3</code>&#x3001;<code>glm-5.4</code> &#x90FD;&#x662F; 429&#x3002;&#x8FD8;&#x80FD;&#x7528;&#x7684;&#x662F; <code>glm-4-flash</code>&#x3001;<code>glm-4.5-flash</code>&#x3001;<code>glm-4.7-flash</code>&#x3002;<code>glm-4-flash</code> &#x80FD;&#x8DD1;&#x5B8C;&#xFF0C;&#x4F46;&#x53EA;&#x641C;&#x4E86;&#x4E00;&#x6B21;&#x5E26;&#x7A7A;&#x683C;&#x7684;&#x53E5;&#x5B50;&#xFF0C;&#x6CA1;&#x6709;&#x6253;&#x5F00;&#x9875;&#x9762;&#xFF0C;&#x6700;&#x540E;&#x8BA9;&#x4EBA;&#x53BB;&#x770B; <code>langchain.readthedocs.io</code>&#x3002;&#x5F53;&#x524D;&#x6587;&#x4EF6;&#x56E0;&#x6B64;&#x6539;&#x6210; <code>glm-4.7-flash</code>&#xFF0C;&#x4E5F;&#x4E0D;&#x518D;&#x4F20; <code>reasoning_effort</code>&#x3002;</p>
+<h3 id="3-&#x8DD1;&#x8D77;&#x6765;&#x540E;&#xFF0C;&#x5148;&#x770B;&#x5230;-available&#xFF0C;&#x518D;&#x770B;&#x5230;&#x6A21;&#x578B;&#x81EA;&#x5DF1;&#x7684;-requested"><a name="3-&#x8DD1;&#x8D77;&#x6765;&#x540E;&#xFF0C;&#x5148;&#x770B;&#x5230;-available&#xFF0C;&#x518D;&#x770B;&#x5230;&#x6A21;&#x578B;&#x81EA;&#x5DF1;&#x7684;-requested" class="anchor-navigation-ex-anchor" href="#3-&#x8DD1;&#x8D77;&#x6765;&#x540E;&#xFF0C;&#x5148;&#x770B;&#x5230;-available&#xFF0C;&#x518D;&#x770B;&#x5230;&#x6A21;&#x578B;&#x81EA;&#x5DF1;&#x7684;-requested"><i class="fa fa-link" aria-hidden="true"></i></a>1.5.3. 3. &#x8DD1;&#x8D77;&#x6765;&#x540E;&#xFF0C;&#x5148;&#x770B;&#x5230; Available&#xFF0C;&#x518D;&#x770B;&#x5230;&#x6A21;&#x578B;&#x81EA;&#x5DF1;&#x7684; Requested</h3>
+<p>&#x5728;&#x9879;&#x76EE;&#x76EE;&#x5F55;&#x6267;&#x884C;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">(langchain-demo) admin@Admins-MacBook-Pro langchain % uv run 04_agent.py
+</code></pre>
+<p>&#x5F00;&#x5934;&#x4ECD;&#x662F; FastMCP banner&#xFF0C;&#x4EE5;&#x53CA;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">/Users/admin/Codes/langchain/04_agent.py:10: LangChainBetaWarning: `langchain.mcp` is in beta. It is actively being worked on, so the API may change.
+  from langchain.mcp import MCPAdapter
+...
+[12/21/26 13:36:26] INFO     Starting MCP server &apos;mydocs&apos; with  transport.py:241
+                             transport &apos;stdio&apos;
+MCP client: Client
+Available: search_docs - Find URLs by keyword or path, such as &apos;python/langchain/mcp&apos;.
+LangChain tool: StructuredTool Inputs: {&apos;query&apos;: {&apos;type&apos;: &apos;string&apos;}}
+Available: read_doc - Read a page using an exact URL returned by search_docs.
+LangChain tool: StructuredTool Inputs: {&apos;url&apos;: {&apos;type&apos;: &apos;string&apos;}}
+</code></pre>
+<p>&#x8FD9;&#x51E0;&#x884C;&#x5206;&#x522B;&#x5BF9;&#x5E94;&#x811A;&#x672C;&#x524D;&#x534A;&#x6BB5;&#xFF1A;</p>
+<ul>
+<li><code>LangChainBetaWarning</code>&#xFF1A;&#x5BFC;&#x5165; <code>langchain.mcp</code> &#x65F6;&#x5C31;&#x4F1A;&#x51FA;&#x73B0;&#xFF0C;&#x8BFE;&#x7A0B;&#x5F55;&#x50CF;&#x91CC;&#x4E5F;&#x6709;&#x3002;</li>
+<li>banner &#x548C; <code>Starting MCP server &apos;mydocs&apos;</code>&#xFF1A;adapter &#x5DF2;&#x7ECF;&#x628A; <code>docs.py</code> &#x62C9;&#x8D77;&#x6765;&#x4E86;&#x3002;</li>
+<li><code>MCP client: Client</code>&#xFF1A;<code>adapter.client</code> &#x4ECD;&#x662F; FastMCP &#x7684; <code>Client</code>&#x3002;</li>
+<li><code>Available</code>&#xFF1A;MCP &#x5DE5;&#x5177;&#x539F;&#x540D;&#x3001;&#x63CF;&#x8FF0;&#x3002;&#x8FD9;&#x91CC;&#x6CA1;&#x6709; dcode &#x90A3;&#x79CD; <code>mydocs_</code> &#x524D;&#x7F00;&#x3002;</li>
+<li><code>LangChain tool: StructuredTool</code>&#xFF1A;<code>list_tools()</code> &#x5DF2;&#x7ECF;&#x628A; MCP &#x5DE5;&#x5177;&#x8F6C;&#x6210; LangChain &#x7684; <code>StructuredTool</code>&#xFF0C;&#x8F93;&#x5165;&#x5B57;&#x6BB5;&#x4ECD;&#x662F; <code>query</code> &#x548C; <code>url</code>&#x3002;</li>
+</ul>
+<p>&#x8BFE;&#x7A0B;&#x8BA9;&#x4F60;&#x5BF9;&#x6BD4;&#x4E09;&#x5217;&#xFF1A;<strong>Available</strong> &#x662F;&#x53D1;&#x73B0;&#x5230;&#x7684;&#x5DE5;&#x5177;&#xFF0C;<strong>Requested</strong> &#x662F;&#x6A21;&#x578B;&#x9009;&#x4E86;&#x4EC0;&#x4E48;&#x3001;&#x4F20;&#x4E86;&#x4EC0;&#x4E48;&#x53C2;&#x6570;&#xFF0C;<strong>Returned</strong> &#x662F;&#x8C03;&#x7528;&#x7ED3;&#x679C;&#x548C;&#x72B6;&#x6001;&#x3002;</p>
+<h3 id="4-&#x5E26;&#x7A7A;&#x683C;&#x7684;&#x67E5;&#x8BE2;&#x5BF9;&#x4E0D;&#x4E0A;-url&#xFF0C;&#x6A21;&#x578B;&#x540E;&#x6765;&#x6539;&#x641C;-mcp-&#x624D;&#x8BFB;&#x5230;&#x9875;&#x9762;"><a name="4-&#x5E26;&#x7A7A;&#x683C;&#x7684;&#x67E5;&#x8BE2;&#x5BF9;&#x4E0D;&#x4E0A;-url&#xFF0C;&#x6A21;&#x578B;&#x540E;&#x6765;&#x6539;&#x641C;-mcp-&#x624D;&#x8BFB;&#x5230;&#x9875;&#x9762;" class="anchor-navigation-ex-anchor" href="#4-&#x5E26;&#x7A7A;&#x683C;&#x7684;&#x67E5;&#x8BE2;&#x5BF9;&#x4E0D;&#x4E0A;-url&#xFF0C;&#x6A21;&#x578B;&#x540E;&#x6765;&#x6539;&#x641C;-mcp-&#x624D;&#x8BFB;&#x5230;&#x9875;&#x9762;"><i class="fa fa-link" aria-hidden="true"></i></a>1.5.4. 4. &#x5E26;&#x7A7A;&#x683C;&#x7684;&#x67E5;&#x8BE2;&#x5BF9;&#x4E0D;&#x4E0A; URL&#xFF0C;&#x6A21;&#x578B;&#x540E;&#x6765;&#x6539;&#x641C; MCP &#x624D;&#x8BFB;&#x5230;&#x9875;&#x9762;</h3>
+<p><code>search_docs</code> &#x53EA;&#x505A; URL &#x5B50;&#x4E32;&#x5339;&#x914D;&#x3002;&#x67E5;&#x8BE2;&#x8BCD;&#x5199;&#x6210; <code>python/langchain/mcp</code> &#x65F6;&#xFF0C;&#x4F1A;&#x7A33;&#x5B9A;&#x6253;&#x51FA; 4 &#x4E2A; Python MCP &#x5730;&#x5740;&#x3002;&#x6A21;&#x578B;&#x8FD9;&#x6B21;&#x6CA1;&#x6709;&#x5148;&#x7528;&#x8FD9;&#x4E2A;&#x8DEF;&#x5F84;&#xFF0C;&#x800C;&#x662F;&#x628A;&#x95EE;&#x9898;&#x62C6;&#x6210;&#x82F1;&#x6587;&#x53E5;&#x5B50;&#x53BB;&#x641C;&#x3002;&#x4F8B;&#x5982;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">Requested: search_docs {&apos;query&apos;: &apos;MCP tools LangChain Python import create_agent&apos;}
+Requested: search_docs {&apos;query&apos;: &apos;create_agent MCP tools LangChain import&apos;}
+Returned: search_docs success
+Returned: search_docs success
+</code></pre>
+<p><code>Returned: ... success</code> &#x53EA;&#x8BF4;&#x660E; MCP &#x8C03;&#x7528;&#x672C;&#x8EAB;&#x6210;&#x529F;&#x4E86;&#x3002;&#x5E26;&#x7A7A;&#x683C;&#x7684;&#x53E5;&#x5B50;&#x5BF9;&#x4E0D;&#x4E0A;&#x4EFB;&#x4F55; URL&#xFF0C;&#x5DE5;&#x5177;&#x8FD4;&#x56DE;&#x7684;&#x662F;&#x7A7A;&#x5217;&#x8868;&#x3002;&#x540E;&#x9762;&#x5B83;&#x53C8;&#x8BD5;&#x4E86; <code>langchain mcp</code>&#x3001;<code>mcp langchain python</code>&#x3001;<code>langchain mcp tools</code> &#x7B49;&#xFF0C;&#x4E2D;&#x95F4;&#x8FDE;&#x7EED;&#x591A;&#x6B21; <code>search_docs</code>&#xFF0C;&#x4E00;&#x76F4;&#x6CA1;&#x6709;&#x8C03;&#x7528; <code>read_doc</code>&#x3002;</p>
+<p>&#x76F4;&#x5230;&#x67E5;&#x8BE2;&#x6536;&#x6210;&#x5355;&#x4E2A;&#x8BCD; <code>MCP</code>&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">Requested: search_docs {&apos;query&apos;: &apos;MCP&apos;}
+Returned: search_docs success
+Requested: read_doc {&apos;url&apos;: &apos;https://docs.langchain.com/oss/python/langchain/mcp/index&apos;}
+Returned: read_doc success
+Requested: read_doc {&apos;url&apos;: &apos;https://docs.langchain.com/oss/python/langchain/mcp/tools&apos;}
+Returned: read_doc success
+</code></pre>
+<p><code>search_docs(&quot;MCP&quot;)</code> &#x4F1A;&#x547D;&#x4E2D; 51 &#x4E2A;&#x5730;&#x5740;&#xFF0C;&#x91CC;&#x9762;&#x5305;&#x542B; Python MCP &#x7684; overview &#x548C; tools &#x9875;&#x3002;&#x6A21;&#x578B;&#x4ECE;&#x8FD9;&#x4EFD;&#x8F83;&#x957F;&#x7684;&#x5217;&#x8868;&#x91CC;&#x6311;&#x4E86;&#x4E24;&#x4E2A;&#x5B8C;&#x6574; URL&#xFF0C;&#x518D;&#x4EA4;&#x7ED9; <code>read_doc</code>&#x3002;&#x8FD9;&#x548C;&#x524D;&#x51E0;&#x7AE0;&#x4EBA;&#x624B;&#x641C;&#x7D22; <code>python/langchain/mcp</code> &#x4E0D;&#x540C;&#xFF1A;&#x8DEF;&#x5F84;&#x67E5;&#x8BE2;&#x66F4;&#x77ED;&#x3001;&#x66F4;&#x51C6;&#xFF1B;&#x6A21;&#x578B;&#x8FD9;&#x6B21;&#x662F;&#x5148;&#x7A7A;&#x641C;&#x591A;&#x6B21;&#xFF0C;&#x518D;&#x7528;&#x8F83;&#x5BBD;&#x7684;&#x8BCD;&#x627E;&#x5230;&#x9875;&#x9762;&#x3002;</p>
+<p>&#x7EC8;&#x7AEF;&#x91CC;&#x8FD9;&#x4E24;&#x6B21; <code>read_doc</code> &#x662F;&#x5148;&#x540E;&#x6253;&#x5370;&#x51FA;&#x6765;&#x7684;&#x3002;&#x8BFE;&#x7A0B;&#x5F55;&#x50CF;&#x5728; LangSmith &#x91CC;&#x628A;&#x540C;&#x4E00;&#x6B65;&#x62CD;&#x4E86;&#x4E0B;&#x6765;&#xFF1A;&#x6A21;&#x578B;&#x5728;&#x540C;&#x4E00;&#x4E2A;&#x56DE;&#x5408;&#x91CC;&#x540C;&#x65F6;&#x8BF7;&#x6C42;&#x4E86;&#x8FD9;&#x4E24;&#x9875;&#x3002;</p>
+<h3 id="5-langsmith-&#x91CC;&#x80FD;&#x770B;&#x5230;&#xFF1A;&#x540C;&#x4E00;&#x4E2A;&#x56DE;&#x5408;&#x540C;&#x65F6;&#x8C03;&#x7528;&#x4E86;&#x4E24;&#x4E2A;-readdoc"><a name="5-langsmith-&#x91CC;&#x80FD;&#x770B;&#x5230;&#xFF1A;&#x540C;&#x4E00;&#x4E2A;&#x56DE;&#x5408;&#x540C;&#x65F6;&#x8C03;&#x7528;&#x4E86;&#x4E24;&#x4E2A;-readdoc" class="anchor-navigation-ex-anchor" href="#5-langsmith-&#x91CC;&#x80FD;&#x770B;&#x5230;&#xFF1A;&#x540C;&#x4E00;&#x4E2A;&#x56DE;&#x5408;&#x540C;&#x65F6;&#x8C03;&#x7528;&#x4E86;&#x4E24;&#x4E2A;-readdoc"><i class="fa fa-link" aria-hidden="true"></i></a>1.5.5. 5. LangSmith &#x91CC;&#x80FD;&#x770B;&#x5230;&#xFF1A;&#x540C;&#x4E00;&#x4E2A;&#x56DE;&#x5408;&#x540C;&#x65F6;&#x8C03;&#x7528;&#x4E86;&#x4E24;&#x4E2A; read_doc</h3>
+<p>&#x4E0B;&#x9762;&#x8FD9;&#x5F20;&#x56FE;&#x662F;&#x8BFE;&#x7A0B;&#x5F55;&#x50CF;&#x91CC;&#x7684; LangSmith Waterfall&#xFF0C;&#x5E7B;&#x706F;&#x7247;&#x8FDB;&#x5EA6;&#x662F; <strong>2 / 3</strong>&#x3002;&#x672C;&#x673A;&#x8FD9;&#x6B21; <code>.env</code> &#x53EA;&#x5199;&#x4E86; <code>ZHIPUAI_API_KEY</code>&#xFF0C;&#x6CA1;&#x6709;&#x6253;&#x5F00; <code>LANGSMITH_TRACING</code>&#xFF0C;&#x6240;&#x4EE5;&#x56FE;&#x4E2D;&#x7684; run &#x6765;&#x81EA;&#x8BFE;&#x7A0B;&#x5F55;&#x50CF;&#xFF0C;&#x6A21;&#x578B;&#x8282;&#x70B9;&#x4ECD;&#x663E;&#x793A; <code>ChatOpenAI</code>&#x3002;&#x672C;&#x673A; GLM &#x8D70;&#x7684;&#x662F;&#x667A;&#x8C31;&#x7684; OpenAI &#x517C;&#x5BB9;&#x63A5;&#x53E3;&#xFF0C;LangChain &#x4FA7;&#x540C;&#x6837;&#x4F1A;&#x8BB0;&#x6210; <code>ChatOpenAI</code>&#xFF1B;&#x5DEE;&#x522B;&#x5728;&#x8BF7;&#x6C42;&#x5730;&#x5740;&#x548C;&#x6A21;&#x578B;&#x540D;&#x3002;</p>
+<p><img src="images/mcp_04.jpg" width="100%/"></p>
+<p>&#x5DE6;&#x4FA7;&#x662F;&#x6574;&#x6B21; agent &#x8FD0;&#x884C;&#x3002;&#x6839;&#x8282;&#x70B9; <code>LangGraph</code> &#x7528;&#x4E86; <strong>12.22s</strong>&#x3002;&#x65F6;&#x95F4;&#x8F74;&#x5927;&#x7EA6;&#x4ECE; 0s &#x8D70;&#x5230; 12s&#xFF0C;&#x987A;&#x5E8F;&#x662F;&#xFF1A;</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">&#x987A;&#x5E8F;</th>
+<th style="text-align:left">&#x8282;&#x70B9;</th>
+<th style="text-align:left">&#x8017;&#x65F6;</th>
+<th style="text-align:left">&#x8FD9;&#x4E00;&#x6B65;&#x505A;&#x4E86;&#x4EC0;&#x4E48;</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">1</td>
+<td style="text-align:left"><code>model</code> &#x2192; <code>ChatOpenAI</code></td>
+<td style="text-align:left">4.64s / 4.63s</td>
+<td style="text-align:left">&#x7B2C;&#x4E00;&#x6B21;&#x63A8;&#x7406;&#x3002;&#x6A21;&#x578B;&#x8FD8;&#x6CA1;&#x6709;&#x6587;&#x6863;&#x5730;&#x5740;&#xFF0C;&#x4E8E;&#x662F;&#x53D1;&#x8D77; <code>search_docs</code>&#x3002;</td>
+</tr>
+<tr>
+<td style="text-align:left">2</td>
+<td style="text-align:left"><code>tools</code> &#x2192; <code>search_docs</code></td>
+<td style="text-align:left">0.06s</td>
+<td style="text-align:left">&#x6309;&#x6A21;&#x578B;&#x7ED9;&#x51FA;&#x7684;&#x67E5;&#x8BE2;&#x641C; URL&#x3002;&#x672C;&#x5730;&#x5B50;&#x4E32;&#x5339;&#x914D;&#xFF0C;&#x6240;&#x4EE5;&#x5F88;&#x5FEB;&#x3002;</td>
+</tr>
+<tr>
+<td style="text-align:left">3</td>
+<td style="text-align:left"><code>model</code> &#x2192; <code>ChatOpenAI</code></td>
+<td style="text-align:left">3.22s</td>
+<td style="text-align:left">&#x7B2C;&#x4E8C;&#x6B21;&#x63A8;&#x7406;&#x3002;&#x641C;&#x7D22;&#x7ED3;&#x679C;&#x5DF2;&#x7ECF;&#x56DE;&#x5230;&#x4E0A;&#x4E0B;&#x6587;&#xFF0C;&#x6A21;&#x578B;&#x51B3;&#x5B9A;&#x6253;&#x5F00;&#x9875;&#x9762;&#x3002;&#x56FE;&#x4E2D;&#x5F53;&#x524D;&#x9009;&#x4E2D;&#x7684;&#x5C31;&#x662F;&#x8FD9;&#x4E00;&#x6B21;&#x3002;</td>
+</tr>
+<tr>
+<td style="text-align:left">4</td>
+<td style="text-align:left"><code>tools</code> &#x2192; <code>read_doc</code></td>
+<td style="text-align:left">0.02s / 0.01s</td>
+<td style="text-align:left">&#x8BFB;&#x53D6; overview&#xFF1A;<code>https://docs.langchain.com/oss/python/langchain/mcp/index</code></td>
+</tr>
+<tr>
+<td style="text-align:left">5</td>
+<td style="text-align:left"><code>tools</code> &#x2192; <code>read_doc</code></td>
+<td style="text-align:left">0.02s / 0.01s</td>
+<td style="text-align:left">&#x8BFB;&#x53D6; tools &#x9875;&#xFF1A;<code>https://docs.langchain.com/oss/python/langchain/mcp/tools</code></td>
+</tr>
+<tr>
+<td style="text-align:left">6</td>
+<td style="text-align:left"><code>model</code> &#x2192; <code>ChatOpenAI</code></td>
+<td style="text-align:left">4.02s</td>
+<td style="text-align:left">&#x7B2C;&#x4E09;&#x6B21;&#x63A8;&#x7406;&#x3002;&#x4E24;&#x9875;&#x6B63;&#x6587;&#x90FD;&#x56DE;&#x6765;&#x4E86;&#xFF0C;&#x6A21;&#x578B;&#x5199;&#x51FA;&#x6700;&#x7EC8;&#x56DE;&#x7B54;&#xFF0C;&#x4E0D;&#x518D;&#x8C03;&#x7528;&#x5DE5;&#x5177;&#x3002;</td>
+</tr>
+</tbody>
+</table>
+<p>&#x53F3;&#x4FA7;&#x6807;&#x9898;&#x662F; <code>ChatOpenAI</code>&#xFF0C;&#x5F53;&#x524D;&#x6253;&#x5F00;&#x7684;&#x662F; <strong>Output</strong>&#x3002;&#x8F93;&#x51FA;&#x7C7B;&#x578B;&#x662F; <code>AI</code>&#xFF0C;&#x4E0B;&#x9762;&#x5E76;&#x6392;&#x4E24;&#x6761;&#x5DE5;&#x5177;&#x8C03;&#x7528;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">read_doc
+url  https://docs.langchain.com/oss/python/langchain/mcp/index
+
+read_doc
+url  https://docs.langchain.com/oss/python/langchain/mcp/tools
+</code></pre>
+<p>&#x8FD9;&#x4E24;&#x6761;&#x90FD;&#x6302;&#x5728;&#x540C;&#x4E00;&#x6B21; <code>AI</code> &#x8F93;&#x51FA;&#x4E0B;&#x9762;&#x3002;&#x610F;&#x601D;&#x662F;&#xFF1A;&#x7B2C;&#x4E8C;&#x6B21;&#x6A21;&#x578B;&#x8C03;&#x7528;&#x7ED3;&#x675F;&#x65F6;&#xFF0C;&#x4E00;&#x6761;&#x6D88;&#x606F;&#x91CC;&#x5E26;&#x4E86;&#x4E24;&#x4E2A; <code>tool_calls</code>&#xFF0C;LangChain &#x63A5;&#x7740;&#x628A;&#x4E24;&#x4E2A; <code>read_doc</code> &#x90FD;&#x6267;&#x884C;&#x4E86;&#x3002;&#x5E95;&#x90E8;&#x5B57;&#x5E55;&#x5199;&#x7684;&#x5C31;&#x662F;&#x8FD9;&#x4EF6;&#x4E8B;&#xFF1A;<strong>&#x201C;LLM&#x5728;&#x540C;&#x4E00;&#x4E2A;&#x56DE;&#x5408;&#x4E2D; &#x540C;&#x65F6;&#x8C03;&#x7528;&#x4E86;&#x8FD9;&#x4E24;&#x4E2A;&#x5DE5;&#x5177;&#x3002;&#x201D;</strong></p>
+<p>&#x8FD9;&#x548C;&#x4E0A;&#x4E00;&#x7AE0; <code>03_client.py</code> &#x4E0D;&#x540C;&#x3002;&#x4EBA;&#x624B;&#x811A;&#x672C;&#x4E00;&#x6B21;&#x53EA;&#x8BFB;&#x4F60;&#x8D34;&#x8FDB;&#x53BB;&#x7684;&#x90A3;&#x4E00;&#x4E2A; URL&#x3002;agent &#x53EF;&#x4EE5;&#x5728;&#x540C;&#x4E00;&#x56DE;&#x5408;&#x91CC;&#x5BF9; overview &#x548C; tools &#x5404;&#x53D1;&#x4E00;&#x6B21; <code>read_doc</code>&#xFF0C;&#x518D;&#x6839;&#x636E;&#x4E24;&#x9875;&#x5185;&#x5BB9;&#x4F5C;&#x7B54;&#x3002;&#x8BFE;&#x7A0B;&#x8981;&#x627E;&#x7684;&#x5BFC;&#x5165;&#x5728; overview &#x9875;&#xFF1B;tools &#x9875;&#x8BB2;&#x7684;&#x662F;&#x600E;&#x6837;&#x628A; MCP &#x5DE5;&#x5177;&#x4EA4;&#x7ED9; agent&#x3002;</p>
+<p>&#x672C;&#x673A;&#x7EC8;&#x7AEF;&#x91CC;&#x8FD9;&#x4E24;&#x9875;&#x7684; URL &#x4E0E;&#x56FE;&#x4E2D;&#x53F3;&#x4FA7;&#x5B8C;&#x5168;&#x4E00;&#x81F4;&#xFF0C;&#x4F46;&#x6253;&#x5370;&#x987A;&#x5E8F;&#x662F;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">Requested: read_doc {&apos;url&apos;: &apos;https://docs.langchain.com/oss/python/langchain/mcp/index&apos;}
+Returned: read_doc success
+Requested: read_doc {&apos;url&apos;: &apos;https://docs.langchain.com/oss/python/langchain/mcp/tools&apos;}
+Returned: read_doc success
+</code></pre>
+<p>&#x811A;&#x672C;&#x5148;&#x6253;&#x5370;&#x4E00;&#x6761; <code>AI</code> &#x6D88;&#x606F;&#x91CC;&#x7684;&#x5168;&#x90E8; <code>tool_calls</code>&#xFF0C;&#x518D;&#x6253;&#x5370;&#x968F;&#x540E;&#x7684; tool &#x7ED3;&#x679C;&#x3002;&#x5982;&#x679C;&#x4E24;&#x6B21; <code>read_doc</code> &#x51FA;&#x81EA;&#x540C;&#x4E00;&#x56DE;&#x5408;&#xFF0C;&#x4F1A;&#x5148;&#x8FDE;&#x7EED;&#x51FA;&#x73B0;&#x4E24;&#x884C; <code>Requested</code>&#xFF0C;&#x518D;&#x51FA;&#x73B0;&#x4E24;&#x884C; <code>Returned</code>&#x3002;&#x8FD9;&#x6B21;&#x662F; <code>Requested</code>&#x3001;<code>Returned</code> &#x4EA4;&#x66FF;&#x51FA;&#x73B0;&#xFF0C;&#x8BF4;&#x660E; <code>glm-4.7-flash</code> &#x5148;&#x8BFB;&#x4E86; overview&#xFF0C;&#x62FF;&#x5230;&#x7ED3;&#x679C;&#x540E;&#x518D;&#x8BFB; tools &#x9875;&#x3002;&#x8BFE;&#x7A0B;&#x5F55;&#x50CF;&#x91CC;&#x7684; GPT &#x5219;&#x5728;&#x540C;&#x4E00;&#x4E2A;&#x56DE;&#x5408;&#x628A;&#x4E24;&#x9875;&#x4E00;&#x8D77;&#x8981;&#x4E86;&#x8FC7;&#x6765;&#x3002;</p>
+<p>&#x5F55;&#x50CF;&#x91CC;&#x8FD9;&#x6B21; run &#x6BD4;&#x8F83;&#x5E72;&#x51C0;&#xFF1A;&#x4E00;&#x6B21;&#x641C;&#x7D22;&#xFF0C;&#x7136;&#x540E;&#x540C;&#x4E00;&#x56DE;&#x5408;&#x8BFB;&#x4E24;&#x9875;&#xFF0C;&#x518D;&#x751F;&#x6210;&#x7B54;&#x6848;&#x3002;&#x672C;&#x673A;&#x5728;&#x8BFB;&#x8FD9;&#x4E24;&#x9875;&#x4E4B;&#x524D;&#xFF0C;&#x5148;&#x505A;&#x4E86;&#x8BB8;&#x591A;&#x6B21;&#x5E26;&#x7A7A;&#x683C;&#x7684;&#x7A7A;&#x641C;&#x7D22;&#xFF0C;&#x6240;&#x4EE5;&#x7EC8;&#x7AEF;&#x65E5;&#x5FD7;&#x66F4;&#x957F;&#x3002;&#x6A21;&#x578B;&#x6362;&#x4E00;&#x6B21;&#xFF0C;&#x4E2D;&#x95F4;&#x7684; <code>search_docs</code> &#x6B21;&#x6570;&#x3001;&#x4EE5;&#x53CA;&#x4E24;&#x9875;&#x662F;&#x4E00;&#x8D77;&#x8BFB;&#x8FD8;&#x662F;&#x5206;&#x5F00;&#x8BFB;&#xFF0C;&#x90FD;&#x53EF;&#x80FD;&#x53D8;&#x3002;&#x8981;&#x6838;&#x5BF9;&#x7684;&#x4ECD;&#x662F;&#x6709;&#x6CA1;&#x6709;&#x771F;&#x6B63; <code>read_doc</code>&#xFF0C;&#x4EE5;&#x53CA;&#x5F15;&#x7528;&#x7684;&#x662F;&#x4E0D;&#x662F;&#x5B98;&#x65B9; MCP &#x6307;&#x5357;&#x3002;</p>
+<p>&#x6700;&#x540E;&#x6253;&#x5370;&#x7684;&#x56DE;&#x7B54;&#x662F;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">**From `langchain.mcp`**
+
+You import **`MCPAdapter`** (and `create_agent`) from the `langchain.mcp` namespace, which bridges MCP servers to LangChain tools:
+
+```python
+from langchain.mcp import MCPAdapter
+from langchain.agents import create_agent
+```
+
+**Guide**
+
+- [MCP integration index](https://docs.langchain.com/oss/python/langchain/mcp/index) &#x2013; covers installation, quickstart, and how `MCPAdapter` works with `create_agent`.
+</code></pre>
+<p>&#x8BFE;&#x7A0B;&#x8981;&#x627E;&#x7684;&#x5BFC;&#x5165;&#x4ECD;&#x662F; <code>from langchain.mcp import MCPAdapter</code>&#x3002;&#x5B83;&#x5F15;&#x7528;&#x7684;&#x6307;&#x5357;&#x662F;&#x521A;&#x624D; <code>read_doc</code> &#x6253;&#x5F00;&#x7684; <code>/oss/python/langchain/mcp/index</code>&#x3002;<code>create_agent</code> &#x5B9E;&#x9645;&#x6765;&#x81EA; <code>langchain.agents</code>&#xFF0C;&#x56DE;&#x7B54;&#x91CC;&#x628A;&#x5B83;&#x548C; <code>MCPAdapter</code> &#x5199;&#x5728;&#x540C;&#x4E00;&#x4E2A; <code>langchain.mcp</code> &#x8BF4;&#x660E;&#x4E0B;&#xFF0C;&#x6838;&#x5BF9;&#x65F6;&#x4EE5; overview &#x9875;&#x91CC;&#x7684;&#x90A3;&#x53E5; <code>MCPAdapter</code> &#x5BFC;&#x5165;&#x4E3A;&#x51C6;&#x3002;</p>
+<p>&#x6574;&#x6B21;&#x6210;&#x529F;&#x8FD0;&#x884C;&#x5927;&#x7EA6; 39 &#x79D2;&#x3002;&#x4E2D;&#x95F4;&#x90A3;&#x4E9B;&#x7A7A;&#x641C;&#x7D22;&#x90FD;&#x7B97;&#x8FDB;&#x4E86;&#x8FD9;&#x6B21; agent &#x5FAA;&#x73AF;&#x3002;&#x6A21;&#x578B;&#x6362;&#x4E00;&#x6B21;&#xFF0C;<strong>Requested</strong> &#x7684;&#x987A;&#x5E8F;&#x548C;&#x6B21;&#x6570;&#x90FD;&#x53EF;&#x80FD;&#x4E0D;&#x540C;&#x3002;</p>
+<h3 id="6-&#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;"><a name="6-&#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;" class="anchor-navigation-ex-anchor" href="#6-&#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;"><i class="fa fa-link" aria-hidden="true"></i></a>1.5.6. 6. &#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;</h3>
+<p>&#x540C;&#x4E00;&#x5BF9;&#x5DE5;&#x5177;&#x73B0;&#x5728;&#x4EA4;&#x7ED9;&#x4E86;&#x6A21;&#x578B;&#xFF0C;&#x7531; agent &#x81EA;&#x5DF1;&#x51B3;&#x5B9A;&#x8C03;&#x7528;&#x987A;&#x5E8F;&#x3002;</p>
+<ol>
+<li>&#x65B0;&#x589E; <code>04_agent.py</code>&#xFF0C;&#x7528; <code>MCPAdapter(Path(&quot;docs.py&quot;))</code> &#x53D1;&#x73B0; <code>search_docs</code>&#x3001;<code>read_doc</code>&#xFF0C;&#x518D;&#x4EA4;&#x7ED9; <code>create_agent</code>&#x3002;</li>
+<li>&#x8BFE;&#x7A0B;&#x91CC;&#x7684; OpenAI &#x914D;&#x7F6E;&#x7559;&#x5728;&#x6CE8;&#x91CA;&#x4E2D;&#x3002;&#x5F53;&#x524D;&#x6A21;&#x578B;&#x662F;&#x667A;&#x8C31; <code>glm-4.7-flash</code>&#xFF0C;&#x8BF7;&#x6C42;&#x53D1;&#x5230; <code>https://open.bigmodel.cn/api/paas/v4/</code>&#x3002;</li>
+<li><code>uv run 04_agent.py</code> &#x5148;&#x6253;&#x5370; Available&#xFF0C;&#x518D;&#x6253;&#x5370;&#x6A21;&#x578B;&#x7684; Requested / Returned&#x3002;&#x6700;&#x7EC8;&#x8BFB;&#x5230; MCP overview &#x548C; tools &#x9875;&#xFF0C;&#x7B54;&#x6848;&#x6307;&#x5411; <code>from langchain.mcp import MCPAdapter</code>&#xFF0C;&#x5E76;&#x9644;&#x4E0A;&#x5B98;&#x65B9;&#x6307;&#x5357;&#x3002;</li>
+<li>&#x8BFE;&#x7A0B; LangSmith &#x622A;&#x56FE; <code>mcp_04.jpg</code> &#x663E;&#x793A;&#xFF1A;&#x5F55;&#x50CF;&#x91CC;&#x7B2C;&#x4E8C;&#x6B21;&#x6A21;&#x578B;&#x56DE;&#x5408;&#x5728;&#x540C;&#x4E00;&#x6761; <code>AI</code> &#x8F93;&#x51FA;&#x91CC;&#x540C;&#x65F6;&#x8BF7;&#x6C42;&#x4E86;&#x8FD9;&#x4E24;&#x4E2A; <code>read_doc</code>&#x3002;&#x672C;&#x673A; GLM &#x8BFB;&#x5230;&#x4E86;&#x540C;&#x6837;&#x7684;&#x4E24;&#x9875;&#xFF0C;&#x4F46;&#x662F;&#x5206;&#x6210;&#x4E86;&#x4E24;&#x4E2A;&#x56DE;&#x5408;&#x3002;</li>
+<li><code>docs.py</code> &#x4E0D;&#x7528;&#x6539;&#x3002;&#x4E0B;&#x4E00;&#x6B65;&#x6309;&#x8BFE;&#x7A0B; <strong>07B &#xB7; Give one agent tools from two servers</strong>&#xFF0C;&#x8BA9;&#x540C;&#x4E00;&#x4E2A; agent &#x540C;&#x65F6;&#x62FF;&#x5230;&#x4E24;&#x4E2A; server &#x7684;&#x5DE5;&#x5177;&#x3002;</li>
+</ol>
+<p>2026-12-21</p>
+<h2 id="&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x8BA9;&#x540C;&#x4E00;&#x4E2A;-agent-&#x540C;&#x65F6;&#x62FF;&#x5230;&#x4E24;&#x4E2A;-server-&#x7684;&#x5DE5;&#x5177;"><a name="&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x8BA9;&#x540C;&#x4E00;&#x4E2A;-agent-&#x540C;&#x65F6;&#x62FF;&#x5230;&#x4E24;&#x4E2A;-server-&#x7684;&#x5DE5;&#x5177;" class="anchor-navigation-ex-anchor" href="#&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x8BA9;&#x540C;&#x4E00;&#x4E2A;-agent-&#x540C;&#x65F6;&#x62FF;&#x5230;&#x4E24;&#x4E2A;-server-&#x7684;&#x5DE5;&#x5177;"><i class="fa fa-link" aria-hidden="true"></i></a>1.6. &#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;&#x8BA9;&#x540C;&#x4E00;&#x4E2A; agent &#x540C;&#x65F6;&#x62FF;&#x5230;&#x4E24;&#x4E2A; server &#x7684;&#x5DE5;&#x5177;</h2>
+<p>&#x5DE5;&#x4F5C;&#x76EE;&#x5F55;&#x4ECD;&#x662F; <code>/Users/admin/Codes/langchain</code>&#xFF0C;&#x5206;&#x652F;&#x4ECD;&#x662F; <code>project/mcp-hands-on</code>&#x3002;&#x8FD9;&#x4E00;&#x6B65;&#x5BF9;&#x5E94;&#x8BFE;&#x7A0B; <strong>07B &#xB7; Give one agent tools from two servers</strong>&#x3002;&#x4E0A;&#x4E00;&#x7AE0;&#x7684; <code>04_agent.py</code> &#x53EA;&#x8FDE; <code>docs.py</code> &#x8FD9;&#x4E00;&#x4E2A; server&#xFF0C;&#x6A21;&#x578B;&#x770B;&#x5230;&#x7684;&#x5DE5;&#x5177;&#x540D;&#x8FD8;&#x662F; <code>search_docs</code>&#x3001;<code>read_doc</code>&#x3002;&#x73B0;&#x5728;&#x518D;&#x52A0;&#x4E00;&#x4E2A;&#x672C;&#x5730; server <code>links.py</code>&#xFF0C;&#x7528; FastMCP &#x7684; <code>ClientGroup</code> &#x628A;&#x4E24;&#x6761; stdio &#x8FDE;&#x63A5;&#x6536;&#x6210;&#x4E00;&#x7EC4;&#xFF0C;&#x4EA4;&#x7ED9;&#x540C;&#x4E00;&#x4E2A; <code>MCPAdapter</code>&#x3002;&#x8BFE;&#x7A0B;&#x6B65;&#x9AA4;&#x89C1; <a href="https://github.com/emarco177/langchain-course/blob/project/mcp-hands-on/hands_on/README.md" target="_blank">Hands-on MCP with LangChain</a> &#x7684; <strong>07B</strong>&#x3002;&#x5B98;&#x65B9;&#x8BF4;&#x660E;&#x89C1; <a href="https://docs.langchain.com/oss/python/langchain/mcp/connections#independent-connections-with-clientgroup" target="_blank">Independent connections with ClientGroup</a>&#x3002;</p>
+<p>&#x8FD9;&#x6B21;&#x65B0;&#x589E;&#x4E24;&#x4E2A;&#x6587;&#x4EF6;&#x3002;<code>docs.py</code>&#x3001;<code>03_client.py</code>&#x3001;<code>04_agent.py</code> &#x6CA1;&#x6709;&#x6539;&#x3002;&#x6A21;&#x578B;&#x4ECD;&#x662F;&#x4E0A;&#x4E00;&#x7AE0;&#x5DF2;&#x7ECF;&#x80FD;&#x7528;&#x7684;&#x667A;&#x8C31; <code>glm-4.7-flash</code>&#x3002;</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">&#x6587;&#x4EF6;</th>
+<th style="text-align:left">&#x6539;&#x52A8;</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>links.py</code></td>
+<td style="text-align:left">&#x65B0;&#x5EFA;&#x7B2C;&#x4E8C;&#x4E2A; MCP server&#xFF0C;&#x670D;&#x52A1;&#x540D; <code>links</code>&#xFF0C;&#x53EA;&#x66B4;&#x9732; <code>host</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>05_agent_multi_client.py</code></td>
+<td style="text-align:left">&#x7528; <code>ClientGroup</code> &#x540C;&#x65F6;&#x62C9;&#x8D77; <code>docs.py</code> &#x548C; <code>links.py</code>&#xFF0C;&#x628A;&#x4E09;&#x4E2A;&#x5E26;&#x524D;&#x7F00;&#x7684;&#x5DE5;&#x5177;&#x4EA4;&#x7ED9;&#x540C;&#x4E00;&#x4E2A; agent</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1-linkspy&#xFF1A;&#x4ECE;-url-&#x91CC;&#x53D6;&#x51FA;&#x4E3B;&#x673A;&#x540D;&#xFF0C;&#x4E0D;&#x53BB;&#x6293;&#x9875;&#x9762;"><a name="1-linkspy&#xFF1A;&#x4ECE;-url-&#x91CC;&#x53D6;&#x51FA;&#x4E3B;&#x673A;&#x540D;&#xFF0C;&#x4E0D;&#x53BB;&#x6293;&#x9875;&#x9762;" class="anchor-navigation-ex-anchor" href="#1-linkspy&#xFF1A;&#x4ECE;-url-&#x91CC;&#x53D6;&#x51FA;&#x4E3B;&#x673A;&#x540D;&#xFF0C;&#x4E0D;&#x53BB;&#x6293;&#x9875;&#x9762;"><i class="fa fa-link" aria-hidden="true"></i></a>1.6.1. 1. links.py&#xFF1A;&#x4ECE; URL &#x91CC;&#x53D6;&#x51FA;&#x4E3B;&#x673A;&#x540D;&#xFF0C;&#x4E0D;&#x53BB;&#x6293;&#x9875;&#x9762;</h3>
+<p>&#x8BFE;&#x7A0B;&#x7684;&#x7B2C;&#x4E8C;&#x4E2A; server &#x5F88;&#x77ED;&#xFF0C;&#x5F53;&#x524D;&#x6587;&#x4EF6;&#x4E0E; <code>hands_on/links.py</code> &#x4E00;&#x81F4;&#xFF1A;</p>
+<pre class="language-"><code class="lang-python"><span class="token triple-quoted-string string">&quot;&quot;&quot;A second local MCP server. Extract a hostname without fetching the page.&quot;&quot;&quot;</span>
+
+<span class="token keyword">from</span> urllib<span class="token punctuation">.</span>parse <span class="token keyword">import</span> urlsplit
+
+<span class="token keyword">from</span> fastmcp <span class="token keyword">import</span> FastMCP
+
+server <span class="token operator">=</span> FastMCP<span class="token punctuation">(</span>name<span class="token operator">=</span><span class="token string">&quot;links&quot;</span><span class="token punctuation">)</span>
+
+
+<span class="token decorator annotation punctuation">@server<span class="token punctuation">.</span>tool</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">def</span> <span class="token function">host</span><span class="token punctuation">(</span>url<span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">&gt;</span> <span class="token builtin">str</span><span class="token punctuation">:</span>
+    <span class="token triple-quoted-string string">&quot;&quot;&quot;Return the hostname of an absolute documentation URL.&quot;&quot;&quot;</span>
+    hostname <span class="token operator">=</span> urlsplit<span class="token punctuation">(</span>url<span class="token operator">=</span>url<span class="token punctuation">)</span><span class="token punctuation">.</span>hostname
+    <span class="token keyword">if</span> <span class="token keyword">not</span> hostname<span class="token punctuation">:</span>
+        <span class="token keyword">raise</span> ValueError<span class="token punctuation">(</span><span class="token string">&quot;Pass an absolute URL with a hostname.&quot;</span><span class="token punctuation">)</span>
+    <span class="token keyword">return</span> hostname
+
+
+<span class="token keyword">if</span> __name__ <span class="token operator">==</span> <span class="token string">&quot;__main__&quot;</span><span class="token punctuation">:</span>
+    server<span class="token punctuation">.</span>run<span class="token punctuation">(</span>transport<span class="token operator">=</span><span class="token string">&quot;stdio&quot;</span><span class="token punctuation">)</span>
+</code></pre>
+<p>&#x548C; <code>docs.py</code> &#x76F8;&#x6BD4;&#xFF0C;&#x8FD9;&#x4E2A;&#x6587;&#x4EF6;&#x6CA1;&#x6709;&#x6587;&#x6863;&#x52A0;&#x8F7D;&#x5668;&#xFF0C;&#x4E5F;&#x6CA1;&#x6709;&#x641C;&#x7D22;&#x3002;&#x5B83;&#x53EA;&#x505A;&#x4E00;&#x4EF6;&#x672C;&#x5730;&#x5B57;&#x7B26;&#x4E32;&#x89E3;&#x6790;&#xFF1A;<code>urlsplit(url).hostname</code> &#x53D6;&#x51FA;&#x7EDD;&#x5BF9;&#x5730;&#x5740;&#x91CC;&#x7684;&#x4E3B;&#x673A;&#x540D;&#x3002;&#x5BF9; overview &#x5730;&#x5740;&#xFF0C;&#x7ED3;&#x679C;&#x662F; <code>docs.langchain.com</code>&#x3002;&#x5730;&#x5740;&#x91CC;&#x6CA1;&#x6709;&#x4E3B;&#x673A;&#x540D;&#x65F6;&#xFF0C;&#x51FD;&#x6570;&#x629B;&#x51FA; <code>ValueError</code>&#x3002;</p>
+<p>&#x8FD9;&#x91CC;&#x7528;&#x7684;&#x662F;&#x88C5;&#x9970;&#x5668;&#x5199;&#x6CD5; <code>@server.tool()</code>&#x3002;<code>docs.py</code> &#x91CC;&#x5F53;&#x524D;&#x542F;&#x7528;&#x7684;&#x662F; <code>server.tool(search_docs)</code> &#x90A3;&#x79CD;&#x540E;&#x767B;&#x8BB0;&#x5199;&#x6CD5;&#xFF0C;&#x4E24;&#x5957;&#x5199;&#x6CD5;&#x767B;&#x8BB0;&#x51FA;&#x6765;&#x7684;&#x90FD;&#x662F; MCP &#x5DE5;&#x5177;&#x3002;&#x670D;&#x52A1;&#x540D;&#x6765;&#x81EA; <code>FastMCP(name=&quot;links&quot;)</code>&#x3002;&#x76F4;&#x63A5;&#x8FD0;&#x884C;&#x65F6;&#x8D70; stdio&#xFF1B;<code>show_banner</code> &#x6CA1;&#x5199;&#xFF0C;FastMCP &#x9ED8;&#x8BA4;&#x4F1A;&#x6253; banner&#x3002;</p>
+<p><code>host</code> &#x8BFB;&#x7684;&#x662F;&#x8C03;&#x7528;&#x65B9;&#x4F20;&#x6765;&#x7684; URL &#x5B57;&#x7B26;&#x4E32;&#xFF0C;&#x4E0D;&#x4F1A;&#x6309;&#x8FD9;&#x4E2A;&#x5730;&#x5740;&#x53BB;&#x7F51;&#x4E0A;&#x6293;&#x9875;&#x9762;&#xFF0C;&#x4E5F;&#x4E0D;&#x4F1A;&#x6253;&#x5F00; <code>llms-full.txt</code>&#x3002;&#x6240;&#x4EE5;&#x540E;&#x9762;&#x7684; agent &#x53EA;&#x8981;&#x5148;&#x4ECE; <code>mydocs</code> &#x62FF;&#x5230;&#x5730;&#x5740;&#xFF0C;&#x5C31;&#x53EF;&#x4EE5;&#x628A;&#x540C;&#x4E00;&#x4E32; URL &#x4EA4;&#x7ED9; <code>links</code>&#xFF0C;&#x4E0D;&#x5FC5;&#x518D; <code>read_doc</code>&#x3002;</p>
+<h3 id="2-clientgroup-&#x7ED9;&#x6BCF;&#x4E2A;-server-&#x4E00;&#x6761;&#x81EA;&#x5DF1;&#x7684;&#x8FDE;&#x63A5;&#xFF0C;&#x5DE5;&#x5177;&#x540D;&#x5E26;&#x4E0A;&#x5B57;&#x5178;&#x7684;&#x952E;"><a name="2-clientgroup-&#x7ED9;&#x6BCF;&#x4E2A;-server-&#x4E00;&#x6761;&#x81EA;&#x5DF1;&#x7684;&#x8FDE;&#x63A5;&#xFF0C;&#x5DE5;&#x5177;&#x540D;&#x5E26;&#x4E0A;&#x5B57;&#x5178;&#x7684;&#x952E;" class="anchor-navigation-ex-anchor" href="#2-clientgroup-&#x7ED9;&#x6BCF;&#x4E2A;-server-&#x4E00;&#x6761;&#x81EA;&#x5DF1;&#x7684;&#x8FDE;&#x63A5;&#xFF0C;&#x5DE5;&#x5177;&#x540D;&#x5E26;&#x4E0A;&#x5B57;&#x5178;&#x7684;&#x952E;"><i class="fa fa-link" aria-hidden="true"></i></a>1.6.2. 2. ClientGroup &#x7ED9;&#x6BCF;&#x4E2A; server &#x4E00;&#x6761;&#x81EA;&#x5DF1;&#x7684;&#x8FDE;&#x63A5;&#xFF0C;&#x5DE5;&#x5177;&#x540D;&#x5E26;&#x4E0A;&#x5B57;&#x5178;&#x7684;&#x952E;</h3>
+<p>&#x5F53;&#x524D; <code>05_agent_multi_client.py</code>&#xFF1A;</p>
+<pre class="language-"><code class="lang-python"><span class="token triple-quoted-string string">&quot;&quot;&quot;Give one LangChain agent tools from two local MCP servers.&quot;&quot;&quot;</span>
+
+<span class="token keyword">import</span> asyncio
+<span class="token keyword">import</span> os
+<span class="token keyword">from</span> pathlib <span class="token keyword">import</span> Path
+
+<span class="token keyword">from</span> dotenv <span class="token keyword">import</span> load_dotenv
+<span class="token keyword">from</span> fastmcp <span class="token keyword">import</span> Client
+<span class="token keyword">from</span> fastmcp<span class="token punctuation">.</span>client<span class="token punctuation">.</span>group <span class="token keyword">import</span> ClientGroup
+<span class="token keyword">from</span> langchain<span class="token punctuation">.</span>agents <span class="token keyword">import</span> create_agent
+<span class="token keyword">from</span> langchain<span class="token punctuation">.</span>chat_models <span class="token keyword">import</span> init_chat_model
+<span class="token keyword">from</span> langchain<span class="token punctuation">.</span>mcp <span class="token keyword">import</span> MCPAdapter
+
+DOCS_SERVER_FILE <span class="token operator">=</span> Path<span class="token punctuation">(</span>__file__<span class="token punctuation">)</span><span class="token punctuation">.</span>with_name<span class="token punctuation">(</span>name<span class="token operator">=</span><span class="token string">&quot;docs.py&quot;</span><span class="token punctuation">)</span>
+LINKS_SERVER_FILE <span class="token operator">=</span> Path<span class="token punctuation">(</span>__file__<span class="token punctuation">)</span><span class="token punctuation">.</span>with_name<span class="token punctuation">(</span>name<span class="token operator">=</span><span class="token string">&quot;links.py&quot;</span><span class="token punctuation">)</span>
+
+
+<span class="token keyword">async</span> <span class="token keyword">def</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    load_dotenv<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    group <span class="token operator">=</span> ClientGroup<span class="token punctuation">(</span>
+        clients<span class="token operator">=</span><span class="token punctuation">{</span>
+            <span class="token string">&quot;guide&quot;</span><span class="token punctuation">:</span> Client<span class="token punctuation">(</span>transport<span class="token operator">=</span>DOCS_SERVER_FILE<span class="token punctuation">)</span><span class="token punctuation">,</span>
+            <span class="token string">&quot;links&quot;</span><span class="token punctuation">:</span> Client<span class="token punctuation">(</span>transport<span class="token operator">=</span>LINKS_SERVER_FILE<span class="token punctuation">)</span><span class="token punctuation">,</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">)</span>
+
+    <span class="token keyword">async</span> <span class="token keyword">with</span> MCPAdapter<span class="token punctuation">(</span>target<span class="token operator">=</span>group<span class="token punctuation">)</span> <span class="token keyword">as</span> adapter<span class="token punctuation">:</span>
+        tools <span class="token operator">=</span> <span class="token keyword">await</span> adapter<span class="token punctuation">.</span>list_tools<span class="token punctuation">(</span><span class="token punctuation">)</span>
+        <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">&quot;Available tools:&quot;</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>tool<span class="token punctuation">.</span>name <span class="token keyword">for</span> tool <span class="token keyword">in</span> tools<span class="token punctuation">]</span><span class="token punctuation">)</span>
+
+        <span class="token comment"># model = init_chat_model(</span>
+        <span class="token comment">#     model=&quot;openai:gpt-6.3-astra&quot;,</span>
+        <span class="token comment">#     reasoning_effort=&quot;medium&quot;,</span>
+        <span class="token comment"># )</span>
+        model <span class="token operator">=</span> init_chat_model<span class="token punctuation">(</span>
+            model<span class="token operator">=</span><span class="token string">&quot;glm-4.7-flash&quot;</span><span class="token punctuation">,</span>
+            model_provider<span class="token operator">=</span><span class="token string">&quot;openai&quot;</span><span class="token punctuation">,</span>
+            base_url<span class="token operator">=</span><span class="token string">&quot;https://open.bigmodel.cn/api/paas/v4/&quot;</span><span class="token punctuation">,</span>
+            api_key<span class="token operator">=</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">&quot;ZHIPUAI_API_KEY&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            use_responses_api<span class="token operator">=</span><span class="token boolean">False</span><span class="token punctuation">,</span>
+        <span class="token punctuation">)</span>
+        agent <span class="token operator">=</span> create_agent<span class="token punctuation">(</span>
+            model<span class="token operator">=</span>model<span class="token punctuation">,</span>
+            tools<span class="token operator">=</span>tools<span class="token punctuation">,</span>
+            system_prompt<span class="token operator">=</span><span class="token string">&quot;Check the official documentation before answering.&quot;</span><span class="token punctuation">,</span>
+        <span class="token punctuation">)</span>
+        agent <span class="token operator">=</span> create_agent<span class="token punctuation">(</span>model<span class="token operator">=</span>model<span class="token punctuation">,</span> tools<span class="token operator">=</span>tools<span class="token punctuation">)</span>
+        result <span class="token operator">=</span> <span class="token keyword">await</span> agent<span class="token punctuation">.</span>ainvoke<span class="token punctuation">(</span>
+            <span class="token builtin">input</span><span class="token operator">=</span><span class="token punctuation">{</span>
+                <span class="token string">&quot;messages&quot;</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>
+                    <span class="token punctuation">{</span>
+                        <span class="token string">&quot;role&quot;</span><span class="token punctuation">:</span> <span class="token string">&quot;user&quot;</span><span class="token punctuation">,</span>
+                        <span class="token string">&quot;content&quot;</span><span class="token punctuation">:</span> <span class="token punctuation">(</span>
+                            <span class="token string">&quot;Use guide_search_docs to find the Python MCP overview &quot;</span>
+                            <span class="token string">&quot;with the query &apos;python/langchain/mcp/index&apos;. &quot;</span>
+                            <span class="token string">&quot;Pass the URL it returns to links_host. &quot;</span>
+                            <span class="token string">&quot;Give me the URL and the hostname.&quot;</span>
+                        <span class="token punctuation">)</span><span class="token punctuation">,</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">]</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">)</span>
+
+    <span class="token keyword">print</span><span class="token punctuation">(</span>result<span class="token punctuation">[</span><span class="token string">&quot;messages&quot;</span><span class="token punctuation">]</span><span class="token punctuation">[</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">.</span>text<span class="token punctuation">)</span>
+
+
+<span class="token keyword">if</span> __name__ <span class="token operator">==</span> <span class="token string">&quot;__main__&quot;</span><span class="token punctuation">:</span>
+    asyncio<span class="token punctuation">.</span>run<span class="token punctuation">(</span>main<span class="token operator">=</span>main<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre>
+<p>&#x548C;&#x4E0A;&#x4E00;&#x7AE0; <code>04_agent.py</code> &#x76F8;&#x6BD4;&#xFF0C;&#x8FDE;&#x63A5;&#x65B9;&#x5F0F;&#x53D8;&#x4E86;&#xFF1A;</p>
+<ul>
+<li>&#x4E0A;&#x4E00;&#x7AE0;&#x662F; <code>MCPAdapter(target=Path(&quot;docs.py&quot;))</code>&#xFF0C;adapter &#x5E95;&#x4E0B;&#x53EA;&#x6709;&#x4E00;&#x4E2A; FastMCP <code>Client</code>&#x3002;</li>
+<li>&#x8FD9;&#x91CC;&#x5148;&#x5EFA;&#x4E24;&#x4E2A; <code>Client</code>&#x3002;<code>guide</code> &#x6307;&#x5411; <code>docs.py</code>&#xFF0C;<code>links</code> &#x6307;&#x5411; <code>links.py</code>&#x3002;&#x672C;&#x5730; Python &#x6587;&#x4EF6;&#x4ECD;&#x88AB;&#x63A8;&#x65AD;&#x6210; stdio&#xFF0C;&#x5404;&#x81EA;&#x62C9;&#x8D77;&#x4E00;&#x4E2A;&#x5B50;&#x8FDB;&#x7A0B;&#x3002;</li>
+<li><code>ClientGroup</code> &#x6536;&#x7684;&#x662F;&#x4E00;&#x4EFD;&#x540D;&#x5B57;&#x5230; client &#x7684;&#x5B57;&#x5178;&#x3002;&#x6BCF;&#x4E2A; client &#x4FDD;&#x7559;&#x81EA;&#x5DF1;&#x7684;&#x4F20;&#x8F93;&#x548C;&#x4F1A;&#x8BDD;&#xFF0C;&#x7EC4;&#x672C;&#x8EAB;&#x53EA;&#x8D1F;&#x8D23;&#x628A;&#x5DE5;&#x5177;&#x76EE;&#x5F55;&#x5408;&#x5728;&#x4E00;&#x8D77;&#xFF0C;&#x5E76;&#x628A;&#x8C03;&#x7528;&#x9001;&#x56DE;&#x767B;&#x8BB0;&#x8FD9;&#x4E2A;&#x5DE5;&#x5177;&#x7684;&#x90A3;&#x4E2A; client&#x3002;&#x5B98;&#x65B9;&#x8BF4;&#x660E;&#x89C1; <a href="https://gofastmcp.com/clients/client-groups" target="_blank">Client groups</a>&#x3002;</li>
+<li><code>MCPAdapter</code> &#x63A5;&#x53D7;&#x8FD9;&#x4E2A; group &#x4F5C;&#x4E3A; <code>target</code>&#x3002;<code>adapter.list_tools()</code> &#x4E00;&#x6B21;&#x8FD4;&#x56DE;&#x4E09;&#x4E2A; LangChain &#x5DE5;&#x5177;&#xFF0C;&#x518D;&#x4EA4;&#x7ED9;&#x540C;&#x4E00;&#x4E2A; <code>create_agent</code>&#x3002;</li>
+</ul>
+<p>&#x5217;&#x51FA;&#x5DE5;&#x5177;&#x65F6;&#xFF0C;&#x516C;&#x5F00;&#x540D;&#x5B57;&#x662F; <code>{&#x5B57;&#x5178;&#x952E;}_{&#x539F;&#x5DE5;&#x5177;&#x540D;}</code>&#xFF1A;</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">ClientGroup &#x7684;&#x952E;</th>
+<th style="text-align:left">&#x62C9;&#x8D77;&#x7684;&#x6587;&#x4EF6;</th>
+<th style="text-align:left">FastMCP &#x670D;&#x52A1;&#x540D;</th>
+<th style="text-align:left">&#x516C;&#x5F00;&#x5DE5;&#x5177;&#x540D;</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>guide</code></td>
+<td style="text-align:left"><code>docs.py</code></td>
+<td style="text-align:left"><code>mydocs</code></td>
+<td style="text-align:left"><code>guide_search_docs</code>&#x3001;<code>guide_read_doc</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>links</code></td>
+<td style="text-align:left"><code>links.py</code></td>
+<td style="text-align:left"><code>links</code></td>
+<td style="text-align:left"><code>links_host</code></td>
+</tr>
+</tbody>
+</table>
+<p>banner &#x4E0A;&#x7684;&#x670D;&#x52A1;&#x540D;&#x4ECD;&#x6765;&#x81EA;&#x5404;&#x81EA;&#x6587;&#x4EF6;&#x91CC;&#x7684; <code>FastMCP(...)</code>&#xFF1A;<code>mydocs</code> &#x548C; <code>links</code>&#x3002;&#x6A21;&#x578B;&#x770B;&#x5230;&#x7684;&#x540D;&#x5B57;&#x7528;&#x7684;&#x662F;&#x5B57;&#x5178;&#x7684;&#x952E;&#x3002;dcode &#x90A3;&#x6B21; <code>.mcp.json</code> &#x7684;&#x952E;&#x662F; <code>mydocs</code>&#xFF0C;&#x6240;&#x4EE5;&#x5DE5;&#x5177;&#x524D;&#x9762;&#x662F; <code>mydocs_</code>&#x3002;&#x8FD9;&#x91CC;&#x6587;&#x6863; server &#x7684;&#x952E;&#x5199;&#x6210;&#x4E86; <code>guide</code>&#xFF0C;&#x6240;&#x4EE5;&#x540C;&#x4E00;&#x5BF9;&#x51FD;&#x6570;&#x53D8;&#x6210; <code>guide_search_docs</code>&#x3001;<code>guide_read_doc</code>&#x3002;&#x4E24;&#x4E2A; server &#x5982;&#x679C;&#x90FD;&#x66B4;&#x9732;&#x540C;&#x540D;&#x5DE5;&#x5177;&#xFF0C;&#x524D;&#x7F00;&#x4E5F;&#x80FD;&#x628A;&#x5B83;&#x4EEC;&#x5206;&#x5F00;&#x3002;</p>
+<p>&#x8BFE;&#x7A0B;&#x811A;&#x672C;&#x53EA;&#x8C03;&#x7528;&#x4E00;&#x6B21; <code>create_agent(model=model, tools=tools)</code>&#xFF0C;&#x6CA1;&#x6709;&#x7CFB;&#x7EDF;&#x63D0;&#x793A;&#x3002;&#x5F53;&#x524D;&#x6587;&#x4EF6;&#x91CC;&#x8FD9;&#x53E5;&#x5199;&#x4E86;&#x4E24;&#x6B21;&#xFF1A;&#x7B2C;&#x4E00;&#x6B21;&#x5E26;&#x7740; <code>system_prompt=&quot;Check the official documentation before answering.&quot;</code>&#xFF0C;&#x7B2C;&#x4E8C;&#x6B21;&#x6CA1;&#x6709;&#x7CFB;&#x7EDF;&#x63D0;&#x793A;&#xFF0C;&#x5E76;&#x8986;&#x76D6;&#x4E86;&#x7B2C;&#x4E00;&#x6B21;&#x3002;&#x5B9E;&#x9645;&#x8DD1;&#x8D77;&#x6765;&#x7684; agent &#x4E0E;&#x8BFE;&#x7A0B;&#x811A;&#x672C;&#x4E00;&#x81F4;&#x3002;OpenAI &#x90A3;&#x6BB5;&#x4ECD;&#x7559;&#x5728;&#x6CE8;&#x91CA;&#x91CC;&#xFF0C;&#x6A21;&#x578B;&#x914D;&#x7F6E;&#x4E0E; <code>04_agent.py</code> &#x76F8;&#x540C;&#xFF1A;&#x667A;&#x8C31; <code>glm-4.7-flash</code>&#xFF0C;<code>base_url</code> &#x6307;&#x5411; <code>https://open.bigmodel.cn/api/paas/v4/</code>&#xFF0C;<code>use_responses_api=False</code>&#xFF0C;&#x5BC6;&#x94A5;&#x8BFB; <code>.env</code> &#x91CC;&#x7684; <code>ZHIPUAI_API_KEY</code>&#x3002;</p>
+<p>&#x7528;&#x6237;&#x95EE;&#x9898;&#x4E5F;&#x6362;&#x4E86;&#x3002;&#x4E0A;&#x4E00;&#x7AE0;&#x8BA9;&#x6A21;&#x578B;&#x81EA;&#x5DF1;&#x51B3;&#x5B9A;&#x600E;&#x4E48;&#x67E5;&#x90A3;&#x53E5; import&#x3002;&#x8FD9;&#x4E00;&#x7AE0;&#x628A;&#x5DE5;&#x5177;&#x540D;&#x548C;&#x53C2;&#x6570;&#x5199;&#x8FDB;&#x95EE;&#x9898;&#x91CC;&#xFF1A;</p>
+<blockquote>
+<p>Use guide_search_docs to find the Python MCP overview with the query &apos;python/langchain/mcp/index&apos;. Pass the URL it returns to links_host. Give me the URL and the hostname.</p>
+</blockquote>
+<p><code>search_docs</code> &#x4ECD;&#x662F; URL &#x5B50;&#x4E32;&#x5339;&#x914D;&#x3002;&#x67E5;&#x8BE2;&#x8BCD; <code>python/langchain/mcp/index</code> &#x6BD4;&#x4E0A;&#x4E00;&#x7AE0;&#x7528;&#x8FC7;&#x7684; <code>python/langchain/mcp</code> &#x66F4;&#x957F;&#xFF0C;&#x672C;&#x5730;&#x6838;&#x5BF9;&#x65F6;&#x53EA;&#x547D;&#x4E2D; overview &#x8FD9;&#x4E00;&#x6761;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">https://docs.langchain.com/oss/python/langchain/mcp/index
+</code></pre>
+<p><code>async with MCPAdapter(...)</code> &#x4ECD;&#x7136;&#x5305;&#x4F4F; <code>agent.ainvoke</code>&#x3002;&#x4E24;&#x4E2A;&#x5B50;&#x8FDB;&#x7A0B;&#x90FD;&#x7531;&#x8FD9;&#x4E2A; adapter &#x62C9;&#x8D77;&#xFF0C;&#x79BB;&#x5F00;&#x8FD9;&#x4E2A;&#x5757;&#x540E;&#x4E00;&#x8D77;&#x7ED3;&#x675F;&#x3002;</p>
+<h3 id="3-&#x7EC8;&#x7AEF;&#x91CC;&#x5148;&#x51FA;&#x73B0;&#x4E24;&#x5757;-banner&#xFF0C;&#x518D;&#x6253;&#x5370;&#x4E09;&#x4E2A;&#x5DE5;&#x5177;&#x540D;"><a name="3-&#x7EC8;&#x7AEF;&#x91CC;&#x5148;&#x51FA;&#x73B0;&#x4E24;&#x5757;-banner&#xFF0C;&#x518D;&#x6253;&#x5370;&#x4E09;&#x4E2A;&#x5DE5;&#x5177;&#x540D;" class="anchor-navigation-ex-anchor" href="#3-&#x7EC8;&#x7AEF;&#x91CC;&#x5148;&#x51FA;&#x73B0;&#x4E24;&#x5757;-banner&#xFF0C;&#x518D;&#x6253;&#x5370;&#x4E09;&#x4E2A;&#x5DE5;&#x5177;&#x540D;"><i class="fa fa-link" aria-hidden="true"></i></a>1.6.3. 3. &#x7EC8;&#x7AEF;&#x91CC;&#x5148;&#x51FA;&#x73B0;&#x4E24;&#x5757; banner&#xFF0C;&#x518D;&#x6253;&#x5370;&#x4E09;&#x4E2A;&#x5DE5;&#x5177;&#x540D;</h3>
+<p>&#x5728;&#x9879;&#x76EE;&#x76EE;&#x5F55;&#x6267;&#x884C;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">(langchain-demo) admin@Admins-MacBook-Pro langchain % uv run 05_agent_multi_client.py
+</code></pre>
+<p>&#x5F00;&#x5934;&#x4ECD;&#x6709;&#x4E00;&#x6B21; beta &#x8B66;&#x544A;&#xFF0C;&#x56E0;&#x4E3A;&#x5BFC;&#x5165;&#x4E86; <code>langchain.mcp</code>&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">/Users/admin/Codes/langchain/05_agent_multi_client.py:12: LangChainBetaWarning: `langchain.mcp` is in beta. It is actively being worked on, so the API may change.
+  from langchain.mcp import MCPAdapter
+</code></pre>
+<p>&#x968F;&#x540E;&#x662F;&#x4E24;&#x5757; FastMCP banner&#xFF0C;&#x65F6;&#x95F4;&#x6233;&#x90FD;&#x662F; <code>14:19:54</code>&#x3002;&#x7B2C;&#x4E00;&#x5757;&#x662F;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">[12/21/26 14:19:54] INFO     Starting MCP server &apos;links&apos; with transport &apos;stdio&apos;
+</code></pre>
+<p>banner &#x91CC;&#x7684;&#x670D;&#x52A1;&#x540D;&#x662F; <code>Server: links, 4.2.0</code>&#x3002;&#x7D27;&#x63A5;&#x7740;&#x7B2C;&#x4E8C;&#x5757;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">[12/21/26 14:19:54] INFO     Starting MCP server &apos;mydocs&apos; with transport &apos;stdio&apos;
+</code></pre>
+<p>&#x670D;&#x52A1;&#x540D;&#x662F; <code>Server: mydocs, 4.2.0</code>&#x3002;&#x4E24;&#x5757;&#x753B;&#x9762;&#x8BF4;&#x660E; <code>ClientGroup</code> &#x5DF2;&#x7ECF;&#x628A; <code>links.py</code> &#x548C; <code>docs.py</code> &#x90FD;&#x62C9;&#x8D77;&#x6765;&#x4E86;&#x3002;<code>links.py</code> &#x6CA1;&#x6709;&#x5199; <code>show_banner=False</code>&#xFF0C;<code>docs.py</code> &#x4ECD;&#x662F; <code>show_banner=True</code>&#xFF0C;&#x6240;&#x4EE5;&#x4E24;&#x4E2A;&#x8FDB;&#x7A0B;&#x90FD;&#x4F1A;&#x628A;&#x542F;&#x52A8;&#x753B;&#x9762;&#x5199;&#x5230; stderr&#x3002;</p>
+<p>&#x5DE5;&#x5177;&#x76EE;&#x5F55;&#x6253;&#x51FA;&#x6765;&#x662F;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">Available tools: [&apos;guide_search_docs&apos;, &apos;guide_read_doc&apos;, &apos;links_host&apos;]
+</code></pre>
+<p>&#x4E09;&#x4E2A;&#x540D;&#x5B57;&#x5BF9;&#x5F97;&#x4E0A;&#x4E0A;&#x4E00;&#x8282;&#x7684;&#x8868;&#xFF1A;<code>mydocs</code> &#x7684;&#x4E24;&#x4E2A;&#x5DE5;&#x5177;&#x5E26; <code>guide_</code> &#x524D;&#x7F00;&#xFF0C;<code>links</code> &#x7684; <code>host</code> &#x53D8;&#x6210; <code>links_host</code>&#x3002;&#x4E0A;&#x4E00;&#x7AE0;&#x7684; <code>04_agent.py</code> &#x4F1A;&#x9010;&#x6761;&#x6253;&#x5370;&#x63CF;&#x8FF0;&#x548C;&#x8F93;&#x5165;&#x5B57;&#x6BB5;&#xFF1B;&#x8FD9;&#x4E2A;&#x811A;&#x672C;&#x53EA;&#x6253;&#x5370;&#x540D;&#x5B57;&#x5217;&#x8868;&#x3002;</p>
+<h3 id="4-&#x6700;&#x7EC8;&#x56DE;&#x7B54;&#x540C;&#x65F6;&#x7ED9;&#x51FA;-overview-&#x5730;&#x5740;&#x548C;&#x4E3B;&#x673A;&#x540D;"><a name="4-&#x6700;&#x7EC8;&#x56DE;&#x7B54;&#x540C;&#x65F6;&#x7ED9;&#x51FA;-overview-&#x5730;&#x5740;&#x548C;&#x4E3B;&#x673A;&#x540D;" class="anchor-navigation-ex-anchor" href="#4-&#x6700;&#x7EC8;&#x56DE;&#x7B54;&#x540C;&#x65F6;&#x7ED9;&#x51FA;-overview-&#x5730;&#x5740;&#x548C;&#x4E3B;&#x673A;&#x540D;"><i class="fa fa-link" aria-hidden="true"></i></a>1.6.4. 4. &#x6700;&#x7EC8;&#x56DE;&#x7B54;&#x540C;&#x65F6;&#x7ED9;&#x51FA; overview &#x5730;&#x5740;&#x548C;&#x4E3B;&#x673A;&#x540D;</h3>
+<p>&#x811A;&#x672C;&#x6CA1;&#x6709;&#x50CF; <code>04_agent.py</code> &#x90A3;&#x6837;&#x56DE;&#x653E; <code>Requested</code> / <code>Returned</code>&#x3002;&#x6A21;&#x578B;&#x8C03;&#x7528;&#x7ED3;&#x675F;&#x540E;&#xFF0C;&#x53EA;&#x6253;&#x5370;&#x6700;&#x540E;&#x4E00;&#x6761;&#x6D88;&#x606F;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">**URL:** https://docs.langchain.com/oss/python/langchain/mcp/index
+**Hostname:** docs.langchain.com
+</code></pre>
+<p>&#x8FD9;&#x4E24;&#x884C;&#x5BF9;&#x5E94;&#x95EE;&#x9898;&#x91CC;&#x8981;&#x7684;&#x4E24;&#x6837;&#x4E1C;&#x897F;&#x3002;&#x5730;&#x5740;&#x662F; <code>guide_search_docs</code> &#x5BF9; <code>python/langchain/mcp/index</code> &#x7684;&#x547D;&#x4E2D;&#x3002;&#x4E3B;&#x673A;&#x540D;&#x662F;&#x628A;&#x8FD9;&#x6761;&#x5B8C;&#x6574; URL &#x4EA4;&#x7ED9; <code>links_host</code> &#x4E4B;&#x540E;&#xFF0C;<code>urlsplit</code> &#x53D6;&#x51FA;&#x6765;&#x7684;&#x7ED3;&#x679C;&#x3002;&#x8BFE;&#x7A0B; README &#x7ED9;&#x7684;&#x5BF9;&#x7167;&#x8868;&#x4E5F;&#x662F;&#x8FD9;&#x4E00;&#x5BF9;&#xFF1A;</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">&#x4EA4;&#x7ED9; <code>host</code> &#x7684;&#x5730;&#x5740;</th>
+<th style="text-align:left">&#x8FD4;&#x56DE;&#x7684;&#x4E3B;&#x673A;&#x540D;</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>https://docs.langchain.com/oss/python/langchain/mcp/index</code></td>
+<td style="text-align:left"><code>docs.langchain.com</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>host</code> &#x53EA;&#x89E3;&#x6790;&#x5B57;&#x7B26;&#x4E32;&#xFF0C;&#x6240;&#x4EE5;&#x56DE;&#x7B54;&#x4E3B;&#x673A;&#x540D;&#x4E0D;&#x9700;&#x8981;&#x6253;&#x5F00;&#x9875;&#x9762;&#x6B63;&#x6587;&#x3002;<code>guide_read_doc</code> &#x4ECD;&#x5728;&#x5DE5;&#x5177;&#x5217;&#x8868;&#x91CC;&#xFF0C;&#x8FD9;&#x6B21;&#x7684;&#x95EE;&#x9898;&#x6CA1;&#x6709;&#x8981;&#x6C42;&#x8BFB;&#x9875;&#x3002;&#x8BFE;&#x7A0B;&#x5F55;&#x50CF;&#x91CC;&#x7684;&#x90A3;&#x6B21; run &#x662F;&#x4E09;&#x6B21;&#x6A21;&#x578B;&#x8C03;&#x7528;&#x3001;&#x4E24;&#x6B21;&#x5DE5;&#x5177;&#x8C03;&#x7528;&#xFF1B;&#x672C;&#x673A;&#x8FD9;&#x6B21; <code>.env</code> &#x4ECD;&#x53EA;&#x6709; <code>ZHIPUAI_API_KEY</code>&#xFF0C;&#x6CA1;&#x6709;&#x6253;&#x5F00; <code>LANGSMITH_TRACING</code>&#xFF0C;&#x7EC8;&#x7AEF;&#x91CC;&#x4E5F;&#x6CA1;&#x6709;&#x9010;&#x6761;&#x5DE5;&#x5177;&#x65E5;&#x5FD7;&#xFF0C;&#x6240;&#x4EE5;&#x4E0D;&#x80FD;&#x4ECE;&#x8FD9;&#x6B21;&#x8F93;&#x51FA;&#x6570;&#x51FA;&#x6A21;&#x578B;&#x56DE;&#x5408;&#x3002;&#x80FD;&#x6838;&#x5BF9;&#x7684;&#x662F;&#x8FDB;&#x7A0B;&#x9000;&#x51FA;&#x7801;&#x4E3A; 0&#xFF0C;&#x4EE5;&#x53CA;&#x7B54;&#x6848;&#x91CC;&#x7684; URL &#x548C;&#x4E3B;&#x673A;&#x540D;&#x4E0E;&#x4E0A;&#x8868;&#x4E00;&#x81F4;&#x3002;</p>
+<h3 id="5-&#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;_2"><a name="5-&#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;_2" class="anchor-navigation-ex-anchor" href="#5-&#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;_2"><i class="fa fa-link" aria-hidden="true"></i></a>1.6.5. 5. &#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;</h3>
+<p>&#x540C;&#x4E00;&#x4E2A; agent &#x73B0;&#x5728;&#x540C;&#x65F6;&#x63E1;&#x7740;&#x4E24;&#x4E2A;&#x672C;&#x5730; MCP server &#x7684;&#x5DE5;&#x5177;&#x3002;</p>
+<ol>
+<li>&#x65B0;&#x589E; <code>links.py</code>&#xFF0C;&#x670D;&#x52A1;&#x540D; <code>links</code>&#xFF0C;&#x5DE5;&#x5177; <code>host</code> &#x7528; <code>urlsplit</code> &#x4ECE;&#x7EDD;&#x5BF9; URL &#x53D6;&#x51FA;&#x4E3B;&#x673A;&#x540D;&#x3002;</li>
+<li>&#x65B0;&#x589E; <code>05_agent_multi_client.py</code>&#x3002;<code>ClientGroup</code> &#x91CC; <code>guide</code> &#x62C9;&#x8D77; <code>docs.py</code>&#xFF0C;<code>links</code> &#x62C9;&#x8D77; <code>links.py</code>&#xFF0C;&#x518D;&#x4EA4;&#x7ED9; <code>MCPAdapter</code>&#x3002;</li>
+<li><code>uv run 05_agent_multi_client.py</code> &#x6253;&#x51FA;&#x4E24;&#x5757; banner&#xFF0C;&#x670D;&#x52A1;&#x540D;&#x5206;&#x522B;&#x662F; <code>links</code> &#x548C; <code>mydocs</code>&#x3002;&#x5DE5;&#x5177;&#x5217;&#x8868;&#x662F; <code>guide_search_docs</code>&#x3001;<code>guide_read_doc</code>&#x3001;<code>links_host</code>&#x3002;</li>
+<li>&#x6700;&#x7EC8;&#x56DE;&#x7B54;&#x7ED9;&#x51FA; overview &#x5730;&#x5740; <code>https://docs.langchain.com/oss/python/langchain/mcp/index</code>&#xFF0C;&#x4EE5;&#x53CA;&#x4E3B;&#x673A;&#x540D; <code>docs.langchain.com</code>&#x3002;</li>
+<li><code>docs.py</code> &#x4E0D;&#x7528;&#x6539;&#x3002;&#x4E0B;&#x4E00;&#x6B65;&#x6309;&#x8BFE;&#x7A0B; <strong>08 &#xB7; Mix HTTP and stdio</strong>&#xFF0C;&#x8BA9; <code>guide</code> &#x6539;&#x8FDE;&#x5DF2;&#x7ECF;&#x8DD1;&#x8D77;&#x6765;&#x7684; HTTP &#x6587;&#x6863;&#x670D;&#x52A1;&#xFF0C;<code>links</code> &#x7EE7;&#x7EED;&#x8D70; stdio&#x3002;</li>
+</ol>
+<p>2026-12-21</p>
+<h2 id="&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;docs-&#x6539;&#x8D70;-http&#xFF0C;links-&#x7EE7;&#x7EED;&#x8D70;-stdio"><a name="&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;docs-&#x6539;&#x8D70;-http&#xFF0C;links-&#x7EE7;&#x7EED;&#x8D70;-stdio" class="anchor-navigation-ex-anchor" href="#&#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;docs-&#x6539;&#x8D70;-http&#xFF0C;links-&#x7EE7;&#x7EED;&#x8D70;-stdio"><i class="fa fa-link" aria-hidden="true"></i></a>1.7. &#x672C;&#x6B21;&#x4F1A;&#x8BDD;&#xFF1A;docs &#x6539;&#x8D70; HTTP&#xFF0C;links &#x7EE7;&#x7EED;&#x8D70; stdio</h2>
+<p>&#x5DE5;&#x4F5C;&#x76EE;&#x5F55;&#x4ECD;&#x662F; <code>/Users/admin/Codes/langchain</code>&#xFF0C;&#x5206;&#x652F;&#x4ECD;&#x662F; <a href="https://gitee.com/learnany/langchain/tree/project/mcp-hands-on" target="_blank"><code>project/mcp-hands-on</code></a>&#x3002;&#x8FD9;&#x4E00;&#x6B65;&#x5BF9;&#x5E94;&#x8BFE;&#x7A0B; <strong>08 &#xB7; Mix HTTP and stdio</strong>&#x3002;&#x4E0A;&#x4E00;&#x7AE0;&#x7684; <code>05_agent_multi_client.py</code> &#x91CC;&#xFF0C;<code>guide</code> &#x548C; <code>links</code> &#x90FD;&#x662F;&#x672C;&#x5730; Python &#x6587;&#x4EF6;&#xFF0C;&#x811A;&#x672C;&#x81EA;&#x5DF1;&#x7528; stdio &#x62C9;&#x8D77;&#x4E24;&#x4E2A;&#x5B50;&#x8FDB;&#x7A0B;&#x3002;&#x8FD9;&#x4E00;&#x7AE0;&#x628A; <code>guide</code> &#x6539;&#x6210;&#x5DF2;&#x7ECF;&#x5728;&#x542C;&#x7684;&#x5730;&#x5740; <code>http://127.0.0.1:8000/mcp</code>&#x3002;<code>links</code> &#x4ECD;&#x6307;&#x5411; <code>links.py</code>&#x3002;&#x8BFE;&#x7A0B;&#x6B65;&#x9AA4;&#x89C1; <a href="https://github.com/emarco177/langchain-course/blob/project/mcp-hands-on/hands_on/README.md" target="_blank">Hands-on MCP with LangChain</a> &#x7684; <strong>08</strong>&#x3002;</p>
+<p>&#x8FD9;&#x6B21;&#x53EA;&#x65B0;&#x589E; <code>06_mixed.py</code>&#x3002;<code>docs.py</code>&#x3001;<code>links.py</code>&#x3001;<code>05_agent_multi_client.py</code> &#x6CA1;&#x6709;&#x6539;&#x3002;&#x6A21;&#x578B;&#x4ECD;&#x662F;&#x667A;&#x8C31; <code>glm-4.7-flash</code>&#x3002;</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">&#x6587;&#x4EF6;</th>
+<th style="text-align:left">&#x6539;&#x52A8;</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>06_mixed.py</code></td>
+<td style="text-align:left">&#x65B0;&#x5EFA;&#x3002;<code>guide</code> &#x8FDE;&#x63A5; Streamable HTTP&#xFF0C;<code>links</code> &#x4ECD;&#x7528; stdio &#x62C9;&#x8D77; <code>links.py</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="1-&#x5148;&#x5355;&#x72EC;&#x628A;-docspy-&#x7528;-http-&#x8DD1;&#x5728;-8000"><a name="1-&#x5148;&#x5355;&#x72EC;&#x628A;-docspy-&#x7528;-http-&#x8DD1;&#x5728;-8000" class="anchor-navigation-ex-anchor" href="#1-&#x5148;&#x5355;&#x72EC;&#x628A;-docspy-&#x7528;-http-&#x8DD1;&#x5728;-8000"><i class="fa fa-link" aria-hidden="true"></i></a>1.7.1. 1. &#x5148;&#x5355;&#x72EC;&#x628A; docs.py &#x7528; HTTP &#x8DD1;&#x5728; 8000</h3>
+<p><code>06_mixed.py</code> &#x91CC;&#x7684; <code>guide</code> &#x53EA;&#x8FDE;&#x5730;&#x5740;&#xFF0C;&#x4E0D;&#x4F1A;&#x53BB;&#x542F;&#x52A8; <code>docs.py</code>&#x3002;&#x6240;&#x4EE5;&#x8981;&#x5148;&#x5F00;&#x4E00;&#x4E2A;&#x7EC8;&#x7AEF;&#xFF0C;&#x628A;&#x6587;&#x6863;&#x670D;&#x52A1;&#x7559;&#x5728;&#x524D;&#x53F0;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">(langchain-demo) admin@Admins-MacBook-Pro langchain % uv run fastmcp run docs.py --transport http --host 127.0.0.1 --port 8000
+</code></pre>
+<p><code>fastmcp run docs.py</code> &#x4F1A;&#x5BFC;&#x5165;&#x6587;&#x4EF6;&#x91CC;&#x540D;&#x4E3A; <code>server</code> &#x7684;&#x5BF9;&#x8C61;&#x3002;<code>docs.py</code> &#x5E95;&#x90E8;&#x7684; <code>if __name__ == &quot;__main__&quot;</code> &#x4ECD;&#x662F; <code>server.run(transport=&quot;stdio&quot;)</code>&#xFF0C;&#x76F4;&#x63A5; <code>uv run docs.py</code> &#x8FD8;&#x662F; stdio&#xFF0C;&#x4E0D;&#x4F1A;&#x76D1;&#x542C; 8000&#x3002;&#x8FD9;&#x6761; CLI &#x7528; <code>--transport http</code> &#x76D6;&#x8FC7;&#x5165;&#x53E3;&#xFF0C;&#x6309; HTTP &#x542F;&#x52A8;&#x540C;&#x4E00;&#x4E2A; <code>server</code>&#x3002;</p>
+<p><code>14:38:28</code> &#x7684;&#x65E5;&#x5FD7;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">[12/21/26 14:38:28] INFO     Starting MCP server &apos;mydocs&apos; with transport &apos;http&apos; on http://127.0.0.1:8000/mcp
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+</code></pre>
+<p>banner &#x4E0A;&#x7684;&#x670D;&#x52A1;&#x540D;&#x4ECD;&#x662F; <code>Server: mydocs, 4.2.0</code>&#x3002;FastMCP &#x7684; HTTP &#x9ED8;&#x8BA4;&#x8DEF;&#x5F84;&#x662F; <code>/mcp</code>&#xFF0C;&#x548C;&#x811A;&#x672C;&#x91CC;&#x7684; <code>DOCS_URL</code> &#x4E00;&#x81F4;&#x3002;&#x8FD9;&#x4E2A;&#x8FDB;&#x7A0B;&#x8981;&#x4E00;&#x76F4;&#x7559;&#x7740;&#x3002;<code>.mcp.json</code> &#x91CC;&#x7684; <code>uv run docs.py</code> &#x662F;&#x7ED9;&#x7F16;&#x8F91;&#x5668;&#x7684; stdio &#x914D;&#x7F6E;&#xFF0C;&#x548C;&#x8FD9;&#x4E2A; 8000 &#x7AEF;&#x53E3;&#x65E0;&#x5173;&#x3002;</p>
+<p>&#x542F;&#x52A8;&#x540E;&#x8BBF;&#x95EE;&#x65E5;&#x5FD7;&#x5148;&#x6709;&#x4E24;&#x6761; GET&#xFF0C;&#x90FD;&#x662F; 404&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">INFO:     127.0.0.1:64425 - &quot;GET / HTTP/1.1&quot; 404 Not Found
+INFO:     127.0.0.1:64426 - &quot;GET /json/version HTTP/1.1&quot; 404 Not Found
+</code></pre>
+<p>&#x811A;&#x672C;&#x7528;&#x7684;&#x662F; <code>POST /mcp</code>&#x3002;&#x540E;&#x9762;&#x8FDE;&#x4E0A;&#x5BA2;&#x6237;&#x7AEF;&#x65F6;&#xFF0C;&#x540C;&#x4E00;&#x4EFD;&#x65E5;&#x5FD7;&#x91CC;&#x51FA;&#x73B0;&#x4E86;&#x591A;&#x6761; <code>POST /mcp</code>&#xFF0C;&#x72B6;&#x6001;&#x90FD;&#x662F; 200&#x3002;</p>
+<h3 id="2-06mixedpy&#xFF1A;guide-&#x6539;&#x6210;-url&#xFF0C;links-&#x4ECD;&#x662F;&#x6587;&#x4EF6;"><a name="2-06mixedpy&#xFF1A;guide-&#x6539;&#x6210;-url&#xFF0C;links-&#x4ECD;&#x662F;&#x6587;&#x4EF6;" class="anchor-navigation-ex-anchor" href="#2-06mixedpy&#xFF1A;guide-&#x6539;&#x6210;-url&#xFF0C;links-&#x4ECD;&#x662F;&#x6587;&#x4EF6;"><i class="fa fa-link" aria-hidden="true"></i></a>1.7.2. 2. 06_mixed.py&#xFF1A;guide &#x6539;&#x6210; URL&#xFF0C;links &#x4ECD;&#x662F;&#x6587;&#x4EF6;</h3>
+<p>&#x5F53;&#x524D; <code>06_mixed.py</code>&#xFF1A;</p>
+<pre class="language-"><code class="lang-python"><span class="token triple-quoted-string string">&quot;&quot;&quot;Use Streamable HTTP for docs and stdio for links.&quot;&quot;&quot;</span>
+
+<span class="token keyword">import</span> asyncio
+<span class="token keyword">import</span> os
+<span class="token keyword">from</span> pathlib <span class="token keyword">import</span> Path
+
+<span class="token keyword">from</span> dotenv <span class="token keyword">import</span> load_dotenv
+<span class="token keyword">from</span> fastmcp <span class="token keyword">import</span> Client
+<span class="token keyword">from</span> fastmcp<span class="token punctuation">.</span>client<span class="token punctuation">.</span>group <span class="token keyword">import</span> ClientGroup
+<span class="token keyword">from</span> langchain<span class="token punctuation">.</span>agents <span class="token keyword">import</span> create_agent
+<span class="token keyword">from</span> langchain<span class="token punctuation">.</span>chat_models <span class="token keyword">import</span> init_chat_model
+<span class="token keyword">from</span> langchain<span class="token punctuation">.</span>mcp <span class="token keyword">import</span> MCPAdapter
+
+DOCS_URL <span class="token operator">=</span> <span class="token string">&quot;http://127.0.0.1:8000/mcp&quot;</span>
+LINKS_SERVER_FILE <span class="token operator">=</span> Path<span class="token punctuation">(</span>__file__<span class="token punctuation">)</span><span class="token punctuation">.</span>with_name<span class="token punctuation">(</span>name<span class="token operator">=</span><span class="token string">&quot;links.py&quot;</span><span class="token punctuation">)</span>
+
+
+<span class="token keyword">async</span> <span class="token keyword">def</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    load_dotenv<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    group <span class="token operator">=</span> ClientGroup<span class="token punctuation">(</span>
+        clients<span class="token operator">=</span><span class="token punctuation">{</span>
+            <span class="token string">&quot;guide&quot;</span><span class="token punctuation">:</span> Client<span class="token punctuation">(</span>transport<span class="token operator">=</span>DOCS_URL<span class="token punctuation">)</span><span class="token punctuation">,</span>
+            <span class="token string">&quot;links&quot;</span><span class="token punctuation">:</span> Client<span class="token punctuation">(</span>transport<span class="token operator">=</span>LINKS_SERVER_FILE<span class="token punctuation">)</span><span class="token punctuation">,</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">)</span>
+
+    <span class="token keyword">async</span> <span class="token keyword">with</span> MCPAdapter<span class="token punctuation">(</span>target<span class="token operator">=</span>group<span class="token punctuation">)</span> <span class="token keyword">as</span> adapter<span class="token punctuation">:</span>
+        tools <span class="token operator">=</span> <span class="token keyword">await</span> adapter<span class="token punctuation">.</span>list_tools<span class="token punctuation">(</span><span class="token punctuation">)</span>
+        <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">&quot;Available tools:&quot;</span><span class="token punctuation">,</span> <span class="token punctuation">[</span>tool<span class="token punctuation">.</span>name <span class="token keyword">for</span> tool <span class="token keyword">in</span> tools<span class="token punctuation">]</span><span class="token punctuation">)</span>
+
+        <span class="token comment"># model = init_chat_model(</span>
+        <span class="token comment">#     model=&quot;openai:gpt-6.3-astra&quot;,</span>
+        <span class="token comment">#     reasoning_effort=&quot;medium&quot;,</span>
+        <span class="token comment"># )</span>
+        model <span class="token operator">=</span> init_chat_model<span class="token punctuation">(</span>
+            model<span class="token operator">=</span><span class="token string">&quot;glm-4.7-flash&quot;</span><span class="token punctuation">,</span>
+            model_provider<span class="token operator">=</span><span class="token string">&quot;openai&quot;</span><span class="token punctuation">,</span>
+            base_url<span class="token operator">=</span><span class="token string">&quot;https://open.bigmodel.cn/api/paas/v4/&quot;</span><span class="token punctuation">,</span>
+            api_key<span class="token operator">=</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">&quot;ZHIPUAI_API_KEY&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+            use_responses_api<span class="token operator">=</span><span class="token boolean">False</span><span class="token punctuation">,</span>
+        <span class="token punctuation">)</span>
+        agent <span class="token operator">=</span> create_agent<span class="token punctuation">(</span>
+            model<span class="token operator">=</span>model<span class="token punctuation">,</span>
+            tools<span class="token operator">=</span>tools<span class="token punctuation">,</span>
+            system_prompt<span class="token operator">=</span><span class="token string">&quot;Check the official documentation before answering.&quot;</span><span class="token punctuation">,</span>
+        <span class="token punctuation">)</span>
+        result <span class="token operator">=</span> <span class="token keyword">await</span> agent<span class="token punctuation">.</span>ainvoke<span class="token punctuation">(</span>
+            <span class="token builtin">input</span><span class="token operator">=</span><span class="token punctuation">{</span>
+                <span class="token string">&quot;messages&quot;</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>
+                    <span class="token punctuation">{</span>
+                        <span class="token string">&quot;role&quot;</span><span class="token punctuation">:</span> <span class="token string">&quot;user&quot;</span><span class="token punctuation">,</span>
+                        <span class="token string">&quot;content&quot;</span><span class="token punctuation">:</span> <span class="token punctuation">(</span>
+                            <span class="token string">&quot;Use guide_search_docs to find the Python MCP overview &quot;</span>
+                            <span class="token string">&quot;with the query &apos;python/langchain/mcp/index&apos;. &quot;</span>
+                            <span class="token string">&quot;Pass the URL it returns to links_host. &quot;</span>
+                            <span class="token string">&quot;Give me the URL and the hostname.&quot;</span>
+                        <span class="token punctuation">)</span><span class="token punctuation">,</span>
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">]</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">)</span>
+
+    <span class="token keyword">for</span> message <span class="token keyword">in</span> result<span class="token punctuation">[</span><span class="token string">&quot;messages&quot;</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
+        <span class="token keyword">for</span> call <span class="token keyword">in</span> <span class="token builtin">getattr</span><span class="token punctuation">(</span>message<span class="token punctuation">,</span> <span class="token string">&quot;tool_calls&quot;</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+            <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">&quot;CALL&quot;</span><span class="token punctuation">,</span> call<span class="token punctuation">[</span><span class="token string">&quot;name&quot;</span><span class="token punctuation">]</span><span class="token punctuation">,</span> call<span class="token punctuation">[</span><span class="token string">&quot;args&quot;</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+        <span class="token keyword">if</span> message<span class="token punctuation">.</span><span class="token builtin">type</span> <span class="token operator">==</span> <span class="token string">&quot;tool&quot;</span><span class="token punctuation">:</span>
+            <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">&quot;RESULT&quot;</span><span class="token punctuation">,</span> message<span class="token punctuation">.</span>name<span class="token punctuation">,</span> message<span class="token punctuation">.</span>content<span class="token punctuation">)</span>
+
+    <span class="token keyword">print</span><span class="token punctuation">(</span>result<span class="token punctuation">[</span><span class="token string">&quot;messages&quot;</span><span class="token punctuation">]</span><span class="token punctuation">[</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">.</span>text<span class="token punctuation">)</span>
+
+
+<span class="token keyword">if</span> __name__ <span class="token operator">==</span> <span class="token string">&quot;__main__&quot;</span><span class="token punctuation">:</span>
+    asyncio<span class="token punctuation">.</span>run<span class="token punctuation">(</span>main<span class="token operator">=</span>main<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre>
+<p>&#x548C;&#x4E0A;&#x4E00;&#x7AE0;&#x76F8;&#x6BD4;&#xFF0C;&#x53D8;&#x7684;&#x662F; <code>guide</code> &#x8FD9;&#x4E00;&#x6761;&#x8FDE;&#x63A5;&#xFF1A;</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">ClientGroup &#x7684;&#x952E;</th>
+<th style="text-align:left">&#x4E0A;&#x4E00;&#x7AE0; <code>05_agent_multi_client.py</code></th>
+<th style="text-align:left">&#x8FD9;&#x4E00;&#x7AE0; <code>06_mixed.py</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>guide</code></td>
+<td style="text-align:left"><code>Client(transport=Path(&quot;docs.py&quot;))</code>&#xFF0C;stdio &#x5B50;&#x8FDB;&#x7A0B;</td>
+<td style="text-align:left"><code>Client(transport=&quot;http://127.0.0.1:8000/mcp&quot;)</code>&#xFF0C;&#x8FDE;&#x5DF2;&#x7ECF;&#x5728;&#x8DD1;&#x7684; HTTP</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>links</code></td>
+<td style="text-align:left"><code>Client(transport=Path(&quot;links.py&quot;))</code>&#xFF0C;stdio &#x5B50;&#x8FDB;&#x7A0B;</td>
+<td style="text-align:left">&#x76F8;&#x540C;&#xFF0C;&#x4ECD;&#x7531;&#x811A;&#x672C;&#x62C9;&#x8D77; <code>links.py</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>Client</code> &#x770B;&#x5230; <code>http://</code> &#x5F00;&#x5934;&#x7684;&#x5730;&#x5740;&#xFF0C;&#x5C31;&#x6309; Streamable HTTP &#x53BB;&#x8FDE;&#x3002;&#x770B;&#x5230;&#x672C;&#x5730; <code>.py</code> &#x6587;&#x4EF6;&#xFF0C;&#x4ECD;&#x6309; stdio &#x62C9;&#x5B50;&#x8FDB;&#x7A0B;&#x3002;<code>ClientGroup</code> &#x4E0D;&#x5173;&#x5FC3;&#x6BCF;&#x6761;&#x8FDE;&#x63A5;&#x7528;&#x4EC0;&#x4E48;&#x4F20;&#x8F93;&#xFF0C;&#x53EA;&#x628A;&#x5DE5;&#x5177;&#x76EE;&#x5F55;&#x5408;&#x5728;&#x4E00;&#x8D77;&#xFF0C;&#x518D;&#x628A;&#x8C03;&#x7528;&#x9001;&#x56DE;&#x767B;&#x8BB0;&#x8FD9;&#x4E2A;&#x5DE5;&#x5177;&#x7684;&#x90A3;&#x4E2A; client&#x3002;<code>MCPAdapter(target=group)</code> &#x548C;&#x4E0A;&#x4E00;&#x7AE0;&#x4E00;&#x6837;&#x3002;</p>
+<p>&#x516C;&#x5F00;&#x540D;&#x5B57;&#x4ECD;&#x7531;&#x5B57;&#x5178;&#x7684;&#x952E;&#x51B3;&#x5B9A;&#xFF0C;&#x6240;&#x4EE5;&#x5DE5;&#x5177;&#x540D;&#x548C;&#x4E0A;&#x4E00;&#x7AE0;&#x76F8;&#x540C;&#xFF1A;</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">ClientGroup &#x7684;&#x952E;</th>
+<th style="text-align:left">&#x80CC;&#x540E;&#x7684; server</th>
+<th style="text-align:left">&#x516C;&#x5F00;&#x5DE5;&#x5177;&#x540D;</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>guide</code></td>
+<td style="text-align:left">8000 &#x4E0A;&#x7684; <code>mydocs</code></td>
+<td style="text-align:left"><code>guide_search_docs</code>&#x3001;<code>guide_read_doc</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>links</code></td>
+<td style="text-align:left">&#x811A;&#x672C;&#x62C9;&#x8D77;&#x7684; <code>links.py</code></td>
+<td style="text-align:left"><code>links_host</code></td>
+</tr>
+</tbody>
+</table>
+<p>&#x8BFE;&#x7A0B;&#x811A;&#x672C;&#x7528; <code>init_chat_model(model=&quot;openai:gpt-6.3-astra&quot;, reasoning_effort=&quot;medium&quot;)</code>&#xFF0C;&#x5E76;&#x4E14; <code>create_agent(model=model, tools=tools)</code> &#x4E0D;&#x5E26;&#x7CFB;&#x7EDF;&#x63D0;&#x793A;&#x3002;&#x5F53;&#x524D;&#x6587;&#x4EF6;&#x628A; OpenAI &#x7559;&#x5728;&#x6CE8;&#x91CA;&#x91CC;&#xFF0C;&#x6A21;&#x578B;&#x914D;&#x7F6E;&#x4E0E; <code>04_agent.py</code>&#x3001;<code>05_agent_multi_client.py</code> &#x76F8;&#x540C;&#x3002;<code>create_agent</code> &#x53EA;&#x5199;&#x4E86;&#x4E00;&#x6B21;&#xFF0C;&#x5E26;&#x4E0A; <code>system_prompt=&quot;Check the official documentation before answering.&quot;</code>&#x3002;&#x4E0A;&#x4E00;&#x7AE0;&#x90A3;&#x6B21;&#x628A;&#x5E26;&#x7CFB;&#x7EDF;&#x63D0;&#x793A;&#x7684; agent &#x53C8;&#x8986;&#x76D6;&#x6389;&#x4E86;&#xFF1B;&#x8FD9;&#x4E00;&#x7AE0;&#x8FD9;&#x53E5;&#x4F1A;&#x771F;&#x6B63;&#x4F20;&#x7ED9;&#x6A21;&#x578B;&#x3002;</p>
+<p>&#x7528;&#x6237;&#x95EE;&#x9898;&#x548C;&#x4E0A;&#x4E00;&#x7AE0;&#x76F8;&#x540C;&#x3002;&#x811A;&#x672C;&#x5728; <code>ainvoke</code> &#x4E4B;&#x540E;&#x591A;&#x4E86;&#x4E00;&#x6BB5;&#x56DE;&#x653E;&#xFF1A;&#x6709; <code>tool_calls</code> &#x5C31;&#x6253;&#x5370; <code>CALL</code>&#xFF0C;<code>type == &quot;tool&quot;</code> &#x5C31;&#x6253;&#x5370; <code>RESULT</code>&#xFF0C;&#x6700;&#x540E;&#x518D;&#x6253;&#x5370;&#x6A21;&#x578B;&#x7684;&#x6700;&#x7EC8;&#x6587;&#x672C;&#x3002;&#x8FD9;&#x6BB5;&#x548C;&#x8BFE;&#x7A0B; <code>06_mixed.py</code> &#x4E00;&#x81F4;&#x3002;</p>
+<p><code>async with MCPAdapter(...)</code> &#x7ED3;&#x675F;&#x65F6;&#xFF0C;&#x5173;&#x6389;&#x7684;&#x662F;&#x5BA2;&#x6237;&#x7AEF;&#x8FDE;&#x63A5;&#x548C;&#x811A;&#x672C;&#x81EA;&#x5DF1;&#x62C9;&#x8D77;&#x7684; <code>links</code> &#x5B50;&#x8FDB;&#x7A0B;&#x3002;&#x7EC8;&#x7AEF; 1 &#x91CC;&#x7684; HTTP &#x670D;&#x52A1;&#x8FD8;&#x5728;&#xFF0C;&#x4E0B;&#x4E00;&#x6B21;&#x8FD0;&#x884C;&#x53EF;&#x4EE5;&#x7EE7;&#x7EED;&#x8FDE;&#x540C;&#x4E00;&#x4E2A;&#x5730;&#x5740;&#x3002;</p>
+<h3 id="3-&#x7EC8;&#x7AEF;&#x91CC;&#x53EA;&#x5269;-links-&#x7684;-banner&#xFF0C;&#x4E09;&#x4E2A;&#x5DE5;&#x5177;&#x540D;&#x8FD8;&#x5728;"><a name="3-&#x7EC8;&#x7AEF;&#x91CC;&#x53EA;&#x5269;-links-&#x7684;-banner&#xFF0C;&#x4E09;&#x4E2A;&#x5DE5;&#x5177;&#x540D;&#x8FD8;&#x5728;" class="anchor-navigation-ex-anchor" href="#3-&#x7EC8;&#x7AEF;&#x91CC;&#x53EA;&#x5269;-links-&#x7684;-banner&#xFF0C;&#x4E09;&#x4E2A;&#x5DE5;&#x5177;&#x540D;&#x8FD8;&#x5728;"><i class="fa fa-link" aria-hidden="true"></i></a>1.7.3. 3. &#x7EC8;&#x7AEF;&#x91CC;&#x53EA;&#x5269; links &#x7684; banner&#xFF0C;&#x4E09;&#x4E2A;&#x5DE5;&#x5177;&#x540D;&#x8FD8;&#x5728;</h3>
+<p>HTTP &#x670D;&#x52A1;&#x7559;&#x5728;&#x7B2C;&#x4E00;&#x4E2A;&#x7EC8;&#x7AEF;&#x4E4B;&#x540E;&#xFF0C;&#x5728;&#x7B2C;&#x4E8C;&#x4E2A;&#x7EC8;&#x7AEF;&#x6267;&#x884C;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">(langchain-demo) admin@Admins-MacBook-Pro langchain % uv run 06_mixed.py
+</code></pre>
+<p>&#x5F00;&#x5934;&#x4ECD;&#x662F; beta &#x8B66;&#x544A;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">/Users/admin/Codes/langchain/06_mixed.py:12: LangChainBetaWarning: `langchain.mcp` is in beta. It is actively being worked on, so the API may change.
+  from langchain.mcp import MCPAdapter
+</code></pre>
+<p>&#x4E0A;&#x4E00;&#x7AE0;&#x8FD9;&#x91CC;&#x4F1A;&#x8FDE;&#x7740;&#x6253;&#x51FA; <code>links</code> &#x548C; <code>mydocs</code> &#x4E24;&#x5757; banner&#x3002;&#x8FD9;&#x4E00;&#x6B21;&#x7B2C;&#x4E8C;&#x4E2A;&#x7EC8;&#x7AEF;&#x91CC;&#x53EA;&#x6709;&#x4E00;&#x5757;&#xFF0C;&#x65F6;&#x95F4;&#x6233;&#x662F; <code>14:40:11</code>&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">[12/21/26 14:40:11] INFO     Starting MCP server &apos;links&apos; with transport &apos;stdio&apos;
+</code></pre>
+<p>banner &#x4E0A;&#x662F; <code>Server: links, 4.2.0</code>&#x3002;<code>mydocs</code> &#x7684; banner &#x7559;&#x5728;&#x7B2C;&#x4E00;&#x4E2A;&#x7EC8;&#x7AEF;&#xFF0C;&#x56E0;&#x4E3A;&#x90A3;&#x4E2A;&#x8FDB;&#x7A0B;&#x5728; <code>14:38:28</code> &#x5C31;&#x5DF2;&#x7ECF;&#x7528; HTTP &#x542F;&#x52A8;&#x4E86;&#x3002;</p>
+<p>&#x5DE5;&#x5177;&#x76EE;&#x5F55;&#x6253;&#x51FA;&#x6765;&#x662F;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">Available tools: [&apos;guide_search_docs&apos;, &apos;guide_read_doc&apos;, &apos;links_host&apos;]
+</code></pre>
+<p>&#x4E09;&#x4E2A;&#x540D;&#x5B57;&#x548C;&#x4E0A;&#x4E00;&#x7AE0;&#x76F8;&#x540C;&#x3002;<code>guide_</code> &#x90A3;&#x4E24;&#x4E2A;&#x6765;&#x81EA; 8000 &#x4E0A;&#x7684; <code>mydocs</code>&#xFF0C;<code>links_host</code> &#x6765;&#x81EA;&#x521A;&#x62C9;&#x8D77;&#x7684; stdio &#x5B50;&#x8FDB;&#x7A0B;&#x3002;&#x7B2C;&#x4E00;&#x4E2A;&#x7EC8;&#x7AEF;&#x91CC;&#x5BF9;&#x5E94;&#x51FA;&#x73B0;&#x4E86; <code>POST /mcp</code> &#x4E14;&#x8FD4;&#x56DE; 200&#xFF0C;&#x8BF4;&#x660E; <code>guide</code> &#x5DF2;&#x7ECF;&#x8FDE;&#x4E0A;&#x8FD9;&#x4E2A; HTTP &#x670D;&#x52A1;&#x5E76;&#x5B8C;&#x6210;&#x4E86;&#x5217;&#x5DE5;&#x5177;&#x3002;</p>
+<h3 id="4-&#x6A21;&#x578B;&#x8BF7;&#x6C42;&#x88AB;-429-&#x6321;&#x4F4F;&#xFF0C;&#x8FD8;&#x6CA1;&#x8D70;&#x5230;&#x5DE5;&#x5177;&#x8C03;&#x7528;"><a name="4-&#x6A21;&#x578B;&#x8BF7;&#x6C42;&#x88AB;-429-&#x6321;&#x4F4F;&#xFF0C;&#x8FD8;&#x6CA1;&#x8D70;&#x5230;&#x5DE5;&#x5177;&#x8C03;&#x7528;" class="anchor-navigation-ex-anchor" href="#4-&#x6A21;&#x578B;&#x8BF7;&#x6C42;&#x88AB;-429-&#x6321;&#x4F4F;&#xFF0C;&#x8FD8;&#x6CA1;&#x8D70;&#x5230;&#x5DE5;&#x5177;&#x8C03;&#x7528;"><i class="fa fa-link" aria-hidden="true"></i></a>1.7.4. 4. &#x6A21;&#x578B;&#x8BF7;&#x6C42;&#x88AB; 429 &#x6321;&#x4F4F;&#xFF0C;&#x8FD8;&#x6CA1;&#x8D70;&#x5230;&#x5DE5;&#x5177;&#x8C03;&#x7528;</h3>
+<p>&#x5DE5;&#x5177;&#x5217;&#x8868;&#x6253;&#x5370;&#x4E4B;&#x540E;&#xFF0C;<code>agent.ainvoke</code> &#x5411;&#x667A;&#x8C31;&#x53D1;&#x8BF7;&#x6C42;&#xFF0C;&#x4E24;&#x6B21;&#x8FD0;&#x884C;&#x90FD;&#x505C;&#x5728;&#x8FD9;&#x91CC;&#x3002;&#x7B2C;&#x4E8C;&#x6B21;&#x7684;&#x5F02;&#x5E38;&#x662F;&#xFF1A;</p>
+<pre class="language-"><code class="lang-text">openai.RateLimitError: Error code: 429 - &#x8BE5;&#x6A21;&#x578B;&#x5F53;&#x524D;&#x8BBF;&#x95EE;&#x91CF;&#x8FC7;&#x5927;&#xFF0C;&#x8BF7;&#x60A8;&#x7A0D;&#x540E;&#x518D;&#x8BD5;
+...
+langchain_openai.chat_models.base.OpenAIRateLimitError: Error code: 429 - &#x8BE5;&#x6A21;&#x578B;&#x5F53;&#x524D;&#x8BBF;&#x95EE;&#x91CF;&#x8FC7;&#x5927;&#xFF0C;&#x8BF7;&#x60A8;&#x7A0D;&#x540E;&#x518D;&#x8BD5;
+During task with name &apos;model&apos; and id &apos;05996926-0d26-3962-0bdd-82f0a8bb1423&apos;
+</code></pre>
+<p>&#x8FDB;&#x7A0B;&#x9000;&#x51FA;&#x7801;&#x662F; 1&#x3002;<code>CALL</code>&#x3001;<code>RESULT</code> &#x548C;&#x6700;&#x540E;&#x4E00;&#x6761;&#x56DE;&#x7B54;&#x90FD;&#x6CA1;&#x6709;&#x6253;&#x51FA;&#x6765;&#xFF0C;&#x56E0;&#x4E3A;&#x90A3;&#x6BB5;&#x5FAA;&#x73AF;&#x5199;&#x5728; <code>ainvoke</code> &#x6210;&#x529F;&#x8FD4;&#x56DE;&#x4E4B;&#x540E;&#x3002;&#x6A21;&#x578B;&#x8FD8;&#x6CA1;&#x53D1;&#x51FA; <code>guide_search_docs</code>&#xFF0C;&#x6240;&#x4EE5;&#x8FD9;&#x6B21;&#x4E5F;&#x4E0D;&#x80FD;&#x4ECE;&#x7EC8;&#x7AEF;&#x6838;&#x5BF9; overview &#x5730;&#x5740;&#x548C; <code>docs.langchain.com</code>&#x3002;&#x4E0A;&#x4E00;&#x7AE0;&#x540C;&#x914D;&#x7F6E;&#x7684; <code>05_agent_multi_client.py</code> &#x5DF2;&#x7ECF;&#x8DD1;&#x901A;&#xFF0C;&#x5BF9;&#x7167;&#x8868;&#x4ECD;&#x662F;&#xFF1A;</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">&#x4EA4;&#x7ED9; <code>links_host</code> &#x7684;&#x5730;&#x5740;</th>
+<th style="text-align:left">&#x8FD4;&#x56DE;&#x7684;&#x4E3B;&#x673A;&#x540D;</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>https://docs.langchain.com/oss/python/langchain/mcp/index</code></td>
+<td style="text-align:left"><code>docs.langchain.com</code></td>
+</tr>
+</tbody>
+</table>
+<p>&#x9650;&#x6D41;&#x51FA;&#x5728;&#x6A21;&#x578B;&#x63A5;&#x53E3;&#xFF0C;&#x4E24;&#x6761; MCP &#x8FDE;&#x63A5;&#x672C;&#x8EAB;&#x5DF2;&#x7ECF;&#x63A5;&#x4E0A;&#x3002;&#x7B2C;&#x4E00;&#x4E2A;&#x7EC8;&#x7AEF;&#x7684; HTTP &#x8FDB;&#x7A0B;&#x8FD8;&#x5728;&#x542C; <code>http://127.0.0.1:8000/mcp</code>&#x3002;</p>
+<h3 id="5-&#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;_3"><a name="5-&#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;_3" class="anchor-navigation-ex-anchor" href="#5-&#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;_3"><i class="fa fa-link" aria-hidden="true"></i></a>1.7.5. 5. &#x8FD9;&#x4E00;&#x6B65;&#x5B8C;&#x6210;&#x4E86;&#x4EC0;&#x4E48;</h3>
+<p>&#x540C;&#x4E00;&#x4E2A; <code>ClientGroup</code> &#x73B0;&#x5728;&#x540C;&#x65F6;&#x62FF;&#x7740;&#x4E00;&#x6761; HTTP &#x8FDE;&#x63A5;&#x548C;&#x4E00;&#x6761; stdio &#x8FDE;&#x63A5;&#x3002;</p>
+<ol>
+<li>&#x65B0;&#x589E; <code>06_mixed.py</code>&#x3002;<code>guide</code> &#x8FDE;&#x63A5; <code>http://127.0.0.1:8000/mcp</code>&#xFF0C;<code>links</code> &#x4ECD;&#x7528; stdio &#x62C9;&#x8D77; <code>links.py</code>&#x3002;</li>
+<li>&#x6587;&#x6863;&#x670D;&#x52A1;&#x8981;&#x5148;&#x53E6;&#x5F00;&#x7EC8;&#x7AEF;&#xFF1A;<code>uv run fastmcp run docs.py --transport http --host 127.0.0.1 --port 8000</code>&#x3002;&#x76F4;&#x63A5; <code>uv run docs.py</code> &#x4ECD;&#x662F; stdio&#x3002;</li>
+<li><code>14:38:28</code> &#x7B2C;&#x4E00;&#x4E2A;&#x7EC8;&#x7AEF;&#x6253;&#x51FA; <code>mydocs</code> &#x7684; HTTP banner&#xFF0C;Uvicorn &#x542C;&#x5728; <code>127.0.0.1:8000</code>&#x3002;</li>
+<li><code>uv run 06_mixed.py</code> &#x53EA;&#x518D;&#x6253;&#x51FA; <code>links</code> &#x7684; stdio banner&#x3002;&#x5DE5;&#x5177;&#x5217;&#x8868;&#x4ECD;&#x662F; <code>guide_search_docs</code>&#x3001;<code>guide_read_doc</code>&#x3001;<code>links_host</code>&#x3002;&#x7B2C;&#x4E00;&#x4E2A;&#x7EC8;&#x7AEF;&#x5BF9;&#x5E94;&#x6709; <code>POST /mcp</code> &#x8FD4;&#x56DE; 200&#x3002;</li>
+<li>&#x8FDE;&#x7EED;&#x4E24;&#x6B21;&#x8C03;&#x7528; <code>glm-4.7-flash</code> &#x90FD;&#x8FD4;&#x56DE; 429&#xFF0C;<code>&#x8BE5;&#x6A21;&#x578B;&#x5F53;&#x524D;&#x8BBF;&#x95EE;&#x91CF;&#x8FC7;&#x5927;&#xFF0C;&#x8BF7;&#x60A8;&#x7A0D;&#x540E;&#x518D;&#x8BD5;</code>&#x3002;&#x5DE5;&#x5177;&#x8C03;&#x7528;&#x548C;&#x6700;&#x7EC8;&#x7684; URL&#x3001;&#x4E3B;&#x673A;&#x540D;&#x8FD9;&#x6B21;&#x6CA1;&#x6709;&#x6253;&#x51FA;&#x6765;&#x3002;</li>
+<li><code>docs.py</code> &#x548C; <code>links.py</code> &#x4E0D;&#x7528;&#x6539;&#x3002;HTTP &#x8FDB;&#x7A0B;&#x7559;&#x7740;&#xFF0C;&#x4E0B;&#x4E00;&#x6B65;&#x6309;&#x8BFE;&#x7A0B; <strong>08</strong> &#x540E;&#x534A;&#xFF0C;&#x7528; <code>07_shared_clients.py</code> &#x8BA9;&#x4E24;&#x4E2A;&#x5BA2;&#x6237;&#x7AEF;&#x540C;&#x65F6;&#x641C;&#x8FD9;&#x4E00;&#x4E2A;&#x5DF2;&#x7ECF;&#x8DD1;&#x8D77;&#x6765;&#x7684;&#x6587;&#x6863;&#x670D;&#x52A1;&#x3002;</li>
+</ol>
+<h2 id="&#x5DE5;&#x7A0B;&#x4EE3;&#x7801;"><a name="&#x5DE5;&#x7A0B;&#x4EE3;&#x7801;" class="anchor-navigation-ex-anchor" href="#&#x5DE5;&#x7A0B;&#x4EE3;&#x7801;"><i class="fa fa-link" aria-hidden="true"></i></a>1.8. &#x5DE5;&#x7A0B;&#x4EE3;&#x7801;</h2>
+<ul>
+<li><a href="https://gitee.com/learnany/langchain.git" target="_blank">https://gitee.com/learnany/langchain.git</a></li>
+<li><a href="https://gitee.com/learnany/langchain/tree/project/mcp-hands-on" target="_blank">https://gitee.com/learnany/langchain/tree/project/mcp-hands-on</a></li>
+<li>project/mcp-hands-on&#x5206;&#x652F;</li>
+</ul>
+<p>2026-12-21</p>
  <link rel="stylesheet" type="text/css" href="https://storage.googleapis.com/app.klipse.tech/css/codemirror.css"> <script>     window.klipse_settings = {         selector: ".language-klipse, .lang-eval-clojure",         selector_eval_js: ".lang-eval-js",         selector_eval_python_client: ".lang-eval-python",         selector_eval_php: ".lang-eval-php",         selector_eval_scheme: ".lang-eval-scheme",         selector_eval_ruby: ".lang-eval-ruby",         selector_reagent: ".lang-reagent",        selector_google_charts: ".lang-google-chart",        selector_es2017: ".lang-eval-es2017",        selector_jsx: ".lang-eval-jsx",        selector_transpile_jsx: ".lang-transpile-jsx",        selector_render_jsx: ".lang-render-jsx",        selector_react: ".lang-react",        selector_eval_markdown: ".lang-render-markdown",        selector_eval_lambdaway: ".lang-render-lambdaway",        selector_eval_cpp: ".lang-eval-cpp",        selector_eval_html: ".lang-render-html",        selector_sql: ".lang-eval-sql",        selector_brainfuck: "lang-eval-brainfuck",        selector_js: ".lang-transpile-cljs"    }; </script> <script src="https://storage.googleapis.com/app.klipse.tech/plugin/js/klipse_plugin.js"></script>
 <script>console.log("plugin-popup....");document.onclick = function(e){ e.target.tagName === "IMG" && window.open(e.target.src,e.target.src)}</script><style>img{cursor:pointer}</style>
                                 
@@ -4194,7 +5284,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"Building MCP Servers and Clients with LangChain","level":"1.1.4.4","depth":3,"next":{"title":"Apple","level":"1.2","depth":1,"ref":"","articles":[{"title":"数据库迁移","level":"1.2.1","depth":2,"path":"pages/apple/db.md","ref":"pages/apple/db.md","articles":[]},{"title":"Gitbook","level":"1.2.2","depth":2,"path":"pages/apple/gitbook.md","ref":"pages/apple/gitbook.md","articles":[]},{"title":"SGJeecgBoot2","level":"1.2.3","depth":2,"path":"pages/apple/sgjeecgboot2.md","ref":"pages/apple/sgjeecgboot2.md","articles":[]},{"title":"SGJeecgBoot2 本机环境","level":"1.2.4","depth":2,"path":"pages/apple/sgjeecgboot2-env.md","ref":"pages/apple/sgjeecgboot2-env.md","articles":[]},{"title":"SGJeecgBoot2 构建失败","level":"1.2.5","depth":2,"path":"pages/apple/sgjeecgboot2-maven.md","ref":"pages/apple/sgjeecgboot2-maven.md","articles":[]},{"title":"SGJeecgBoot2 Lombok 编译失败","level":"1.2.6","depth":2,"path":"pages/apple/sgjeecgboot2-lombok.md","ref":"pages/apple/sgjeecgboot2-lombok.md","articles":[]},{"title":"SGJeecgBoot2 service-trace 解析失败","level":"1.2.7","depth":2,"path":"pages/apple/sgjeecgboot2-service-trace.md","ref":"pages/apple/sgjeecgboot2-service-trace.md","articles":[]},{"title":"SGJeecgBoot2 调试项目不是合法 Java 项目","level":"1.2.8","depth":2,"path":"pages/apple/sgjeecgboot2-debug-project.md","ref":"pages/apple/sgjeecgboot2-debug-project.md","articles":[]},{"title":"SGJeecgBoot2 启动缺少 json-simple","level":"1.2.9","depth":2,"path":"pages/apple/sgjeecgboot2-json-simple.md","ref":"pages/apple/sgjeecgboot2-json-simple.md","articles":[]},{"title":"SGJeecgBoot2 本机角色 postgres 不存在","level":"1.2.10","depth":2,"path":"pages/apple/sgjeecgboot2-local-role.md","ref":"pages/apple/sgjeecgboot2-local-role.md","articles":[]}]},"previous":{"title":"Server, client and host","level":"1.1.4.3","depth":3,"path":"pages/mcp/server_client_and_host.md","ref":"pages/mcp/server_client_and_host.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-highlight","-lunr","-search","search-pro","-sharing","chapter-fold","flexible-alerts","prism","expandable-chapters-small","expandable-chapters","github","splitter","copy-code-button","klipse","popup","hide-element","simple-mind-map","mermaid-gb3","anchor-navigation-ex","statistics"],"styles":{"pdf":"./styles/pdf.css","website":"./styles/website.css"},"pluginsConfig":{"chapter-fold":{},"prism":{"css":["prismjs/themes/prism.css"]},"statistics":{"bd_url":"https://hm.baidu.com/hm.js","cnzz_url":"https://s95.cnzz.com/z_stat.php","google_url":"https://www.googletagmanager.com/gtag/js","bd_token":"f2185c597b86bd4be32b1fc0d26bdee5"},"github":{"url":"https://github.com/chenchangqing"},"splitter":{},"search-pro":{},"popup":{},"hide-element":{"elements":[".summary .gitbook-link"]},"fontsettings":{"theme":"sepia","family":"sans","size":1},"mermaid-gb3":{},"anchor-navigation-ex":{"showLevel":true,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"expandable-chapters-small":{},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"copy-code-button":{},"klipse":{"myConfigKey":"it's the default value"},"simple-mind-map":{"type":"markdown","preset":"default","linkShape":"diagonal","autoFit":true,"style":{}},"theme-default":{"styles":{"pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css","website":"styles/website.css"},"showLevel":false},"expandable-chapters":{}},"theme":"default","author":"陈长青","pdf":{"pageBreaksBefore":"/","headerTemplate":null,"paperSize":"a4","margin":{"right":0,"left":0,"top":0,"bottom":0},"fontSize":14,"fontFamily":"Arial","footerTemplate":null,"chapterMark":"pagebreak","pageNumbers":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"isbn":"","variables":{},"title":"技术博客","language":"zh-hans","links":{},"gitbook":"*","description":"每天进步一点点","extension":null},"file":{"path":"pages/mcp/building_mcp_servers_and_clients_with_langchain.md","mtime":"2026-12-20T15:47:41.402Z","type":"markdown"},"gitbook":{"version":"3.2.3","time":"2026-12-20T15:47:43.973Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"Building MCP Servers and Clients with LangChain","level":"1.1.4.5","depth":3,"next":{"title":"Apple","level":"1.2","depth":1,"ref":"","articles":[{"title":"数据库迁移","level":"1.2.1","depth":2,"path":"pages/apple/db.md","ref":"pages/apple/db.md","articles":[]},{"title":"Gitbook","level":"1.2.2","depth":2,"path":"pages/apple/gitbook.md","ref":"pages/apple/gitbook.md","articles":[]},{"title":"SGJeecgBoot2","level":"1.2.3","depth":2,"path":"pages/apple/sgjeecgboot2.md","ref":"pages/apple/sgjeecgboot2.md","articles":[]},{"title":"SGJeecgBoot2 本机环境","level":"1.2.4","depth":2,"path":"pages/apple/sgjeecgboot2-env.md","ref":"pages/apple/sgjeecgboot2-env.md","articles":[]},{"title":"SGJeecgBoot2 构建失败","level":"1.2.5","depth":2,"path":"pages/apple/sgjeecgboot2-maven.md","ref":"pages/apple/sgjeecgboot2-maven.md","articles":[]},{"title":"SGJeecgBoot2 Lombok 编译失败","level":"1.2.6","depth":2,"path":"pages/apple/sgjeecgboot2-lombok.md","ref":"pages/apple/sgjeecgboot2-lombok.md","articles":[]},{"title":"SGJeecgBoot2 service-trace 解析失败","level":"1.2.7","depth":2,"path":"pages/apple/sgjeecgboot2-service-trace.md","ref":"pages/apple/sgjeecgboot2-service-trace.md","articles":[]},{"title":"SGJeecgBoot2 调试项目不是合法 Java 项目","level":"1.2.8","depth":2,"path":"pages/apple/sgjeecgboot2-debug-project.md","ref":"pages/apple/sgjeecgboot2-debug-project.md","articles":[]},{"title":"SGJeecgBoot2 启动缺少 json-simple","level":"1.2.9","depth":2,"path":"pages/apple/sgjeecgboot2-json-simple.md","ref":"pages/apple/sgjeecgboot2-json-simple.md","articles":[]},{"title":"SGJeecgBoot2 本机角色 postgres 不存在","level":"1.2.10","depth":2,"path":"pages/apple/sgjeecgboot2-local-role.md","ref":"pages/apple/sgjeecgboot2-local-role.md","articles":[]}]},"previous":{"title":"Server, client and host","level":"1.1.4.4","depth":3,"path":"pages/mcp/server_client_and_host.md","ref":"pages/mcp/server_client_and_host.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-highlight","-lunr","-search","search-pro","-sharing","chapter-fold","flexible-alerts","prism","expandable-chapters-small","expandable-chapters","github","splitter","copy-code-button","klipse","popup","hide-element","simple-mind-map","mermaid-gb3","anchor-navigation-ex","statistics"],"styles":{"pdf":"./styles/pdf.css","website":"./styles/website.css"},"pluginsConfig":{"chapter-fold":{},"prism":{"css":["prismjs/themes/prism.css"]},"statistics":{"bd_url":"https://hm.baidu.com/hm.js","cnzz_url":"https://s95.cnzz.com/z_stat.php","google_url":"https://www.googletagmanager.com/gtag/js","bd_token":"f2185c597b86bd4be32b1fc0d26bdee5"},"github":{"url":"https://github.com/chenchangqing"},"splitter":{},"search-pro":{},"popup":{},"hide-element":{"elements":[".summary .gitbook-link"]},"fontsettings":{"theme":"sepia","family":"sans","size":1},"mermaid-gb3":{},"anchor-navigation-ex":{"showLevel":true,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"expandable-chapters-small":{},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"copy-code-button":{},"klipse":{"myConfigKey":"it's the default value"},"simple-mind-map":{"type":"markdown","preset":"default","linkShape":"diagonal","autoFit":true,"style":{}},"theme-default":{"styles":{"pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css","website":"styles/website.css"},"showLevel":false},"expandable-chapters":{}},"theme":"default","author":"陈长青","pdf":{"pageBreaksBefore":"/","headerTemplate":null,"paperSize":"a4","margin":{"right":0,"left":0,"top":0,"bottom":0},"fontSize":14,"fontFamily":"Arial","footerTemplate":null,"chapterMark":"pagebreak","pageNumbers":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"isbn":"","variables":{},"title":"技术博客","language":"zh-hans","links":{},"gitbook":"*","description":"每天进步一点点","extension":null},"file":{"path":"pages/mcp/building_mcp_servers_and_clients_with_langchain.md","mtime":"2026-12-21T07:08:40.243Z","type":"markdown"},"gitbook":{"version":"3.2.3","time":"2026-12-21T07:08:41.876Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>
