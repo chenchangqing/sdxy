@@ -99,7 +99,7 @@ Deep Agents Code 作为 Host 时，stdio 类型的 server 会作为子进程被�
 | :--- | :--- | :--- |
 | 1 | **Python tools**<br>`search_docs` | 先写出普通 Python 函数，例如搜索文档。这时它还只是本进程里的工具，别的 AI 应用调不到。 |
 | 2 | **MCP server**<br>`FastMCP` | 用 FastMCP 把这些函数注册成 MCP server，对外声明工具名、描述和参数。课程环境里常见写法是 `from mcp.server.fastmcp import FastMCP`，需要把 MCP Python SDK 留在 1.x；2.x 已把 `FastMCP` 改名为 `MCPServer`。 |
-| 3 | **Test the server** | 不启动完整的 Deep Agents Code，先用 MCP Inspector 或自己写的 client 列出工具、手动调用，确认 server 能返回结果。 |
+| 3 | **Test the server** | 不启动完整的 Deep Agents Code，先用 [MCP Inspector](mcp_inspector.md) 或自己写的 client 列出工具、手动调用，确认 server 能返回结果。 |
 | 4 | **Clients & hosts**<br>`stdio` | 写 MCP client，再把 server 接到 Host 上。`stdio` 表示 Host 把 server 当成本机子进程拉起，通过标准输入输出收发 JSON-RPC。适合单机、单用户。 |
 | 5 | **Shared server**<br>`Streamable HTTP` | 把同一台 server 改成 Streamable HTTP，作为一个独立服务监听 URL。多个 client、多个 Host 可以同时连上来，这就是“共享服务器”。 |
 

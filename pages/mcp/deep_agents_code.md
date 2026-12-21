@@ -11,6 +11,10 @@
 * [Provider credentials](https://docs.langchain.com/oss/deepagents/code/credentials)
 * [智谱 OpenAI API 兼容](https://docs.bigmodel.cn/cn/guide/develop/openai/introduction)
 * [Tavily](https://tavily.com)
+* [Hands-on MCP with LangChain](https://github.com/emarco177/langchain-course/blob/project/mcp-hands-on/hands_on/README.md)
+* [Building MCP Servers and Clients with LangChain](building_mcp_servers_and_clients_with_langchain.md)
+* [MCP Inspector](mcp_inspector.md)
+* [Server, client and host](server_client_and_host.md)
 
 ## 它是什么
 
@@ -284,3 +288,148 @@ touch ~/.deepagents/.mcp.json
 项目级配置默认是拒绝的。交互模式会先弹出审批，列出每条 stdio 命令和远程 URL；非交互模式会跳过尚未批准的项目级 server，除非加上 `--trust-project-mcp`。
 
 2026-12-20
+
+## 本次会话：让 dcode 拉起 `mydocs` 并回答原来的问题
+
+工作目录是 `/Users/admin/Codes/langchain`，分支是 `project/mcp-hands-on`。这一步对应课程 **05 · Connect Deep Agents Code**，也对应路线里的 **Clients & hosts**：Inspector 已经证明 `search_docs`、`read_doc` 能被手动调用；现在换成 Host，让 Deep Agents Code 自己启动这台 stdio server，再问课程开头那个问题。角色拆分见 [Server, client and host](server_client_and_host.md)。上一节 Inspector 的调用结果见 [MCP Inspector](mcp_inspector.md)。
+
+这次没有改 `docs.py`。新增的是项目级 MCP 配置：课程提供 `.mcp.json.example`，再复制成 `.mcp.json`。`.gitignore` 已经忽略 `.mcp.json`，所以真正给 dcode 读的那份不进仓库。
+
+| 文件 | 改动 |
+| :--- | :--- |
+| `.mcp.json.example` | 课程示例：stdio 启动 `uv run docs.py` |
+| `.mcp.json` | 从示例复制出来，给当前项目用 |
+
+### 1. 项目配置写成 stdio 命令 `uv run docs.py`
+
+课程示例和当前项目里的配置是同一件事：
+
+```json
+{
+  "mcpServers": {
+    "mydocs": {
+      "command": "uv",
+      "args": ["run", "docs.py"]
+    }
+  }
+}
+```
+
+没有写 `type` 时，dcode 按 stdio 处理。启动后它会在项目目录执行 `uv run docs.py`，通过标准输入输出跟 `mydocs` 说话。这和上一节人手执行 `uv run docs.py` 不同：那时进程会停住等客户端；现在客户端就是 dcode，服务作为它的子进程活着。
+
+课程要求从**同一个项目目录**启动 `dcode`，并在批准前核对启动命令。应看到的就是 `uv run docs.py`。项目级配置默认拒绝，交互模式会先列出这条 stdio 命令。
+
+### 2. 在项目目录启动 dcode，并带上模型和 reasoning
+
+终端里先跑过一次 `dcode`，退出后再用当前模型启动：
+
+```text
+(langchain-demo) admin@Admins-MacBook-Pro langchain % dcode -M openai:glm-5.3-flash --model-params '{"reasoning_effort":"high"}'
+```
+
+状态栏对应得上：
+
+```text
+manual  ~/Codes/langchain ↗ project/mcp-hands-on                    openai:glm-5.3-flash high
+```
+
+本机是 `deepagents-code 0.2.27`。模型是前面配好的智谱 `openai:glm-5.3-flash`，reasoning 开到 `high`。课程录像用的是 GPT-6.3 Astra；这里换成已经能用的 GLM，问题本身不变。审批模式是 `manual`。
+
+这次会话的工作区快照里，`trust_project_mcp` 是 `true`，所以项目级的 `mydocs` 被允许启动。进程关系是：
+
+```text
+dcode -M openai:glm-5.3-flash --model-params {"reasoning_effort":"high"}
+  └─ uv run docs.py
+       └─ python docs.py
+```
+
+`docs.py` 没有单独占一个终端。dcode 作为 Host，内部 MCP client 拉起 server，会话期间一直保持这条 stdio 连接。
+
+### 3. Host 把工具注册成 `mydocs_search_docs` 和 `mydocs_read_doc`
+
+dcode 发现工具后，会把 server 名加到工具名前。本地缓存里记下的仍是原来的两个工具：
+
+| MCP 工具 | dcode 里的名字 | 参数 |
+| :--- | :--- | :--- |
+| `search_docs` | `mydocs_search_docs` | `query: str` |
+| `read_doc` | `mydocs_read_doc` | `url: str` |
+
+描述和输入 schema 与 Inspector、`fastmcp list` 看到的一致。会话里可以用 `/mcp` 看连接状态，用 `/tools` 看内置工具和 MCP 工具是否都在。
+
+### 4. 问原来的问题，模型先搜本地代码，再调用 `mydocs_search_docs`
+
+课程原题是：
+
+```text
+Which import lets create_agent use MCP tools with LangChain's built-in Python integration? Link the guide.
+```
+
+这次会话里实际送进去的是同一句，只是 `LangChain's` 写成了 `LangChain\`s`：
+
+```text
+Which import lets create_agent use MCP tools with LangChain`s built-in Python integration?Link the guide
+```
+
+会话名后来变成 `Loading MCP tools into create_agent with LangChain`。模型没有一上来就 `read_doc`，而是按自己的判断选工具。完整顺序是：
+
+1. 用内置 `grep` 在项目里搜 `create_agent`、`MultiServerMCPClient`，两次都是 `No matches found`。
+2. 调用 `mydocs_search_docs`，查询词是 `create_agent MCP tools langchain mcp adapters`，返回 `[]`。
+3. 再调用一次 `mydocs_search_docs`，查询词是 `langchain mcp`，仍返回 `[]`。
+4. 改用内置工具：在仓库里 grep `mcp`，执行 shell 查看 `.venv` 里的 `langchain/mcp`，再 `read_file` 打开 `llms-full.txt`。
+5. 最后给出导入语句和文档链接。
+
+终端界面把中间步骤收成了两行：
+
+```text
+ ▸ Ran 3 shell commands
+
+ ▸ Read 1 file
+```
+
+`search_docs` 只匹配 URL 子串，而且区分的是地址里的字符，不是页面正文。这两次查询都带空格，所以对不上 `https://docs.langchain.com/oss/python/langchain/mcp/index` 这种路径。同一函数对课程示例查询是有结果的：
+
+| 查询词 | 命中数 |
+| :--- | :--- |
+| `create_agent MCP tools langchain mcp adapters` | 0 |
+| `langchain mcp` | 0 |
+| `python/langchain/mcp` | 4 |
+| `langchain/mcp` | 8 |
+
+课程也写了：你的模型可能选用别的工具或页面。这次就是这种情况。MCP 工具已经挂上，并且被调用了；查询词不适合 `search_docs` 的匹配规则，所以没有走到 `mydocs_read_doc`。模型随后直接读了本地缓存文件 `llms-full.txt`，第 149540 行附近就是 MCP 指南那段导出。
+
+### 5. 最终回答仍是 `from langchain.mcp import MCPAdapter`
+
+终端里留下的回答是：
+
+```text
+from langchain.mcp import MCPAdapter
+
+With the langchain[mcp] extra installed (uv add "langchain[mcp]"), you load MCP tools via the adapter and pass them straight to
+create_agent:
+
+  from langchain.agents import create_agent
+  from langchain.mcp import MCPAdapter
+
+  async with MCPAdapter(Client(...)) as adapter:
+      tools = await adapter.list_tools()
+      agent = create_agent("model", tools)
+
+Guide: MCP (Model Context Protocol) — LangChain Python docs (tool-loading details in the MCP tools guide).
+```
+
+导入语句和前几步找到的答案一致。指南链接指向 [MCP (Model Context Protocol)](https://docs.langchain.com/oss/python/langchain/mcp)，并提到 [MCP tools](https://docs.langchain.com/oss/python/langchain/mcp/tools)。示例代码把 `MCPAdapter` 的参数写成了 `Client(...)`；官方 overview 里更常见的是把 URL、脚本路径或 FastMCP server 直接交给 `MCPAdapter`。课程要核对的核心仍是那句 import。
+
+状态栏还显示这次大约 `Tokens: 20.7K`，cache hit 89%。回答结束后 dcode 回到输入框，会话仍在继续。
+
+### 6. 这一步完成了什么
+
+前几步分别验证了普通函数、stdio server 和 Inspector。这一章把同一台 `mydocs` 接到 Host 上：
+
+1. 项目根目录放好 `.mcp.json`，启动命令是 `uv run docs.py`。
+2. 在 `/Users/admin/Codes/langchain` 启动 dcode 后，它作为子进程拉起 `docs.py`。
+3. 模型能调用 `mydocs_search_docs`；这次查询词没有命中 URL，所以返回空列表。
+4. 最终回答仍是 `from langchain.mcp import MCPAdapter`，并附上官方 MCP 指南。
+
+`docs.py` 不用改。下一步按课程 **06 · Make the choice in Python**，运行 `03_client.py`，不用模型，自己从打印出的地址里选一页。
+
+2026-12-21

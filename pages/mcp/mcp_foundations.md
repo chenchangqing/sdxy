@@ -156,47 +156,7 @@ MCP 之所以把能力细分为 `Tools`、`Resources`、`Prompts` 三类，关�
 | **Resources** | **Application-Controlled**（应用主导） | 可读取的数据 / 上下文 | 喂给 AI 的“参考资料”（类似只读文件或 GET 接口） |
 | **Prompts** | **User-Controlled**（用户主导） | 可复用的交互模板 | 给用户点的“快捷指令 / `/` 斜杠菜单” |
 
-## MCP Inspector（官方调试与测试工具）
-
-**MCP Inspector**（`@modelcontextprotocol/inspector`）是 MCP 官方推出的开发者调试工具。在开发、接入或排查一个 `MCP Server` 时，你**无需启动完整的 AI 客户端（如 Claude Desktop、Cursor），也不需要消耗大模型 Token**，就能直接独立连接 Server，可视化地检查和调试它暴露的所有能力。
-
-### 1. 三种运行形态
-
-只需本地安装较新版本的 Node.js，即可通过 `npx` 直接运行（无需全局安装）：
-
-1. **Web UI 模式（默认）**：启动本地浏览器可视化调试界面（终端会输出带一次性安全 Token 的本地访问地址，通常为 `http://127.0.0.1:6274`）。
-2. **CLI 模式（`--cli`）**：非交互式命令行模式，适合快速冒烟测试或接入自动化 / CI 脚本。
-3. **TUI 模式（`--tui`）**：终端交互界面，适合纯命令行或无浏览器环境。
-
-### 2. 常用启动命令
-
-```bash
-# 1. 直接打开空白 Web 调试台（可在页面中手动填写连接信息）
-npx @modelcontextprotocol/inspector
-
-# 2. 调试本地 Node.js 编写的 MCP Server
-npx @modelcontextprotocol/inspector node path/to/server/index.js
-
-# 3. 调试 npm 发布的 MCP Server
-npx -y @modelcontextprotocol/inspector npx @modelcontextprotocol/server-filesystem /path/to/directory
-
-# 4. 调试 Python / uvx 发布的 MCP Server
-npx @modelcontextprotocol/inspector uvx mcp-server-git --repository /path/to/repo
-
-# 5. CLI 模式：快速列出某个 Server 的 tools 并退出
-npx @modelcontextprotocol/inspector --cli node path/to/server/index.js --method tools/list
-
-# 6. TUI 模式：在终端内交互调试
-npx @modelcontextprotocol/inspector --tui node path/to/server/index.js
-```
-
-### 3. Web UI 核心调试能力
-
-* **Server Connection（连接面板）**：支持配置 `stdio`、SSE / Streamable HTTP 等传输方式，设置启动命令、参数与环境变量，点击 **Connect** 即可建立握手。
-* **Tools 调试**：直观查看 Server 暴露的所有工具、描述及参数 JSON Schema，可直接填参执行并查看真实返回结果。
-* **Resources 调试**：浏览并读取服务端暴露的资源列表与数据内容，验证 URI 与返回格式是否正确。
-* **Prompts 调试**：查看预定义提示词模板，填入参数测试模板插值（Interpolation）后的最终输出。
-* **JSON-RPC 消息监控**：实时追踪 Client 与 Server 之间往返的底层 JSON-RPC 请求、响应与通知日志，方便快速定位协议握手、参数校验或超时报错问题。
+调试 Server 时不必先启动完整的 AI 客户端。官方工具 MCP Inspector 的运行形态、启动命令，以及这次连本地 `mcpdoc` 的步骤，见 [MCP Inspector](mcp_inspector.md)。
 
 ---
 
@@ -248,75 +208,13 @@ uvx --from mcpdoc --with 'mcp<2' mcpdoc \
   --host localhost
 ```
 
-`--with 'mcp<2'` 用来把 MCP Python SDK 钉在 1.x。不写这一段时，`uv` 会装上 `mcp` 2.x，`mcpdoc` 在导入 `FastMCP` 时直接退出。原因和另外两个启动时的坑见文末「本次问题小结」。
+`--with 'mcp<2'` 用来把 MCP Python SDK 钉在 1.x。不写这一段时，`uv` 会装上 `mcp` 2.x，`mcpdoc` 在导入 `FastMCP` 时直接退出。原因和另一个启动时的坑见文末「本次问题小结」。
 
-这条命令会占住当前终端。调试它时再开一个终端跑 MCP Inspector，两边的分工见下一节。启动后，也可以在支持 SSE 的客户端里接入 `http://localhost:8082/sse`。日常查文档不必再自建这个进程，LangChain 已经把同一套文档做成托管的 Streamable HTTP 服务，见文末「使用官方 MCP」。
-
-## 两个 Terminal：`mcpdoc` Server 与 MCP Inspector
-
-这次动手要同时开着两个终端。它们是两个独立进程：一个是被查看的 **MCP Server**，一个是拿来连接它的 **调试客户端**。关掉任意一边，另一边都不会顶上。
-
-```mermaid
-sequenceDiagram
-    participant Browser
-    participant Inspector as Inspector :6274
-    participant Mcpdoc as mcpdoc :8082
-
-    Browser->>Inspector: 打开调试页面
-    Inspector->>Mcpdoc: GET /sse
-    Mcpdoc-->>Inspector: event endpoint /messages/?session_id=...
-    Inspector->>Mcpdoc: POST /messages（ListTools / CallTool）
-    Mcpdoc-->>Inspector: 工具列表或文档内容
-```
-
-### 1. Terminal A：`mcpdoc`（MCP Server，端口 8082）
-
-工作目录是 `~/Codes/mcpdoc`。下面这条命令把 LangGraph 与 LangChain 两份 `llms.txt` 包成 SSE 服务，并一直占着终端：
-
-```bash
-uvx --from mcpdoc --with 'mcp<2' mcpdoc \
-  --urls "LangGraph:https://langchain-ai.github.io/langgraph/llms.txt" "LangChain:https://python.langchain.com/llms.txt" \
-  --transport sse \
-  --port 8082 \
-  --host localhost
-```
-
-看到 `Uvicorn running on http://localhost:8082` 就说明 Server 已经在听。这个进程负责：
-
-* 在 `GET /sse` 上维持 SSE 长连接，并下发本次会话的消息地址 `/messages/?session_id=...`
-* 在 `POST /messages/` 上接收 Inspector（或其他 MCP Client）的 JSON-RPC 请求，例如 `ListToolsRequest`、`ListResourcesRequest`、`ListPromptsRequest`、`CallToolRequest`
-* 真正去拉取 `llms.txt` 和对应文档页。工具被调用时，日志里会出现 `HTTP Request: GET https://langchain-ai.github.io/langgraph/llms.txt`
-
-浏览器不要把 `8082` 当成网页端口。根路径 `/` 没有页面。
-
-### 2. Terminal B：MCP Inspector（调试客户端，端口 6274）
-
-工作目录任意，这次是在笔记仓库 `~/Codes/sdxy` 里启动的。这条命令启动的是客户端，不是文档服务：
-
-```bash
-npx @modelcontextprotocol/inspector
-```
-
-终端会打印带一次性 Token 的地址，形如 `http://127.0.0.1:6274?MCP_INSPECTOR_API_TOKEN=...`。用终端里给出的完整链接打开。Inspector 还会占用 `6275`，作为 MCP Apps 的沙箱。
-
-在页面里把传输方式设为 SSE，URL 填 `http://localhost:8082/sse`。Inspector 作为 MCP Client 去连 Terminal A，再把工具、资源和协议报文画出来。
-
-### 3. 怎么判断两边已经对上
-
-| 现象 | 出现在哪边 | 含义 |
-| :--- | :--- | :--- |
-| `Uvicorn running on http://localhost:8082` | Terminal A | Server 在听 8082 |
-| `GET /sse` 返回 `200 OK` | Terminal A | 有客户端接上了 SSE |
-| `POST /messages/?session_id=...` 返回 `202 Accepted` | Terminal A | 客户端在发 JSON-RPC |
-| `Processing request of type ListToolsRequest` | Terminal A | 握手后在拉工具列表 |
-| `HTTP Request: GET .../llms.txt` | Terminal A | 工具被调用，正在抓文档 |
-| `MCP Inspector Web is up and running at http://127.0.0.1:6274` | Terminal B | 调试页面已就绪 |
-
-`uvx` 不使用当前已经激活的 Python 虚拟环境，`npx` 拉的是 Node 包。两个终端的依赖互不影响：一边钉住 `mcp<2`，不会改变另一边的 Inspector 版本。
+这条命令会占住当前终端。调试它时再开一个终端跑 MCP Inspector，两边的分工见 [MCP Inspector](mcp_inspector.md)。启动后，也可以在支持 SSE 的客户端里接入 `http://localhost:8082/sse`。日常查文档不必再自建这个进程，LangChain 已经把同一套文档做成托管的 Streamable HTTP 服务，见文末「使用官方 MCP」。
 
 ## 本次问题小结
 
-按教程把 `mcpdoc` 和 Inspector 跑起来时，连续碰到三处版本和入口不一致。服务最后是通的：Inspector 连上 `/sse` 之后，Terminal A 里出现了 `ListToolsRequest`，以及抓取 `llms.txt` 的 `CallToolRequest`。
+按教程把 `mcpdoc` 和 Inspector 跑起来时，碰到两处版本和入口不一致。服务最后是通的：Inspector 连上 `/sse` 之后，`mcpdoc` 所在终端里出现了 `ListToolsRequest`，以及抓取 `llms.txt` 的 `CallToolRequest`。Inspector 页面和教程截图不是同一版，见 [MCP Inspector](mcp_inspector.md)。
 
 ### 1. `mcpdoc` 启动即报 `No module named 'mcp.server.fastmcp'`
 
@@ -340,26 +238,6 @@ uvx --from mcpdoc --with 'mcp<2' mcpdoc \
 
 Server 起来之后，`/`、`/json/version`、`/favicon.ico` 都会 404。这是浏览器在找网页和图标，不是 MCP 握手失败。SSE 传输没有首页，入口是 `http://localhost:8082/sse`。对这个地址发 `GET` 会返回 `200`，`Content-Type` 为 `text/event-stream`，并推送一行 `event: endpoint`，数据是 `/messages/?session_id=...`。
 
-### 3. Inspector 页面和教程截图不是同一版
-
-教程截图标题是 **MCP Inspector v0.6.0**：左侧是 Transport Type、URL 和 Connect。不带版本号的 `npx @modelcontextprotocol/inspector` 会安装当前最新版，本次是 **2.19.0**。2.x 的首页是服务器列表，第一次启动会在 `~/.mcp-inspector/mcp.json` 里放入三个断开的示例：`filesystem-server-default`、`everything-server-default`、`example-server-default`。它们不是 8082 上的 `mcpdoc`。
-
-要对齐教程界面：
-
-```bash
-npx @modelcontextprotocol/inspector@0.6.0
-```
-
-继续用 2.19.0 时，在 **Add server** 里按下面填。Command、Arguments、Environment、Working directory 只属于 stdio；传输方式改成 SSE 之后，这些字段会消失，只留下 URL：
-
-| 字段 | 值 |
-| :--- | :--- |
-| Server ID | `mcpdoc` |
-| Transport | `sse (Server-Sent Events)` |
-| URL | `http://localhost:8082/sse` |
-
-点 Add 之后，还要在卡片上打开连接开关。传输方式不要选 `stdio (local process)` 或 `streamable-http`：这次的 `mcpdoc` 是用 `--transport sse` 启动的，协议入口就是 `/sse`。
-
 ---
 
 ## 本次接入本地 MCP 问题小结（Antigravity + `mcpdoc`）
@@ -376,7 +254,7 @@ npx @modelcontextprotocol/inspector@0.6.0
 * **现象**：参考教程里的 `claude_desktop_config.json`（`--from` 指向本地克隆的 `mcpdoc` 仓库目录、`--transport stdio`，并带了 `--port 8081 --host localhost`）配置后，调用 MCP 工具时终端里的 `uv mcpdoc` 进程没有任何 `CallToolRequest` 日志。
 * **原因**：
   * 教程所谓“指向本地”，指的是 **`uvx` 从本地仓库目录启动代码**（不走远程 PyPI），而不是“连接终端里跑的服务端口”。无论是 Claude Desktop 还是 Antigravity，只要配的是 `--transport stdio`，就都是客户端自己在后台起子进程。
-  * 查看 `mcpdoc/cli.py` 可知，`--host` 和 `--port` 参数明确标注 `only used with --transport sse`，在 `stdio` 模式下会被忽略。终端里之前看到的 `GET /sse`、`POST /messages/` 日志来自连接 SSE 端口的调试客户端（如 MCP Inspector），而不是 `stdio` 进程。
+  * 查看 `mcpdoc/cli.py` 可知，`--host` 和 `--port` 参数明确标注 `only used with --transport sse`，在 `stdio` 模式下会被忽略。终端里之前看到的 `GET /sse`、`POST /messages/` 日志来自连接 SSE 端口的调试客户端（如 [MCP Inspector](mcp_inspector.md)），而不是 `stdio` 进程。
 
 ### 3. 如何让 Antigravity 真正连到终端手启的本地 SSE 服务
 
@@ -534,7 +412,7 @@ npx @modelcontextprotocol/inspector@0.6.0
 | **业务参数写在哪里** | 终端启动命令里（`mcp_config.json` 只填 SSE URL） | 直接写在 `mcp_config.json` 的 `args` 里 |
 | **是否占用本地端口** | 是（如 `8082`） | 否（纯 `stdin`/`stdout` 管道通信） |
 | **能否在终端看请求日志** | 可以实时看到 | 看不到（日志在宿主后台管道内） |
-| **适用场景** | 调试协议交互、配合 MCP Inspector、观察实时日志 | 本地开箱即用，免手启终端；日常查文档已改走官方托管服务 |
+| **适用场景** | 调试协议交互、配合 [MCP Inspector](mcp_inspector.md)、观察实时日志 | 本地开箱即用，免手启终端；日常查文档已改走官方托管服务 |
 
 ---
 
@@ -641,6 +519,6 @@ Antigravity，`~/.gemini/config/mcp_config.json`：
 | **文档从哪来** | 自己指定的 `llms.txt`，正文域名要另外加白名单 | 站点当前已发布的页面 |
 | **终端日志** | SSE 模式下看得到 `CallToolRequest` | 在客户端自己的 MCP 面板里看 |
 
-本地 `8082` 可以继续留给 Inspector。查文档时以官方服务为准，关掉终端里的 `mcpdoc` 不影响 Cursor 和 Antigravity 里的 `langchain-docs`。
+本地 `8082` 可以继续留给 [MCP Inspector](mcp_inspector.md)。查文档时以官方服务为准，关掉终端里的 `mcpdoc` 不影响 Cursor 和 Antigravity 里的 `langchain-docs`。
 
 2026-12-17
