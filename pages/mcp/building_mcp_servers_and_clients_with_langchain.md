@@ -79,7 +79,7 @@ hint: To update the lockfile, run `uv lock`.
 
 `.gitignore` 末尾补了：
 
-```gitignore
+```ignore
 # mcp
 
 .mcp.json
