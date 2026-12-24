@@ -35,6 +35,7 @@
         * [Introduction to Deep Agents](pages/deep_agents/introduction.md)
         * [Subagents](pages/deep_agents/subagents.md)
         * [Hybrid RAG](pages/deep_agents/hybrid_rag.md)
+        * [Deep Agents Skills](pages/deep_agents/skills.md)
 * Apple
     * [数据库迁移](pages/apple/db.md)
     * [Gitbook](pages/apple/gitbook.md)

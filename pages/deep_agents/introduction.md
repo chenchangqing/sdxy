@@ -7,6 +7,7 @@
 * [Context engineering](https://docs.langchain.com/oss/python/deepagents/context-engineering)
 * [Memory](https://docs.langchain.com/oss/python/deepagents/memory)
 * [Subagents](https://docs.langchain.com/oss/python/deepagents/subagents)
+* [LangChain Deep Agents Blog](https://www.langchain.com/blog/deep-agents)
 * [Subagents 笔记](subagents.md)
 
 ## Deep Agent 架构
