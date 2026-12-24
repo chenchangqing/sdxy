@@ -1,0 +1,4454 @@
+
+<!DOCTYPE HTML>
+<html lang="zh-hans" >
+    <head>
+        <meta charset="UTF-8">
+        <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+        <title>Introduction to Deep Agents · 技术博客</title>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="description" content="">
+        <meta name="generator" content="GitBook 3.2.3">
+        <meta name="author" content="陈长青">
+        
+        
+    
+    
+    <link rel="stylesheet" href="../../gitbook/style.css">
+
+    
+            
+                
+                <link rel="stylesheet" href="../../gitbook/gitbook-plugin-search-pro/search.css">
+                
+            
+                
+                <link rel="stylesheet" href="../../gitbook/gitbook-plugin-chapter-fold/chapter-fold.css">
+                
+            
+                
+                <link rel="stylesheet" href="../../gitbook/gitbook-plugin-flexible-alerts/style.css">
+                
+            
+                
+                <link rel="stylesheet" href="../../gitbook/gitbook-plugin-prism/prism.css">
+                
+            
+                
+                <link rel="stylesheet" href="../../gitbook/gitbook-plugin-expandable-chapters-small/expandable-chapters-small.css">
+                
+            
+                
+                <link rel="stylesheet" href="../../gitbook/gitbook-plugin-expandable-chapters/expandable-chapters.css">
+                
+            
+                
+                <link rel="stylesheet" href="../../gitbook/gitbook-plugin-splitter/splitter.css">
+                
+            
+                
+                <link rel="stylesheet" href="../../gitbook/gitbook-plugin-mermaid-gb3/mermaid/mermaid.css">
+                
+            
+                
+                <link rel="stylesheet" href="../../gitbook/gitbook-plugin-anchor-navigation-ex/style/plugin.css">
+                
+            
+                
+                <link rel="stylesheet" href="../../gitbook/gitbook-plugin-fontsettings/website.css">
+                
+            
+        
+
+    
+
+    
+        
+    
+        
+        <link rel="stylesheet" href="../../styles/website.css">
+        
+    
+
+
+    
+
+        
+    
+    
+    <meta name="HandheldFriendly" content="true"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="../../gitbook/images/apple-touch-icon-precomposed-152.png">
+    <link rel="shortcut icon" href="../../gitbook/images/favicon.ico" type="image/x-icon">
+
+    
+    <link rel="next" href="subagents.html" />
+    
+    
+
+    </head>
+    <body>
+        
+<div class="book">
+    <div class="book-summary">
+        
+            
+<div id="book-search-input" role="search">
+    <input type="text" placeholder="输入并搜索" />
+</div>
+
+            
+                <nav role="navigation">
+                
+
+
+<ul class="summary">
+    
+    
+
+    
+
+    
+        
+        
+    
+        <li class="chapter " data-level="1.1" >
+            
+                <span>
+            
+                    
+                    AI
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.1.1" >
+            
+                <span>
+            
+                    
+                    LangChain
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.1.1.1" data-path="../langchain/course_resources.html">
+            
+                <a href="../langchain/course_resources.html">
+            
+                    
+                    Course's Resources
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.1.2" data-path="../langchain/your_first_langchain.html">
+            
+                <a href="../langchain/your_first_langchain.html">
+            
+                    
+                    Your First LangChain
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.1.3" data-path="../langchain/prompt_templates.html">
+            
+                <a href="../langchain/prompt_templates.html">
+            
+                    
+                    Prompt Templates
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.1.4" data-path="../langchain/use_ollama.html">
+            
+                <a href="../langchain/use_ollama.html">
+            
+                    
+                    Use Ollama
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.1.5" data-path="../langchain/intergrating_langsmith.html">
+            
+                <a href="../langchain/intergrating_langsmith.html">
+            
+                    
+                    Intergrating LangSmith
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.1.6" data-path="../langchain/build_a_search_agent_with_tools.html">
+            
+                <a href="../langchain/build_a_search_agent_with_tools.html">
+            
+                    
+                    Search Agent
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.1.7" data-path="../langchain/agent_loop_with_langchain.html">
+            
+                <a href="../langchain/agent_loop_with_langchain.html">
+            
+                    
+                    Agent Loop With LangChain
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.1.8" data-path="../langchain/agent_loop_with_ollama.html">
+            
+                <a href="../langchain/agent_loop_with_ollama.html">
+            
+                    
+                    Agent Loop With Ollama
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.1.9" data-path="../langchain/agent_loop_with_prompt.html">
+            
+                <a href="../langchain/agent_loop_with_prompt.html">
+            
+                    
+                    Agent Loop With Prompt
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.1.10" data-path="../langchain/rag.html">
+            
+                <a href="../langchain/rag.html">
+            
+                    
+                    Rag
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.2" >
+            
+                <span>
+            
+                    
+                    Build a Documentation Assistant with RAG
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.1.2.1" data-path="../assistant/envsetup.html">
+            
+                <a href="../assistant/envsetup.html">
+            
+                    
+                    Environment Setup
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.2.2" data-path="../assistant/ingestion.html">
+            
+                <a href="../assistant/ingestion.html">
+            
+                    
+                    Ingestion
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.2.3" data-path="../assistant/retrieval.html">
+            
+                <a href="../assistant/retrieval.html">
+            
+                    
+                    Retrieval
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.2.4" data-path="../assistant/streamlit.html">
+            
+                <a href="../assistant/streamlit.html">
+            
+                    
+                    Streamlit
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.3" >
+            
+                <span>
+            
+                    
+                    LangGraph
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.1.3.1" data-path="../langgraph/pictures.html">
+            
+                <a href="../langgraph/pictures.html">
+            
+                    
+                    图片解释
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.3.2" data-path="../langgraph/react_agent_function_calling.html">
+            
+                <a href="../langgraph/react_agent_function_calling.html">
+            
+                    
+                    ReAct Agent Function Calling
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.3.3" data-path="../langgraph/evolution_of_react_agents.html">
+            
+                <a href="../langgraph/evolution_of_react_agents.html">
+            
+                    
+                    ReAct Agent 的四代演进
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.3.4" data-path="../langgraph/build_a_reflection_agent_inf_langgraph.html">
+            
+                <a href="../langgraph/build_a_reflection_agent_inf_langgraph.html">
+            
+                    
+                    Build a Reflection Agent in LangGraph
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.3.5" data-path="../langgraph/build_a_reflexion_agent_inf_langgraph.html">
+            
+                <a href="../langgraph/build_a_reflexion_agent_inf_langgraph.html">
+            
+                    
+                    Build a Reflecxion Agent in LangGraph2
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.3.6" data-path="../langgraph/build_an_agentic_rag_system.html">
+            
+                <a href="../langgraph/build_an_agentic_rag_system.html">
+            
+                    
+                    Build an Agentic RAG System
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.4" >
+            
+                <span>
+            
+                    
+                    MCP
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.1.4.1" data-path="../mcp/mcp_foundations.html">
+            
+                <a href="../mcp/mcp_foundations.html">
+            
+                    
+                    MCP Foundations
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.4.2" data-path="../mcp/mcp_inspector.html">
+            
+                <a href="../mcp/mcp_inspector.html">
+            
+                    
+                    MCP Inspector
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.4.3" data-path="../mcp/deep_agents_code.html">
+            
+                <a href="../mcp/deep_agents_code.html">
+            
+                    
+                    Deep Agents Code
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.4.4" data-path="../mcp/server_client_and_host.html">
+            
+                <a href="../mcp/server_client_and_host.html">
+            
+                    
+                    Server, client and host
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.4.5" data-path="../mcp/building_mcp_servers_and_clients_with_langchain.html">
+            
+                <a href="../mcp/building_mcp_servers_and_clients_with_langchain.html">
+            
+                    
+                    Building MCP Servers and Clients with LangChain
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.4.6" data-path="../mcp/deploying_mcp.html">
+            
+                <a href="../mcp/deploying_mcp.html">
+            
+                    
+                    Deploying Our MCP Server to the Cloud with FastMCP Gateway
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.5" >
+            
+                <span>
+            
+                    
+                    Deep Agents
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter active" data-level="1.1.5.1" data-path="introduction.html">
+            
+                <a href="introduction.html">
+            
+                    
+                    Introduction to Deep Agents
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.5.2" data-path="subagents.html">
+            
+                <a href="subagents.html">
+            
+                    
+                    Subagents
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.5.3" data-path="hybrid_rag.html">
+            
+                <a href="hybrid_rag.html">
+            
+                    
+                    Hybrid RAG
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.2" >
+            
+                <span>
+            
+                    
+                    Apple
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.2.1" data-path="../apple/db.html">
+            
+                <a href="../apple/db.html">
+            
+                    
+                    数据库迁移
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.2.2" data-path="../apple/gitbook.html">
+            
+                <a href="../apple/gitbook.html">
+            
+                    
+                    Gitbook
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.2.3" data-path="../apple/sgjeecgboot2.html">
+            
+                <a href="../apple/sgjeecgboot2.html">
+            
+                    
+                    SGJeecgBoot2
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.2.4" data-path="../apple/sgjeecgboot2-env.html">
+            
+                <a href="../apple/sgjeecgboot2-env.html">
+            
+                    
+                    SGJeecgBoot2 本机环境
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.2.5" data-path="../apple/sgjeecgboot2-maven.html">
+            
+                <a href="../apple/sgjeecgboot2-maven.html">
+            
+                    
+                    SGJeecgBoot2 构建失败
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.2.6" data-path="../apple/sgjeecgboot2-lombok.html">
+            
+                <a href="../apple/sgjeecgboot2-lombok.html">
+            
+                    
+                    SGJeecgBoot2 Lombok 编译失败
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.2.7" data-path="../apple/sgjeecgboot2-service-trace.html">
+            
+                <a href="../apple/sgjeecgboot2-service-trace.html">
+            
+                    
+                    SGJeecgBoot2 service-trace 解析失败
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.2.8" data-path="../apple/sgjeecgboot2-debug-project.html">
+            
+                <a href="../apple/sgjeecgboot2-debug-project.html">
+            
+                    
+                    SGJeecgBoot2 调试项目不是合法 Java 项目
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.2.9" data-path="../apple/sgjeecgboot2-json-simple.html">
+            
+                <a href="../apple/sgjeecgboot2-json-simple.html">
+            
+                    
+                    SGJeecgBoot2 启动缺少 json-simple
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.2.10" data-path="../apple/sgjeecgboot2-local-role.html">
+            
+                <a href="../apple/sgjeecgboot2-local-role.html">
+            
+                    
+                    SGJeecgBoot2 本机角色 postgres 不存在
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3" >
+            
+                <span>
+            
+                    
+                    Python
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.3.1" data-path="../python/config_python.html">
+            
+                <a href="../python/config_python.html">
+            
+                    
+                    Mac下配置Python
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3.2" data-path="../python/install_uv.html">
+            
+                <a href="../python/install_uv.html">
+            
+                    
+                    Mac下安装uv
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3.3" data-path="../python/basic_types.html">
+            
+                <a href="../python/basic_types.html">
+            
+                    
+                    基础类型
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3.4" data-path="../python/operator.html">
+            
+                <a href="../python/operator.html">
+            
+                    
+                    操作符
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3.5" data-path="../python/control.html">
+            
+                <a href="../python/control.html">
+            
+                    
+                    控制语句
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3.6" data-path="../python/functions_methods.html">
+            
+                <a href="../python/functions_methods.html">
+            
+                    
+                    Functions and Methods
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3.7" data-path="../python/io.html">
+            
+                <a href="../python/io.html">
+            
+                    
+                    io
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.4" >
+            
+                <span>
+            
+                    
+                    Java
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.4.1" data-path="../java/Domain_name_registration_and_filing.html">
+            
+                <a href="../java/Domain_name_registration_and_filing.html">
+            
+                    
+                    域名的注册及备案
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.4.2" data-path="../java/Java_Development_Tools.html">
+            
+                <a href="../java/Java_Development_Tools.html">
+            
+                    
+                    Java开发工具
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.4.3" data-path="../java/configenv.html">
+            
+                <a href="../java/configenv.html">
+            
+                    
+                    Mac下配置JDK
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5" >
+            
+                <span>
+            
+                    
+                    MYSQL
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.5.1" data-path="../mysql/Installation_of_MYSQL_under_Mac.html">
+            
+                <a href="../mysql/Installation_of_MYSQL_under_Mac.html">
+            
+                    
+                    Mac下MYSQL的安装
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6" >
+            
+                <span>
+            
+                    
+                    IDEA
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.6.1" data-path="../idea/env.html">
+            
+                <a href="../idea/env.html">
+            
+                    
+                    IDEA环境配置
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6.2" data-path="../idea/createp.html">
+            
+                <a href="../idea/createp.html">
+            
+                    
+                    IDEA创建项目
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6.3" data-path="../idea/quickkey.html">
+            
+                <a href="../idea/quickkey.html">
+            
+                    
+                    IDEA快捷键
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6.4" data-path="../idea/template.html">
+            
+                <a href="../idea/template.html">
+            
+                    
+                    IDEA模版
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6.5" data-path="../idea/tomcat.html">
+            
+                <a href="../idea/tomcat.html">
+            
+                    
+                    IDEA配置Tomcat
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6.6" data-path="../idea/mavenconfig.html">
+            
+                <a href="../idea/mavenconfig.html">
+            
+                    
+                    Maven的安装与配置
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7" >
+            
+                <span>
+            
+                    
+                    JDBC
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.7.1" data-path="../jdbc/prepare.html">
+            
+                <a href="../jdbc/prepare.html">
+            
+                    
+                    准备工作
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7.2" data-path="../jdbc/configmysql.html">
+            
+                <a href="../jdbc/configmysql.html">
+            
+                    
+                    Mac下配置MySQL驱动
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7.3" data-path="../jdbc/nature.html">
+            
+                <a href="../jdbc/nature.html">
+            
+                    
+                    JDBC本质
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7.4" data-path="../jdbc/programming.html">
+            
+                <a href="../jdbc/programming.html">
+            
+                    
+                    JDBC编程
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7.5" data-path="../jdbc/login.html">
+            
+                <a href="../jdbc/login.html">
+            
+                    
+                    JDBC登录
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7.6" data-path="../jdbc/transaction.html">
+            
+                <a href="../jdbc/transaction.html">
+            
+                    
+                    JDBC事务
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7.7" data-path="../jdbc/tool.html">
+            
+                <a href="../jdbc/tool.html">
+            
+                    
+                    JDBC工具类
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.7.8" data-path="../jdbc/lock.html">
+            
+                <a href="../jdbc/lock.html">
+            
+                    
+                    悲观锁和乐观锁
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.8" >
+            
+                <span>
+            
+                    
+                    Tomcat
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.8.1" data-path="../tomcat/tomcat-install.html">
+            
+                <a href="../tomcat/tomcat-install.html">
+            
+                    
+                    Tomcat的安装
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.8.2" data-path="../tomcat/tomcat-first-webapp.html">
+            
+                <a href="../tomcat/tomcat-first-webapp.html">
+            
+                    
+                    实现最基本的web应用
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.8.3" data-path="../tomcat/tomcat-servlet-webapp.html">
+            
+                <a href="../tomcat/tomcat-servlet-webapp.html">
+            
+                    
+                    带有Servlet的web应用
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.9" >
+            
+                <span>
+            
+                    
+                    Servlet
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.9.1" data-path="../servlet/rule.html">
+            
+                <a href="../servlet/rule.html">
+            
+                    
+                    Servlet规范
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.9.2" data-path="../servlet/life.html">
+            
+                <a href="../servlet/life.html">
+            
+                    
+                    Servlet生命周期
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.9.3" data-path="../servlet/exammanagementsystem.html">
+            
+                <a href="../servlet/exammanagementsystem.html">
+            
+                    
+                    Servlet考试管理系统
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.9.4" data-path="../servlet/httpservletrequest.html">
+            
+                <a href="../servlet/httpservletrequest.html">
+            
+                    
+                    HttpServletRequest
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.9.5" data-path="../servlet/httpservletresponse.html">
+            
+                <a href="../servlet/httpservletresponse.html">
+            
+                    
+                    HttpServletResponse
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.9.6" data-path="../servlet/genericservlet.html">
+            
+                <a href="../servlet/genericservlet.html">
+            
+                    
+                    GenericServlet
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.9.7" data-path="../servlet/servletconfig.html">
+            
+                <a href="../servlet/servletconfig.html">
+            
+                    
+                    ServletConfig
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.9.8" data-path="../servlet/servletcontext.html">
+            
+                <a href="../servlet/servletcontext.html">
+            
+                    
+                    ServletContext
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.9.9" data-path="../servlet/httpservlet.html">
+            
+                <a href="../servlet/httpservlet.html">
+            
+                    
+                    HttpServlet
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.9.10" data-path="../servlet/welcome.html">
+            
+                <a href="../servlet/welcome.html">
+            
+                    
+                    配置欢迎页
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.9.11" data-path="../servlet/annotation.html">
+            
+                <a href="../servlet/annotation.html">
+            
+                    
+                    注解
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.10" >
+            
+                <span>
+            
+                    
+                    JSP
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.10.1" data-path="../jsp/principles.html">
+            
+                <a href="../jsp/principles.html">
+            
+                    
+                    JSP原理
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.10.2" data-path="../jsp/servletjsp.html">
+            
+                <a href="../jsp/servletjsp.html">
+            
+                    
+                    Servlet+JSP项目改造
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.10.3" data-path="../jsp/session.html">
+            
+                <a href="../jsp/session.html">
+            
+                    
+                    Session
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.10.4" data-path="../jsp/cookie.html">
+            
+                <a href="../jsp/cookie.html">
+            
+                    
+                    Cookie
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.10.5" data-path="../jsp/el.html">
+            
+                <a href="../jsp/el.html">
+            
+                    
+                    EL表达式
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.10.6" data-path="../jsp/jstl.html">
+            
+                <a href="../jsp/jstl.html">
+            
+                    
+                    JSTL标签库
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.10.7" data-path="../jsp/filter.html">
+            
+                <a href="../jsp/filter.html">
+            
+                    
+                    过滤器
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.10.8" data-path="../jsp/listener.html">
+            
+                <a href="../jsp/listener.html">
+            
+                    
+                    监听器
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.11" >
+            
+                <span>
+            
+                    
+                    架构
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.11.1" data-path="../architecture/mvc.html">
+            
+                <a href="../architecture/mvc.html">
+            
+                    
+                    MVC
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.11.2" data-path="../architecture/three_tier.html">
+            
+                <a href="../architecture/three_tier.html">
+            
+                    
+                    三层架构
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.12" >
+            
+                <span>
+            
+                    
+                    SpringBoot
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.12.1" data-path="../springboot/springandspringboot.html">
+            
+                <a href="../springboot/springandspringboot.html">
+            
+                    
+                    Spring与SpringBoot
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.12.2" data-path="../springboot/gettingstarted.html">
+            
+                <a href="../springboot/gettingstarted.html">
+            
+                    
+                    SpringBoot入门
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.12.3" data-path="../springboot/autoconfig.html">
+            
+                <a href="../springboot/autoconfig.html">
+            
+                    
+                    自动配置
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.12.4" data-path="../springboot/annotation.html">
+            
+                <a href="../springboot/annotation.html">
+            
+                    
+                    注解
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.12.5" data-path="../springboot/autoconfigprinciple.html">
+            
+                <a href="../springboot/autoconfigprinciple.html">
+            
+                    
+                    自动配置原理
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.12.6" data-path="../springboot/commonlyusedtechniques.html">
+            
+                <a href="../springboot/commonlyusedtechniques.html">
+            
+                    
+                    常用技巧
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.13" >
+            
+                <span>
+            
+                    
+                    HTTP
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.13.1" data-path="../http/http.html">
+            
+                <a href="../http/http.html">
+            
+                    
+                    HTTP协议
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14" >
+            
+                <span>
+            
+                    
+                    iOS
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.14.1" >
+            
+                <span>
+            
+                    
+                    Swift
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.14.1.1" data-path="../swift/Swift_annotation.html">
+            
+                <a href="../swift/Swift_annotation.html">
+            
+                    
+                    Swift注释
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.1.2" data-path="../swift/Great_Wall_Motors_Swift_Programming_Protocol.html">
+            
+                <a href="../swift/Great_Wall_Motors_Swift_Programming_Protocol.html">
+            
+                    
+                    长城汽车Swift编程规约
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.1.3" data-path="../swift/Swift_determines_bangs_screen.html">
+            
+                <a href="../swift/Swift_determines_bangs_screen.html">
+            
+                    
+                    Swift判断刘海屏幕
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.2" >
+            
+                <span>
+            
+                    
+                    WebView
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.14.2.1" data-path="../webview/01_Interaction_between_WebView_and_iOS_native.html">
+            
+                <a href="../webview/01_Interaction_between_WebView_and_iOS_native.html">
+            
+                    
+                    1.WebView与iOS原生的交互
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.2.2" data-path="../webview/02_DSBridge_usage.html">
+            
+                <a href="../webview/02_DSBridge_usage.html">
+            
+                    
+                    2.DSBridge的使用
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.2.3" data-path="../webview/Interaction_between_WebView_and_iOS_native.html">
+            
+                <a href="../webview/Interaction_between_WebView_and_iOS_native.html">
+            
+                    
+                    WebView与iOS原生的交互
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.3" >
+            
+                <span>
+            
+                    
+                    持续化集成CI
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.14.3.1" data-path="../cicd/01_Use_shell_to_package.html">
+            
+                <a href="../cicd/01_Use_shell_to_package.html">
+            
+                    
+                    1.使用shell打包
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.3.2" data-path="../cicd/02_Use_fastlane_to_package.html">
+            
+                <a href="../cicd/02_Use_fastlane_to_package.html">
+            
+                    
+                    2.使用fastlane打包
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.3.3" data-path="../cicd/03_Use_jenkins_to_package.html">
+            
+                <a href="../cicd/03_Use_jenkins_to_package.html">
+            
+                    
+                    3.使用jenkins打包
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.4" >
+            
+                <span>
+            
+                    
+                    地图聚合SDK
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.14.4.1" data-path="../map/01_Map_display.html">
+            
+                <a href="../map/01_Map_display.html">
+            
+                    
+                    1.地图显示
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.4.2" data-path="../map/02_Show_Amap_user_positioning.html">
+            
+                <a href="../map/02_Show_Amap_user_positioning.html">
+            
+                    
+                    2.显示高德用户定位
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.4.3" data-path="../map/03_How_to_display_Baidu_user_positioning.html">
+            
+                <a href="../map/03_How_to_display_Baidu_user_positioning.html">
+            
+                    
+                    3.如何显示百度用户定位
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.4.4" data-path="../map/04_Integrated_Amap_positioning.html">
+            
+                <a href="../map/04_Integrated_Amap_positioning.html">
+            
+                    
+                    4.集成高德定位
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.4.5" data-path="../map/05_New_positioning_attribute.html">
+            
+                <a href="../map/05_New_positioning_attribute.html">
+            
+                    
+                    5.新增定位属性
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.4.6" data-path="../map/06_Add_single_positioning.html">
+            
+                <a href="../map/06_Add_single_positioning.html">
+            
+                    
+                    6.新增单次定位
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.4.7" data-path="../map/07_Rich_Map_Agent.html">
+            
+                <a href="../map/07_Rich_Map_Agent.html">
+            
+                    
+                    7.丰富地图代理
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.4.8" data-path="../map/08_New_zoom_level_added_to_the_map.html">
+            
+                <a href="../map/08_New_zoom_level_added_to_the_map.html">
+            
+                    
+                    8.地图新增缩放等级
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.4.9" data-path="../map/09_Map_annotation_implementation.html">
+            
+                <a href="../map/09_Map_annotation_implementation.html">
+            
+                    
+                    9.地图标注实现
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.4.10" data-path="../map/10_Map_polygon_implementation.html">
+            
+                <a href="../map/10_Map_polygon_implementation.html">
+            
+                    
+                    10.地图多边形实现
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.5" >
+            
+                <span>
+            
+                    
+                    第三方分享
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.14.5.1" data-path="../share/wechat.html">
+            
+                <a href="../share/wechat.html">
+            
+                    
+                    微信分享
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.5.2" data-path="../share/messenger.html">
+            
+                <a href="../share/messenger.html">
+            
+                    
+                    Messenger分享
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.5.3" data-path="../share/linkedin.html">
+            
+                <a href="../share/linkedin.html">
+            
+                    
+                    LinkedIn分享
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.6" >
+            
+                <span>
+            
+                    
+                    iOS组件化
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.14.6.1" data-path="../ioscomponentization/Reference_link.html">
+            
+                <a href="../ioscomponentization/Reference_link.html">
+            
+                    
+                    参考链接
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.6.2" data-path="../ioscomponentization/Create_private_library.html">
+            
+                <a href="../ioscomponentization/Create_private_library.html">
+            
+                    
+                    1.创建私有库
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.6.3" data-path="../ioscomponentization/Load_image_resources.html">
+            
+                <a href="../ioscomponentization/Load_image_resources.html">
+            
+                    
+                    2.使用中间件
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.6.4" data-path="../ioscomponentization/Use_middleware.html">
+            
+                <a href="../ioscomponentization/Use_middleware.html">
+            
+                    
+                    3.加载图片资源
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.7" >
+            
+                <span>
+            
+                    
+                    RxSwift
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.14.7.1" data-path="../rxswift/01_Observable_observable_sequence.html">
+            
+                <a href="../rxswift/01_Observable_observable_sequence.html">
+            
+                    
+                    1.Observable - 可监听序列
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.7.2" data-path="../rxswift/02_Observable_Subscription_Event_Monitoring_Subscription_Destruction.html">
+            
+                <a href="../rxswift/02_Observable_Subscription_Event_Monitoring_Subscription_Destruction.html">
+            
+                    
+                    2.Observable - 订阅、事件监听、订阅销毁
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.7.3" data-path="../rxswift/03_Observer_Observer.html">
+            
+                <a href="../rxswift/03_Observer_Observer.html">
+            
+                    
+                    3.Observer - 观察者
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.7.4" data-path="../rxswift/06_Transformation_operator_buffer_map_flatMap_scan_etc.html">
+            
+                <a href="../rxswift/06_Transformation_operator_buffer_map_flatMap_scan_etc.html">
+            
+                    
+                    6.变换操作符：buffer、map、flatMap、scan等
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.7.5" data-path="../rxswift/07_Filter_operator_filter_take_skip_etc.html">
+            
+                <a href="../rxswift/07_Filter_operator_filter_take_skip_etc.html">
+            
+                    
+                    7.过滤操作符：filter、take、skip等
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.8" >
+            
+                <span>
+            
+                    
+                    推送
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.14.8.1" data-path="../push/Reference_link.html">
+            
+                <a href="../push/Reference_link.html">
+            
+                    
+                    相关链接
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.9" >
+            
+                <span>
+            
+                    
+                    其他
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.14.9.1" data-path="../other/Understanding_the_MVVM_architectural_pattern.html">
+            
+                <a href="../other/Understanding_the_MVVM_architectural_pattern.html">
+            
+                    
+                    理解MVVM架构模式
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.9.2" data-path="../other/Client_network_logic_organization_and_suggestions.html">
+            
+                <a href="../other/Client_network_logic_organization_and_suggestions.html">
+            
+                    
+                    客户端网络逻辑整理及建议
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.9.3" data-path="../other/Problem_record.html">
+            
+                <a href="../other/Problem_record.html">
+            
+                    
+                    问题记录
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.9.4" data-path="../other/Exception_placeholder_image_package.html">
+            
+                <a href="../other/Exception_placeholder_image_package.html">
+            
+                    
+                    异常占位图的封装
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.9.5" data-path="../other/RxSwift_s_Timer.html">
+            
+                <a href="../other/RxSwift_s_Timer.html">
+            
+                    
+                    RxSwift的Timer
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.9.6" data-path="../other/Use_of_AppTimer.html">
+            
+                <a href="../other/Use_of_AppTimer.html">
+            
+                    
+                    AppTimer的使用
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.9.7" data-path="../other/Rx_extension_for_UIViewController.html">
+            
+                <a href="../other/Rx_extension_for_UIViewController.html">
+            
+                    
+                    UIViewController的常用Rx扩展
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.9.8" data-path="../other/Info_plist_internationalization.html">
+            
+                <a href="../other/Info_plist_internationalization.html">
+            
+                    
+                    Info.plist国际化
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.9.9" data-path="../other/Unify_the_page_title_font_style.html">
+            
+                <a href="../other/Unify_the_page_title_font_style.html">
+            
+                    
+                    统一设置页面title字体样式
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.9.10" data-path="../other/Business_components_are_sub_library_by_country.html">
+            
+                <a href="../other/Business_components_are_sub_library_by_country.html">
+            
+                    
+                    业务组件按国家子库化
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.9.11" data-path="../other/App_permission_management.html">
+            
+                <a href="../other/App_permission_management.html">
+            
+                    
+                    App权限管理
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.9.12" data-path="../other/App_positioning_management.html">
+            
+                <a href="../other/App_positioning_management.html">
+            
+                    
+                    App定位管理
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.9.13" data-path="../other/Resource_packaging_class.html">
+            
+                <a href="../other/Resource_packaging_class.html">
+            
+                    
+                    资源包装类
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.9.14" data-path="../other/Sync_unread_messages.html">
+            
+                <a href="../other/Sync_unread_messages.html">
+            
+                    
+                    同步未读消息
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.9.15" data-path="../other/custom_error.html">
+            
+                <a href="../other/custom_error.html">
+            
+                    
+                    自定义错误
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.9.16" data-path="../other/GWError_usage.html">
+            
+                <a href="../other/GWError_usage.html">
+            
+                    
+                    GWError的使用
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.9.17" data-path="../other/Universal_Links.html">
+            
+                <a href="../other/Universal_Links.html">
+            
+                    
+                    Universal Links
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.9.18" data-path="../other/Configurations.html">
+            
+                <a href="../other/Configurations.html">
+            
+                    
+                    Configurations
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.9.19" data-path="../other/iOS_integration_Flutter.html">
+            
+                <a href="../other/iOS_integration_Flutter.html">
+            
+                    
+                    iOS集成Flutter
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.14.9.20" data-path="../other/Automatic_release.html">
+            
+                <a href="../other/Automatic_release.html">
+            
+                    
+                    自动发版
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.15" >
+            
+                <span>
+            
+                    
+                    Flutter
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.15.1" data-path="../flutter/go_moon.html">
+            
+                <a href="../flutter/go_moon.html">
+            
+                    
+                    GoMoon
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.15.2" data-path="../flutter/taskly.html">
+            
+                <a href="../flutter/taskly.html">
+            
+                    
+                    Taskly
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.15.3" data-path="../flutter/animdo.html">
+            
+                <a href="../flutter/animdo.html">
+            
+                    
+                    Animdo
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.15.4" data-path="../flutter/coincap.html">
+            
+                <a href="../flutter/coincap.html">
+            
+                    
+                    Coincap
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.15.5" data-path="../flutter/friviaa.html">
+            
+                <a href="../flutter/friviaa.html">
+            
+                    
+                    Friviaa
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.15.6" data-path="../flutter/finstagram.html">
+            
+                <a href="../flutter/finstagram.html">
+            
+                    
+                    Finstagram
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.15.7" data-path="../flutter/Flutter_learning_record.html">
+            
+                <a href="../flutter/Flutter_learning_record.html">
+            
+                    
+                    学习记录
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.16" >
+            
+                <span>
+            
+                    
+                    harmony
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.16.1" data-path="../harmony/dev_eco_studio.html">
+            
+                <a href="../harmony/dev_eco_studio.html">
+            
+                    
+                    DevEco Studio
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.17" >
+            
+                <span>
+            
+                    
+                    librtmp
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.17.1" data-path="../librtmp/librtmp_debug.html">
+            
+                <a href="../librtmp/librtmp_debug.html">
+            
+                    
+                    librtmp源码之调试
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.17.2" data-path="../librtmp/librtmp_struct.html">
+            
+                <a href="../librtmp/librtmp_struct.html">
+            
+                    
+                    librtmp源码之相关结构体
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.17.3" data-path="../librtmp/librtmp_RTMP_Connect.html">
+            
+                <a href="../librtmp/librtmp_RTMP_Connect.html">
+            
+                    
+                    librtmp源码之RTMP_Connect
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.17.4" data-path="../librtmp/librtmp_HandShake.html">
+            
+                <a href="../librtmp/librtmp_HandShake.html">
+            
+                    
+                    librtmp源码之HandShake
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.17.5" data-path="../librtmp/librtmp_SendConnectPacket.html">
+            
+                <a href="../librtmp/librtmp_SendConnectPacket.html">
+            
+                    
+                    librtmp源码之SendConnectPacket
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.17.6" data-path="../librtmp/librtmp_RTMP_SendPacket.html">
+            
+                <a href="../librtmp/librtmp_RTMP_SendPacket.html">
+            
+                    
+                    librtmp源码之RTMP_SendPacket
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.17.7" data-path="../librtmp/librtmp_WriteN.html">
+            
+                <a href="../librtmp/librtmp_WriteN.html">
+            
+                    
+                    librtmp源码之WriteN
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.17.8" data-path="../librtmp/librtmp_RTMP_ConnectStream.html">
+            
+                <a href="../librtmp/librtmp_RTMP_ConnectStream.html">
+            
+                    
+                    librtmp源码之RTMP_ConnectStream
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.17.9" data-path="../librtmp/librtmp_RTMP_ReadPacket.html">
+            
+                <a href="../librtmp/librtmp_RTMP_ReadPacket.html">
+            
+                    
+                    librtmp源码之RTMP_ReadPacket
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.17.10" data-path="../librtmp/librtmp_RTMP_ClientPacket.html">
+            
+                <a href="../librtmp/librtmp_RTMP_ClientPacket.html">
+            
+                    
+                    librtmp源码之RTMP_ClientPacket
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.17.11" data-path="../librtmp/librtmp_ReadN.html">
+            
+                <a href="../librtmp/librtmp_ReadN.html">
+            
+                    
+                    librtmp源码之ReadN
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.17.12" data-path="../librtmp/librtmp_HandleInvoke.html">
+            
+                <a href="../librtmp/librtmp_HandleInvoke.html">
+            
+                    
+                    librtmp源码之HandleInvoke
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.17.13" data-path="../librtmp/librtmp_SendReleaseStream.html">
+            
+                <a href="../librtmp/librtmp_SendReleaseStream.html">
+            
+                    
+                    librtmp源码之SendReleaseStream
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.17.14" data-path="../librtmp/librtmp_SendFCPublish.html">
+            
+                <a href="../librtmp/librtmp_SendFCPublish.html">
+            
+                    
+                    librtmp源码之SendFCPublish
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.17.15" data-path="../librtmp/librtmp_RTMP_SendServerBW.html">
+            
+                <a href="../librtmp/librtmp_RTMP_SendServerBW.html">
+            
+                    
+                    librtmp源码之RTMP_SendServerBW
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.17.16" data-path="../librtmp/librtmp_RTMP_SendCtrl.html">
+            
+                <a href="../librtmp/librtmp_RTMP_SendCtrl.html">
+            
+                    
+                    librtmp源码之RTMP_SendCtrl
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.17.17" data-path="../librtmp/librtmp_RTMP_SendCreateStream.html">
+            
+                <a href="../librtmp/librtmp_RTMP_SendCreateStream.html">
+            
+                    
+                    librtmp源码之RTMP_SendCreateStream
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.17.18" data-path="../librtmp/librtmp_SendPublish.html">
+            
+                <a href="../librtmp/librtmp_SendPublish.html">
+            
+                    
+                    librtmp源码之SendPublish
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.17.19" data-path="../librtmp/librtmp_SendPlay.html">
+            
+                <a href="../librtmp/librtmp_SendPlay.html">
+            
+                    
+                    librtmp源码之SendPlay
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.18" >
+            
+                <span>
+            
+                    
+                    FFmpeg
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.18.1" data-path="../ffmpeg/Related_links.html">
+            
+                <a href="../ffmpeg/Related_links.html">
+            
+                    
+                    相关链接
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.18.2" data-path="../ffmpeg/FFmpeg_compile.html">
+            
+                <a href="../ffmpeg/FFmpeg_compile.html">
+            
+                    
+                    FFmpeg编译
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.18.3" data-path="../ffmpeg/FFmpeg_integration.html">
+            
+                <a href="../ffmpeg/FFmpeg_integration.html">
+            
+                    
+                    FFmpeg集成
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.18.4" data-path="../ffmpeg/iOS_integrated_FFmpeg.html">
+            
+                <a href="../ffmpeg/iOS_integrated_FFmpeg.html">
+            
+                    
+                    iOS集成FFmpeg
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.18.5" data-path="../ffmpeg/FFmpeg_basics.html">
+            
+                <a href="../ffmpeg/FFmpeg_basics.html">
+            
+                    
+                    FFmpeg基础知识
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.18.6" data-path="../ffmpeg/FFmpeg_video_encoding.html">
+            
+                <a href="../ffmpeg/FFmpeg_video_encoding.html">
+            
+                    
+                    FFmpeg视频解码
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.18.7" data-path="../ffmpeg/FFmpeg_video_decoding.html">
+            
+                <a href="../ffmpeg/FFmpeg_video_decoding.html">
+            
+                    
+                    FFmpeg音频解码
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.18.8" data-path="../ffmpeg/FFmpeg_audio_decoding.html">
+            
+                <a href="../ffmpeg/FFmpeg_audio_decoding.html">
+            
+                    
+                    FFmpeg视频编码
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.18.9" data-path="../ffmpeg/FFmpeg_audio_encoding.html">
+            
+                <a href="../ffmpeg/FFmpeg_audio_encoding.html">
+            
+                    
+                    FFmpeg音频编码
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.18.10" data-path="../ffmpeg/SDL_plays_YUV.html">
+            
+                <a href="../ffmpeg/SDL_plays_YUV.html">
+            
+                    
+                    SDL播放YUV
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.18.11" data-path="../ffmpeg/iOS_integrated_SDL.html">
+            
+                <a href="../ffmpeg/iOS_integrated_SDL.html">
+            
+                    
+                    iOS集成SDL
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.18.12" data-path="../ffmpeg/iOS_integrated_SDL_source_code.html">
+            
+                <a href="../ffmpeg/iOS_integrated_SDL_source_code.html">
+            
+                    
+                    iOS集成SDL（源码）
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.18.13" data-path="../ffmpeg/FFmpeg_SDL_play_video.html">
+            
+                <a href="../ffmpeg/FFmpeg_SDL_play_video.html">
+            
+                    
+                    FFmpeg+SDL播放视频
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.18.14" data-path="../ffmpeg/FFmpeg_SDL_plays_audio.html">
+            
+                <a href="../ffmpeg/FFmpeg_SDL_plays_audio.html">
+            
+                    
+                    FFmpeg+SDL播放音频
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.18.15" data-path="../ffmpeg/FFmpeg_SDL_creates_thread.html">
+            
+                <a href="../ffmpeg/FFmpeg_SDL_creates_thread.html">
+            
+                    
+                    FFmpeg+SDL创建线程
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.18.16" data-path="../ffmpeg/FFmpeg_SDL_synchronized_video.html">
+            
+                <a href="../ffmpeg/FFmpeg_SDL_synchronized_video.html">
+            
+                    
+                    FFmpeg+SDL同步视频
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.18.17" data-path="../ffmpeg/FFmpeg_SDL_synchronized_audio.html">
+            
+                <a href="../ffmpeg/FFmpeg_SDL_synchronized_audio.html">
+            
+                    
+                    FFmpeg+SDL同步音频
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.18.18" data-path="../ffmpeg/FFmpeg_SDL_fast_forward_and_rewind.html">
+            
+                <a href="../ffmpeg/FFmpeg_SDL_fast_forward_and_rewind.html">
+            
+                    
+                    FFmpeg+SDL快进快退
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.18.19" data-path="../ffmpeg/ffplay_source_code.html">
+            
+                <a href="../ffmpeg/ffplay_source_code.html">
+            
+                    
+                    ffplay源码
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.18.20" data-path="../ffmpeg/ffplay_source_code_main_function_do_exit_function.html">
+            
+                <a href="../ffmpeg/ffplay_source_code_main_function_do_exit_function.html">
+            
+                    
+                    ffplay源码-main函数，do_exit函数
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.18.21" data-path="../ffmpeg/ffplay_source_code_event_loop_function_refresh_loop_wait_event_function.html">
+            
+                <a href="../ffmpeg/ffplay_source_code_event_loop_function_refresh_loop_wait_event_function.html">
+            
+                    
+                    ffplay源码-event_loop函数、refresh_loop_wait_event函数
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.19" >
+            
+                <span>
+            
+                    
+                    OpenGL
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.19.1" data-path="../opengl/01_OpenGL_rendering_structure_and_commonly_used_primitives.html">
+            
+                <a href="../opengl/01_OpenGL_rendering_structure_and_commonly_used_primitives.html">
+            
+                    
+                    1.OpenGL渲染结构与常用图元
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.19.2" data-path="../opengl/02_OpenGL_basic_rendering.html">
+            
+                <a href="../opengl/02_OpenGL_basic_rendering.html">
+            
+                    
+                    2.OpenGL基础渲染
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.19.3" data-path="../opengl/03_How_to_deal_with_OpenGL_rendering_problems.html">
+            
+                <a href="../opengl/03_How_to_deal_with_OpenGL_rendering_problems.html">
+            
+                    
+                    3.OpenGL渲染问题的处理方法
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.19.4" data-path="../opengl/04_OpenGL_rendering_skills.html">
+            
+                <a href="../opengl/04_OpenGL_rendering_skills.html">
+            
+                    
+                    4.OpenGL渲染技巧
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.19.5" data-path="../opengl/05_OpenGL_triangle_batch_class_drawing_case.html">
+            
+                <a href="../opengl/05_OpenGL_triangle_batch_class_drawing_case.html">
+            
+                    
+                    5.OpenGL三角形批次类绘制案例
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.19.6" data-path="../opengl/06_OpenGL_model_view_matrix_drawing_case.html">
+            
+                <a href="../opengl/06_OpenGL_model_view_matrix_drawing_case.html">
+            
+                    
+                    6.OpenGL模型视图矩阵绘制案例
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.19.7" data-path="../opengl/07_OpenGL_vertex_change_pipeline_detailed_explanation.html">
+            
+                <a href="../opengl/07_OpenGL_vertex_change_pipeline_detailed_explanation.html">
+            
+                    
+                    7.OpenGL顶点变化管线详解
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.19.8" data-path="../opengl/08_OpenGL_revolution_and_rotation_case.html">
+            
+                <a href="../opengl/08_OpenGL_revolution_and_rotation_case.html">
+            
+                    
+                    8.OpenGL公转自转案例
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.20" >
+            
+                <span>
+            
+                    
+                    Git
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.20.1" data-path="../git/related_links.html">
+            
+                <a href="../git/related_links.html">
+            
+                    
+                    相关链接
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.20.2" data-path="../git/rebase_use.html">
+            
+                <a href="../git/rebase_use.html">
+            
+                    
+                    rebase使用
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.21" >
+            
+                <span>
+            
+                    
+                    Security
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.21.1" data-path="../security/01_Commonly_used_tools.html">
+            
+                <a href="../security/01_Commonly_used_tools.html">
+            
+                    
+                    1.常用工具
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.21.2" data-path="../security/02_MonkeyDev.html">
+            
+                <a href="../security/02_MonkeyDev.html">
+            
+                    
+                    2.MonkeyDev
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.22" >
+            
+                <span>
+            
+                    
+                    Jeecgboot
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.22.1" data-path="../jeecgboot/development_environment_construction.html">
+            
+                <a href="../jeecgboot/development_environment_construction.html">
+            
+                    
+                    开发环境搭建
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.23" >
+            
+                <span>
+            
+                    
+                    常用
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.23.1" data-path="../other/Essential_for_installation.html">
+            
+                <a href="../other/Essential_for_installation.html">
+            
+                    
+                    装机必备
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.23.2" data-path="../other/Common_links.html">
+            
+                <a href="../other/Common_links.html">
+            
+                    
+                    常用链接
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.23.3" data-path="../other/todo.html">
+            
+                <a href="../other/todo.html">
+            
+                    
+                    TODO
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24" >
+            
+                <span>
+            
+                    
+                    面试
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.24.1" data-path="../interview/01_Interview_questions_collection.html">
+            
+                <a href="../interview/01_Interview_questions_collection.html">
+            
+                    
+                    面试问题集锦1
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.2" data-path="../interview/02_Interview_questions_collection.html">
+            
+                <a href="../interview/02_Interview_questions_collection.html">
+            
+                    
+                    面试问题集锦2
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.3" data-path="../interview/Get_something.html">
+            
+                <a href="../interview/Get_something.html">
+            
+                    
+                    取东西
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.4" data-path="../interview/sizeof.html">
+            
+                <a href="../interview/sizeof.html">
+            
+                    
+                    sizeof
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.5" data-path="../interview/copy_constructor.html">
+            
+                <a href="../interview/copy_constructor.html">
+            
+                    
+                    复制构造函数
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.6" data-path="../interview/Assignment_operator_function.html">
+            
+                <a href="../interview/Assignment_operator_function.html">
+            
+                    
+                    赋值运算符函数
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.7" data-path="../interview/Implement_Singleton_pattern.html">
+            
+                <a href="../interview/Implement_Singleton_pattern.html">
+            
+                    
+                    实现Singleton模式
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.8" data-path="../interview/sorting_algorithm.html">
+            
+                <a href="../interview/sorting_algorithm.html">
+            
+                    
+                    排序算法
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.9" data-path="../interview/RSA.html">
+            
+                <a href="../interview/RSA.html">
+            
+                    
+                    RSA
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.10" data-path="../interview/Interview_question_link.html">
+            
+                <a href="../interview/Interview_question_link.html">
+            
+                    
+                    面试题链接
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.11" data-path="../interview/Arrays_and_pointers.html">
+            
+                <a href="../interview/Arrays_and_pointers.html">
+            
+                    
+                    数组与指针
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.12" data-path="../interview/Repeated_numbers_in_array.html">
+            
+                <a href="../interview/Repeated_numbers_in_array.html">
+            
+                    
+                    数组中重复的数字
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.13" data-path="../interview/Repeated_numbers_in_array_2.html">
+            
+                <a href="../interview/Repeated_numbers_in_array_2.html">
+            
+                    
+                    数组中重复的数字2
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.14" data-path="../interview/Search_in_two_dimensional_array.html">
+            
+                <a href="../interview/Search_in_two_dimensional_array.html">
+            
+                    
+                    二维数组中的查找
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.15" data-path="../interview/Replace_spaces.html">
+            
+                <a href="../interview/Replace_spaces.html">
+            
+                    
+                    替换空格
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.16" data-path="../interview/linked_list.html">
+            
+                <a href="../interview/linked_list.html">
+            
+                    
+                    链表
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.17" data-path="../interview/Print_linked_list_from_end_to_beginning.html">
+            
+                <a href="../interview/Print_linked_list_from_end_to_beginning.html">
+            
+                    
+                    从尾到头打印链表
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.18" data-path="../interview/Interview_preparation.html">
+            
+                <a href="../interview/Interview_preparation.html">
+            
+                    
+                    面试准备
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.19" data-path="../interview/video_player.html">
+            
+                <a href="../interview/video_player.html">
+            
+                    
+                    视频播放器
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.20" data-path="../interview/Component_development.html">
+            
+                <a href="../interview/Component_development.html">
+            
+                    
+                    组件化开发
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.21" data-path="../interview/design_pattern.html">
+            
+                <a href="../interview/design_pattern.html">
+            
+                    
+                    设计模式
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.22" data-path="../interview/data_structure.html">
+            
+                <a href="../interview/data_structure.html">
+            
+                    
+                    数据结构
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.23" data-path="../interview/SwiftUI.html">
+            
+                <a href="../interview/SwiftUI.html">
+            
+                    
+                    SwiftUI
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.24" data-path="../interview/Agile_development.html">
+            
+                <a href="../interview/Agile_development.html">
+            
+                    
+                    敏捷开发
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.25" data-path="../interview/Rebuild_binary_tree.html">
+            
+                <a href="../interview/Rebuild_binary_tree.html">
+            
+                    
+                    重建二叉树
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.26" data-path="../interview/Next_node_of_binary_tree.html">
+            
+                <a href="../interview/Next_node_of_binary_tree.html">
+            
+                    
+                    二叉树的下一个节点
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.27" data-path="../interview/Implement_queue_with_two_stacks.html">
+            
+                <a href="../interview/Implement_queue_with_two_stacks.html">
+            
+                    
+                    用两个栈实现队列
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.28" data-path="../interview/Interview_questions_compilation.html">
+            
+                <a href="../interview/Interview_questions_compilation.html">
+            
+                    
+                    面试问题整理
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.24.29" data-path="../interview/data_structure.html">
+            
+                <a href="../interview/data_structure.html">
+            
+                    
+                    基本数据结构
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.25" >
+            
+                <span>
+            
+                    
+                    数据结构导论
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.25.1" data-path="../datastructures/introduction.html">
+            
+                <a href="../datastructures/introduction.html">
+            
+                    
+                    第一章 概论
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.25.2" data-path="../datastructures/lineartable.html">
+            
+                <a href="../datastructures/lineartable.html">
+            
+                    
+                    第二章 线性表
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.25.3" data-path="../datastructures/stacks-queues.html">
+            
+                <a href="../datastructures/stacks-queues.html">
+            
+                    
+                    第三章 栈、队列和数组
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.25.4" data-path="../datastructures/tree.html">
+            
+                <a href="../datastructures/tree.html">
+            
+                    
+                    第四章 树和二叉树
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.25.5" data-path="../datastructures/find.html">
+            
+                <a href="../datastructures/find.html">
+            
+                    
+                    第六章 查找
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.25.6" data-path="../datastructures/sort.html">
+            
+                <a href="../datastructures/sort.html">
+            
+                    
+                    第七章 排序
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.26" >
+            
+                <span>
+            
+                    
+                    计算机网络原理
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.26.1" data-path="../network/introduction.html">
+            
+                <a href="../network/introduction.html">
+            
+                    
+                    第一章 计算机网络概述
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.26.2" data-path="../network/application.html">
+            
+                <a href="../network/application.html">
+            
+                    
+                    第二章 网络应用
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.26.3" data-path="../network/transport_layer.html">
+            
+                <a href="../network/transport_layer.html">
+            
+                    
+                    第三章 传输层
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.26.4" data-path="../network/network_layer.html">
+            
+                <a href="../network/network_layer.html">
+            
+                    
+                    第四章 网络层
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.26.5" data-path="../network/data_link_layer.html">
+            
+                <a href="../network/data_link_layer.html">
+            
+                    
+                    第五章 数据链路层与局域网
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.26.6" data-path="../network/physical_layer.html">
+            
+                <a href="../network/physical_layer.html">
+            
+                    
+                    第六章 物理层
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.26.7" data-path="../network/wireless_mobile_networks.html">
+            
+                <a href="../network/wireless_mobile_networks.html">
+            
+                    
+                    第七章 无线与移动网络
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.26.8" data-path="../network/fundamentals_of_network_security.html">
+            
+                <a href="../network/fundamentals_of_network_security.html">
+            
+                    
+                    第八章 网络安全基础
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.27" data-path="../../">
+            
+                <a href="../../">
+            
+                    
+                    最近更新
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+    
+
+    <li class="divider"></li>
+
+    <li>
+        <a href="https://www.gitbook.com" target="blank" class="gitbook-link">
+            本书使用 GitBook 发布
+        </a>
+    </li>
+</ul>
+
+
+                </nav>
+            
+        
+    </div>
+
+    <div class="book-body">
+        
+            <div class="body-inner">
+                
+                    
+
+<div class="book-header" role="navigation">
+    
+
+    <!-- Title -->
+    <h1>
+        <i class="fa fa-circle-o-notch fa-spin"></i>
+        <a href="../.." >Introduction to Deep Agents</a>
+    </h1>
+</div>
+
+
+
+
+                    <div class="page-wrapper" tabindex="-1" role="main">
+                        <div class="page-inner">
+                            
+<div id="book-search-results">
+    <div class="search-noresults">
+    
+                                <section class="normal markdown-section">
+                                
+                                <div id="anchor-navigation-ex-navbar"><i class="fa fa-navicon"></i><ul><li><span class="title-icon "></span><a href="#introduction-to-deep-agents"><b>1. </b>Introduction to Deep Agents</a></li><ul><li><span class="title-icon "></span><a href="#resources"><b>1.1. </b>Resources</a></li><li><span class="title-icon "></span><a href="#deep-agent-&#x67B6;&#x6784;"><b>1.2. </b>Deep Agent &#x67B6;&#x6784;</a></li><ul><li><span class="title-icon "></span><a href="#&#x56DB;&#x6761;&#x80FD;&#x529B;&#x7EBF;"><b>1.2.1. </b>&#x56DB;&#x6761;&#x80FD;&#x529B;&#x7EBF;</a></li><li><span class="title-icon "></span><a href="#1-instructions--persona-&#x2192;-system-prompt"><b>1.2.2. </b>1. Instructions / Persona &#x2192; System Prompt</a></li><li><span class="title-icon "></span><a href="#2-sub-agents-&#x2192;-specialized-workers"><b>1.2.3. </b>2. Sub Agents &#x2192; Specialized Workers</a></li><li><span class="title-icon "></span><a href="#3-planning-tool-&#x2192;-to-do-list--decomposition"><b>1.2.4. </b>3. Planning Tool &#x2192; To-Do List / Decomposition</a></li><li><span class="title-icon "></span><a href="#4-file-system-&#x2192;-persistent-memory--shared-state"><b>1.2.5. </b>4. File System &#x2192; Persistent Memory / Shared State</a></li><li><span class="title-icon "></span><a href="#&#x56DB;&#x6761;&#x81C2;&#x600E;&#x4E48;&#x4E00;&#x8D77;&#x5DE5;&#x4F5C;"><b>1.2.6. </b>&#x56DB;&#x6761;&#x81C2;&#x600E;&#x4E48;&#x4E00;&#x8D77;&#x5DE5;&#x4F5C;</a></li><li><span class="title-icon "></span><a href="#mermaid-&#x8FD8;&#x539F;"><b>1.2.7. </b>Mermaid &#x8FD8;&#x539F;</a></li></ul></ul></ul></div><a href="#introduction-to-deep-agents" id="anchorNavigationExGoTop"><i class="fa fa-arrow-up"></i></a><h1 id="introduction-to-deep-agents"><a name="introduction-to-deep-agents" class="anchor-navigation-ex-anchor" href="#introduction-to-deep-agents"><i class="fa fa-link" aria-hidden="true"></i></a>1. Introduction to Deep Agents</h1>
+<h2 id="resources"><a name="resources" class="anchor-navigation-ex-anchor" href="#resources"><i class="fa fa-link" aria-hidden="true"></i></a>1.1. Resources</h2>
+<ul>
+<li><a href="https://docs.langchain.com/oss/python/deepagents/overview" target="_blank">Deep Agents overview</a></li>
+<li><a href="https://docs.langchain.com/oss/python/deepagents/customization" target="_blank">Customize Deep Agents</a></li>
+<li><a href="https://docs.langchain.com/oss/python/deepagents/context-engineering" target="_blank">Context engineering</a></li>
+<li><a href="https://docs.langchain.com/oss/python/deepagents/memory" target="_blank">Memory</a></li>
+<li><a href="https://docs.langchain.com/oss/python/deepagents/subagents" target="_blank">Subagents</a></li>
+<li><a href="subagents.html">Subagents &#x7B14;&#x8BB0;</a></li>
+</ul>
+<h2 id="deep-agent-&#x67B6;&#x6784;"><a name="deep-agent-&#x67B6;&#x6784;" class="anchor-navigation-ex-anchor" href="#deep-agent-&#x67B6;&#x6784;"><i class="fa fa-link" aria-hidden="true"></i></a>1.2. Deep Agent &#x67B6;&#x6784;</h2>
+<p><img src="images/deep_agents_02.jpg" width="80%/"></p>
+<p>&#x8FD9;&#x5F20;&#x56FE;&#x628A; <strong>Deep Agent</strong> &#x753B;&#x6210;&#x4E2D;&#x5FC3;&#xFF0C;&#x56DB;&#x5468;&#x4F38;&#x51FA;&#x56DB;&#x6761;&#x80FD;&#x529B;&#x7EBF;&#x3002;&#x5B98;&#x65B9;&#x628A; Deep Agents &#x5B9A;&#x4E49;&#x6210;&#x4E00;&#x5957; <strong>agent harness</strong>&#xFF1A;&#x5E95;&#x5C42;&#x4ECD;&#x662F;&#x5DE5;&#x5177;&#x8C03;&#x7528;&#x5FAA;&#x73AF;&#xFF0C;&#x4E0A;&#x9762;&#x518D;&#x53E0;&#x89C4;&#x5212;&#x3001;&#x865A;&#x62DF;&#x6587;&#x4EF6;&#x7CFB;&#x7EDF;&#x3001;&#x5B50; Agent &#x548C;&#x957F;&#x671F;&#x8BB0;&#x5FC6;&#xFF0C;&#x7528;&#x6765;&#x505A;&#x590D;&#x6742;&#x3001;&#x591A;&#x6B65;&#x9AA4;&#x7684;&#x5DE5;&#x4F5C;&#x3002;</p>
+<p>&#x56FE;&#x7684;&#x8BFB;&#x6CD5;&#x662F;&#xFF1A;&#x5148;&#x770B;&#x4E2D;&#x5FC3;&#x7684; <code>Deep Agent</code>&#xFF0C;&#x518D;&#x6CBF;&#x56DB;&#x6761;&#x81C2;&#x770B;&#x5B83;&#x9760;&#x4EC0;&#x4E48;&#x5E72;&#x6D3B;&#x3002;&#x7D2B;&#x8272;&#x662F;&#x8EAB;&#x4EFD;&#x548C;&#x6307;&#x4EE4;&#xFF0C;&#x7EFF;&#x8272;&#x662F;&#x59D4;&#x6D3E;&#xFF0C;&#x9EC4;&#x8272;&#x662F;&#x62C6;&#x4EFB;&#x52A1;&#xFF0C;&#x53F3;&#x4FA7;&#x7D2B;&#x8272;&#x662F;&#x6587;&#x4EF6;&#x7CFB;&#x7EDF;&#x548C;&#x8BB0;&#x5FC6;&#x3002;</p>
+<h3 id="&#x56DB;&#x6761;&#x80FD;&#x529B;&#x7EBF;"><a name="&#x56DB;&#x6761;&#x80FD;&#x529B;&#x7EBF;" class="anchor-navigation-ex-anchor" href="#&#x56DB;&#x6761;&#x80FD;&#x529B;&#x7EBF;"><i class="fa fa-link" aria-hidden="true"></i></a>1.2.1. &#x56DB;&#x6761;&#x80FD;&#x529B;&#x7EBF;</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">&#x56FE;&#x4E2D;&#x8DEF;&#x5F84;</th>
+<th style="text-align:left">&#x89E3;&#x51B3;&#x4EC0;&#x4E48;&#x95EE;&#x9898;</th>
+<th style="text-align:left">&#x5B98;&#x65B9;&#x5BF9;&#x5E94;&#x80FD;&#x529B;</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>Instructions / Persona</code> &#x2192; <code>System Prompt</code></td>
+<td style="text-align:left">&#x8FD9;&#x4E2A; Agent &#x662F;&#x8C01;&#x3001;&#x6309;&#x4EC0;&#x4E48;&#x89C4;&#x5219;&#x505A;&#x4E8B;</td>
+<td style="text-align:left"><code>system_prompt</code>&#xFF0C;&#x542F;&#x52A8;&#x65F6;&#x5199;&#x5165;&#x8F93;&#x5165;&#x4E0A;&#x4E0B;&#x6587;</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>Sub Agents</code> &#x2192; <code>Specialized Workers</code></td>
+<td style="text-align:left">&#x91CD;&#x6D3B;&#x4EA4;&#x7ED9;&#x4E13;&#x95E8;&#x7684;&#x5DE5;&#x4EBA;&#xFF0C;&#x4E3B;&#x5BF9;&#x8BDD;&#x4FDD;&#x6301;&#x5E72;&#x51C0;</td>
+<td style="text-align:left">&#x5185;&#x7F6E; <code>task</code> &#x5DE5;&#x5177;&#x548C;&#x81EA;&#x5B9A;&#x4E49;&#x5B50; Agent</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>Planning Tool</code> &#x2192; <code>To-Do List / Decomposition</code></td>
+<td style="text-align:left">&#x628A;&#x5927;&#x4EFB;&#x52A1;&#x62C6;&#x6210;&#x53EF;&#x8DDF;&#x8E2A;&#x7684;&#x5F85;&#x529E;</td>
+<td style="text-align:left">&#x53EF;&#x9009;&#x7684; <code>TodoListMiddleware</code> / <code>write_todos</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><code>File System</code> &#x2192; <code>Persistent Memory / Shared State</code></td>
+<td style="text-align:left">&#x4E2D;&#x95F4;&#x7ED3;&#x679C;&#x3001;&#x957F;&#x671F;&#x8BB0;&#x5FC6;&#x3001;&#x4E3B; Agent &#x548C;&#x5B50; Agent &#x5171;&#x4EAB;&#x72B6;&#x6001;</td>
+<td style="text-align:left">&#x865A;&#x62DF;&#x6587;&#x4EF6;&#x7CFB;&#x7EDF;&#x3001;backends&#x3001;<code>AGENTS.md</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="1-instructions--persona-&#x2192;-system-prompt"><a name="1-instructions--persona-&#x2192;-system-prompt" class="anchor-navigation-ex-anchor" href="#1-instructions--persona-&#x2192;-system-prompt"><i class="fa fa-link" aria-hidden="true"></i></a>1.2.2. 1. Instructions / Persona &#x2192; System Prompt</h3>
+<p>&#x6700;&#x4E0A;&#x9762;&#x8FD9;&#x6761;&#x81C2;&#x4ECE; <code>Instructions / Persona</code> &#x8FDE;&#x5230; <code>System Prompt</code>&#xFF0C;&#x518D;&#x8FDB;&#x5165;&#x4E2D;&#x5FC3;&#x7684; Deep Agent&#x3002;</p>
+<p><code>Instructions / Persona</code> &#x662F;&#x4EBA;&#x7ED9; Agent &#x7684;&#x89D2;&#x8272;&#x8BBE;&#x5B9A;&#xFF1A;&#x5B83;&#x662F;&#x7814;&#x7A76;&#x52A9;&#x624B;&#x3001;&#x7F16;&#x7801;&#x52A9;&#x624B;&#xFF0C;&#x8FD8;&#x662F;&#x67D0;&#x4E2A;&#x4E1A;&#x52A1;&#x91CC;&#x7684;&#x534F;&#x8C03;&#x8005;&#x3002;<code>System Prompt</code> &#x662F;&#x8FD9;&#x4EFD;&#x8BBE;&#x5B9A;&#x771F;&#x6B63;&#x8FDB;&#x5165;&#x6A21;&#x578B;&#x7684;&#x5730;&#x65B9;&#x3002;<code>create_deep_agent</code> &#x7528; <code>system_prompt=</code> &#x4F20;&#x5165;&#x81EA;&#x5B9A;&#x4E49;&#x6307;&#x4EE4;&#xFF1B;&#x8FD0;&#x884C;&#x65F6;&#xFF0C;&#x8FD9;&#x4EFD;&#x6307;&#x4EE4;&#x4F1A;&#x548C;&#x5185;&#x7F6E;&#x7684;&#x6587;&#x4EF6;&#x7CFB;&#x7EDF;&#x8BF4;&#x660E;&#x3001;&#x5B50; Agent &#x8BF4;&#x660E;&#x62FC;&#x5728;&#x4E00;&#x8D77;&#xFF0C;&#x6210;&#x4E3A; Agent &#x542F;&#x52A8;&#x65F6;&#x7684;&#x8F93;&#x5165;&#x4E0A;&#x4E0B;&#x6587;&#x3002;</p>
+<p>&#x5B98;&#x65B9;&#x793A;&#x4F8B;&#x91CC;&#x6700;&#x7B80;&#x5355;&#x7684;&#x5199;&#x6CD5;&#x662F;&#xFF1A;</p>
+<pre class="language-"><code class="lang-python"><span class="token keyword">from</span> deepagents <span class="token keyword">import</span> create_deep_agent
+
+agent <span class="token operator">=</span> create_deep_agent<span class="token punctuation">(</span>
+    model<span class="token operator">=</span><span class="token string">&quot;openai:gpt-6.1-sol&quot;</span><span class="token punctuation">,</span>
+    system_prompt<span class="token operator">=</span><span class="token string">&quot;You are a helpful assistant&quot;</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+</code></pre>
+<p>&#x8BB0;&#x5FC6;&#x6587;&#x4EF6; <code>AGENTS.md</code>&#x3001;skills&#x3001;&#x5DE5;&#x5177;&#x8BF4;&#x660E;&#x4E5F;&#x4F1A;&#x8FDB;&#x5165;&#x8FD9;&#x4EFD;&#x542F;&#x52A8;&#x4E0A;&#x4E0B;&#x6587;&#x3002;System Prompt &#x7BA1;&#x7684;&#x662F;&#x201C;&#x5B83;&#x662F;&#x8C01;&#x3001;&#x600E;&#x4E48;&#x505A;&#x4E8B;&#x201D;&#xFF0C;&#x540E;&#x9762;&#x4E09;&#x6761;&#x81C2;&#x7BA1;&#x7684;&#x662F;&#x201C;&#x5B83;&#x80FD;&#x62C6;&#x4EFB;&#x52A1;&#x3001;&#x6D3E;&#x5DE5;&#x4EBA;&#x3001;&#x628A;&#x72B6;&#x6001;&#x5199;&#x5230;&#x6587;&#x4EF6;&#x91CC;&#x201D;&#x3002;</p>
+<h3 id="2-sub-agents-&#x2192;-specialized-workers"><a name="2-sub-agents-&#x2192;-specialized-workers" class="anchor-navigation-ex-anchor" href="#2-sub-agents-&#x2192;-specialized-workers"><i class="fa fa-link" aria-hidden="true"></i></a>1.2.3. 2. Sub Agents &#x2192; Specialized Workers</h3>
+<p>&#x5DE6;&#x8FB9;&#x8FD9;&#x6761;&#x81C2;&#x4ECE;&#x4E2D;&#x5FC3;&#x8FDE;&#x5230; <code>Sub Agents</code>&#xFF0C;&#x518D;&#x8FDE;&#x5230; <code>Specialized Workers</code>&#x3002;</p>
+<p>Deep Agent &#x81EA;&#x5DF1;&#x505A;&#x9AD8;&#x5C42;&#x534F;&#x8C03;&#x3002;&#x9047;&#x5230;&#x591A;&#x6B65;&#x9AA4;&#x3001;&#x4F1A;&#x628A;&#x4E0A;&#x4E0B;&#x6587;&#x6491;&#x6EE1;&#x7684;&#x5DE5;&#x4F5C;&#xFF0C;&#x5B83;&#x901A;&#x8FC7;&#x5185;&#x7F6E;&#x7684; <code>task</code> &#x5DE5;&#x5177;&#x62C9;&#x8D77;&#x5B50; Agent&#x3002;&#x5B50; Agent &#x5728;&#x9694;&#x79BB;&#x7684;&#x4E0A;&#x4E0B;&#x6587;&#x91CC;&#x5E72;&#x6D3B;&#xFF0C;&#x505A;&#x5B8C;&#x53EA;&#x628A;&#x4E00;&#x4EFD;&#x6700;&#x7EC8;&#x7ED3;&#x679C;&#x4EA4;&#x56DE;&#x6765;&#x3002;&#x56FE;&#x91CC;&#x7684; <code>Specialized Workers</code> &#x5C31;&#x662F;&#x8FD9;&#x4E9B;&#x4E13;&#x95E8;&#x5DE5;&#x4EBA;&#xFF0C;&#x4F8B;&#x5982;&#x7814;&#x7A76;&#x3001;&#x5199;&#x4EE3;&#x7801;&#x3001;&#x5904;&#x7406;&#x4E00;&#x822C;&#x4E8B;&#x52A1;&#x3002;</p>
+<p>&#x59D4;&#x6D3E;&#x6D41;&#x7A0B;&#x3001;&#x5B57;&#x5178;&#x914D;&#x7F6E;&#x548C;&#x4E0A;&#x4E0B;&#x6587;&#x9694;&#x79BB;&#x89C1; <a href="subagents.html">Subagents</a>&#x3002;</p>
+<h3 id="3-planning-tool-&#x2192;-to-do-list--decomposition"><a name="3-planning-tool-&#x2192;-to-do-list--decomposition" class="anchor-navigation-ex-anchor" href="#3-planning-tool-&#x2192;-to-do-list--decomposition"><i class="fa fa-link" aria-hidden="true"></i></a>1.2.4. 3. Planning Tool &#x2192; To-Do List / Decomposition</h3>
+<p>&#x4E0B;&#x9762;&#x8FD9;&#x6761;&#x81C2;&#x4ECE;&#x4E2D;&#x5FC3;&#x8FDE;&#x5230; <code>Planning Tool</code>&#xFF0C;&#x518D;&#x8FDE;&#x5230; <code>To-Do List / Decomposition</code>&#x3002;</p>
+<p><code>Decomposition</code> &#x662F;&#x628A;&#x5927;&#x4EFB;&#x52A1;&#x62C6;&#x5F00;&#x3002;<code>To-Do List</code> &#x662F;&#x62C6;&#x5B8C;&#x4E4B;&#x540E;&#x7684;&#x7ED3;&#x6784;&#x5316;&#x6E05;&#x5355;&#xFF0C;&#x6761;&#x76EE;&#x53EF;&#x4EE5;&#x662F; <code>pending</code>&#x3001;<code>in_progress</code>&#x3001;<code>completed</code>&#xFF0C;&#x5E76;&#x4FDD;&#x5B58;&#x5728; Agent state &#x91CC;&#x3002;&#x524D;&#x7AEF;&#x5982;&#x679C;&#x8981;&#x663E;&#x793A;&#x8FDB;&#x5EA6;&#xFF0C;&#x8BFB;&#x7684;&#x5C31;&#x662F;&#x8FD9;&#x4EFD;&#x72B6;&#x6001;&#x3002;</p>
+<p>&#x5B98;&#x65B9;&#x4ECE; v0.7 &#x8D77;&#x628A;&#x4EFB;&#x52A1;&#x89C4;&#x5212;&#x6539;&#x6210;&#x53EF;&#x9009;&#x80FD;&#x529B;&#x3002;&#x9700;&#x8981;&#x65F6;&#x628A; <code>TodoListMiddleware</code> &#x4F20;&#x7ED9; <code>create_deep_agent</code>&#xFF0C;Agent &#x624D;&#x4F1A;&#x62FF;&#x5230; <code>write_todos</code> &#x5DE5;&#x5177;&#xFF1A;</p>
+<pre class="language-"><code class="lang-python"><span class="token keyword">from</span> deepagents <span class="token keyword">import</span> create_deep_agent
+<span class="token keyword">from</span> langchain<span class="token punctuation">.</span>agents<span class="token punctuation">.</span>middleware <span class="token keyword">import</span> TodoListMiddleware
+
+agent <span class="token operator">=</span> create_deep_agent<span class="token punctuation">(</span>
+    model<span class="token operator">=</span><span class="token string">&quot;openai:gpt-6.1-sol&quot;</span><span class="token punctuation">,</span>
+    middleware<span class="token operator">=</span><span class="token punctuation">[</span>TodoListMiddleware<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+</code></pre>
+<p>&#x8FD9;&#x6761;&#x81C2;&#x9002;&#x5408;&#x957F;&#x4EFB;&#x52A1;&#x3001;&#x591A;&#x6B65;&#x9AA4;&#x4EFB;&#x52A1;&#xFF0C;&#x4EE5;&#x53CA;&#x9700;&#x8981;&#x5728;&#x754C;&#x9762;&#x4E0A;&#x770B;&#x5230;&#x8FDB;&#x5EA6;&#x7684;&#x573A;&#x666F;&#x3002;&#x7B80;&#x5355;&#x7684;&#x5355;&#x6B65;&#x95EE;&#x7B54;&#x53EF;&#x4EE5;&#x4E0D;&#x6253;&#x5F00;&#x89C4;&#x5212;&#x3002;</p>
+<h3 id="4-file-system-&#x2192;-persistent-memory--shared-state"><a name="4-file-system-&#x2192;-persistent-memory--shared-state" class="anchor-navigation-ex-anchor" href="#4-file-system-&#x2192;-persistent-memory--shared-state"><i class="fa fa-link" aria-hidden="true"></i></a>1.2.5. 4. File System &#x2192; Persistent Memory / Shared State</h3>
+<p>&#x53F3;&#x8FB9;&#x8FD9;&#x6761;&#x81C2;&#x4ECE;&#x4E2D;&#x5FC3;&#x8FDE;&#x5230; <code>File System</code>&#xFF0C;&#x518D;&#x8FDE;&#x5230; <code>Persistent Memory / Shared State</code>&#x3002;</p>
+<p>Deep Agents &#x7ED9; Agent &#x4E00;&#x5957;&#x865A;&#x62DF;&#x6587;&#x4EF6;&#x7CFB;&#x7EDF;&#x3002;Agent &#x7528; <code>ls</code>&#x3001;<code>read_file</code>&#x3001;<code>write_file</code>&#x3001;<code>edit_file</code>&#x3001;<code>glob</code>&#x3001;<code>grep</code> &#x8FD9;&#x4E9B;&#x5DE5;&#x5177;&#x8BFB;&#x5199;&#x6587;&#x4EF6;&#x3002;&#x540E;&#x7AEF;&#x53EF;&#x4EE5;&#x662F;&#x5185;&#x5B58; state&#x3001;&#x672C;&#x5730;&#x78C1;&#x76D8;&#x3001;LangGraph store&#xFF0C;&#x6216;&#x6309;&#x8DEF;&#x5F84;&#x8DEF;&#x7531;&#x7684;&#x7EC4;&#x5408;&#x540E;&#x7AEF;&#x3002;</p>
+<p>&#x6587;&#x4EF6;&#x7CFB;&#x7EDF;&#x540C;&#x65F6;&#x627F;&#x62C5;&#x4E09;&#x4EF6;&#x4E8B;&#xFF1A;</p>
+<ul>
+<li><strong>&#x5DE5;&#x4F5C;&#x8349;&#x7A3F;</strong>&#xFF1A;&#x641C;&#x7D22;&#x7ED3;&#x679C;&#x3001;&#x4E2D;&#x95F4;&#x7B14;&#x8BB0;&#x3001;&#x751F;&#x6210;&#x7684;&#x4EE3;&#x7801;&#x5148;&#x5199;&#x6210;&#x6587;&#x4EF6;&#xFF0C;&#x907F;&#x514D;&#x6574;&#x6BB5;&#x585E;&#x8FDB;&#x5BF9;&#x8BDD;&#x3002;</li>
+<li><strong>&#x5171;&#x4EAB;&#x72B6;&#x6001;</strong>&#xFF1A;&#x4E3B; Agent &#x548C;&#x5B50; Agent &#x53EF;&#x4EE5;&#x901A;&#x8FC7;&#x540C;&#x4E00;&#x5957;&#x6587;&#x4EF6;&#x4EA4;&#x6362;&#x6750;&#x6599;&#x3002;&#x5B50; Agent &#x4EA4;&#x56DE;&#x7684;&#x662F;&#x6458;&#x8981;&#xFF0C;&#x7EC6;&#x8282;&#x7559;&#x5728;&#x6587;&#x4EF6;&#x91CC;&#x3002;</li>
+<li><strong>&#x6301;&#x4E45;&#x8BB0;&#x5FC6;</strong>&#xFF1A;&#x8DE8;&#x4F1A;&#x8BDD;&#x7684;&#x504F;&#x597D;&#x3001;&#x7EA6;&#x5B9A;&#x3001;&#x9879;&#x76EE;&#x8BF4;&#x660E;&#x5199;&#x5728; <code>AGENTS.md</code> &#x8FD9;&#x7C7B;&#x8BB0;&#x5FC6;&#x6587;&#x4EF6;&#x91CC;&#xFF0C;&#x4E0B;&#x6B21;&#x542F;&#x52A8;&#x518D;&#x8BFB;&#x56DE;&#x6765;&#x3002;</li>
+</ul>
+<p>&#x56FE;&#x4E0A;&#x7684; <code>Persistent Memory / Shared State</code> &#x8BF4;&#x7684;&#x5C31;&#x662F;&#x8FD9;&#x5C42;&#xFF1A;&#x5BF9;&#x8BDD;&#x6D88;&#x606F;&#x4F1A;&#x6DA8;&#x3001;&#x4F1A;&#x538B;&#x7F29;&#xFF0C;&#x6587;&#x4EF6;&#x91CC;&#x7684;&#x72B6;&#x6001;&#x53EF;&#x4EE5;&#x7559;&#x4E0B;&#x6765;&#xFF0C;&#x4E5F;&#x53EF;&#x4EE5;&#x88AB;&#x591A;&#x4E2A;&#x5DE5;&#x4EBA;&#x5171;&#x7528;&#x3002;</p>
+<h3 id="&#x56DB;&#x6761;&#x81C2;&#x600E;&#x4E48;&#x4E00;&#x8D77;&#x5DE5;&#x4F5C;"><a name="&#x56DB;&#x6761;&#x81C2;&#x600E;&#x4E48;&#x4E00;&#x8D77;&#x5DE5;&#x4F5C;" class="anchor-navigation-ex-anchor" href="#&#x56DB;&#x6761;&#x81C2;&#x600E;&#x4E48;&#x4E00;&#x8D77;&#x5DE5;&#x4F5C;"><i class="fa fa-link" aria-hidden="true"></i></a>1.2.6. &#x56DB;&#x6761;&#x81C2;&#x600E;&#x4E48;&#x4E00;&#x8D77;&#x5DE5;&#x4F5C;</h3>
+<p>&#x4E00;&#x6B21;&#x5178;&#x578B;&#x7684;&#x957F;&#x4EFB;&#x52A1;&#x4F1A;&#x540C;&#x65F6;&#x7528;&#x5230;&#x56DB;&#x6761;&#x81C2;&#xFF1A;</p>
+<ol>
+<li><code>System Prompt</code> &#x89C4;&#x5B9A;&#x89D2;&#x8272;&#x548C;&#x4EA4;&#x4ED8;&#x6807;&#x51C6;&#x3002;</li>
+<li><code>Planning Tool</code> &#x628A;&#x76EE;&#x6807;&#x62C6;&#x6210;&#x5F85;&#x529E;&#x3002;</li>
+<li>&#x4E3B; Agent &#x6309;&#x5F85;&#x529E;&#x8C03;&#x7528; <code>task</code>&#xFF0C;&#x628A;&#x7814;&#x7A76;&#x3001;&#x5199;&#x4EE3;&#x7801;&#x8FD9;&#x7C7B;&#x91CD;&#x6D3B;&#x4EA4;&#x7ED9; <code>Specialized Workers</code>&#x3002;</li>
+<li>&#x5DE5;&#x4EBA;&#x628A;&#x8FC7;&#x7A0B;&#x6750;&#x6599;&#x5199;&#x8FDB; <code>File System</code>&#xFF0C;&#x53EA;&#x628A;&#x6458;&#x8981;&#x4EA4;&#x56DE;&#x4E3B;&#x5BF9;&#x8BDD;&#xFF1B;&#x9700;&#x8981;&#x8DE8;&#x4F1A;&#x8BDD;&#x8BB0;&#x4F4F;&#x7684;&#x5185;&#x5BB9;&#x518D;&#x5199;&#x5165;&#x6301;&#x4E45;&#x8BB0;&#x5FC6;&#x3002;</li>
+</ol>
+<h3 id="mermaid-&#x8FD8;&#x539F;"><a name="mermaid-&#x8FD8;&#x539F;" class="anchor-navigation-ex-anchor" href="#mermaid-&#x8FD8;&#x539F;"><i class="fa fa-link" aria-hidden="true"></i></a>1.2.7. Mermaid &#x8FD8;&#x539F;</h3>
+<div class="mermaid">
+graph TB
+    Persona[Instructions / Persona] --&gt; Prompt[System Prompt]
+    Prompt --&gt; Agent((Deep Agent))
+    Agent --&gt; Sub[Sub Agents]
+    Sub --&gt; Workers[Specialized Workers]
+    Agent --&gt; Plan[Planning Tool]
+    Plan --&gt; Todos[To-Do List / Decomposition]
+    Agent --&gt; FS[File System]
+    FS --&gt; Memory[Persistent Memory / Shared State]
+</div>
+
+<p>&#x66F4;&#x65B0;&#x65E5;&#x671F;&#xFF1A;12/24/2026</p>
+ <link rel="stylesheet" type="text/css" href="https://storage.googleapis.com/app.klipse.tech/css/codemirror.css"> <script>     window.klipse_settings = {         selector: ".language-klipse, .lang-eval-clojure",         selector_eval_js: ".lang-eval-js",         selector_eval_python_client: ".lang-eval-python",         selector_eval_php: ".lang-eval-php",         selector_eval_scheme: ".lang-eval-scheme",         selector_eval_ruby: ".lang-eval-ruby",         selector_reagent: ".lang-reagent",        selector_google_charts: ".lang-google-chart",        selector_es2017: ".lang-eval-es2017",        selector_jsx: ".lang-eval-jsx",        selector_transpile_jsx: ".lang-transpile-jsx",        selector_render_jsx: ".lang-render-jsx",        selector_react: ".lang-react",        selector_eval_markdown: ".lang-render-markdown",        selector_eval_lambdaway: ".lang-render-lambdaway",        selector_eval_cpp: ".lang-eval-cpp",        selector_eval_html: ".lang-render-html",        selector_sql: ".lang-eval-sql",        selector_brainfuck: "lang-eval-brainfuck",        selector_js: ".lang-transpile-cljs"    }; </script> <script src="https://storage.googleapis.com/app.klipse.tech/plugin/js/klipse_plugin.js"></script>
+<script>console.log("plugin-popup....");document.onclick = function(e){ e.target.tagName === "IMG" && window.open(e.target.src,e.target.src)}</script><style>img{cursor:pointer}</style>
+                                
+                                </section>
+                            
+    </div>
+    <div class="search-results">
+        <div class="has-results">
+            
+            <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+            <ul class="search-results-list"></ul>
+            
+        </div>
+        <div class="no-results">
+            
+            <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+            
+        </div>
+    </div>
+</div>
+
+                        </div>
+                    </div>
+                
+            </div>
+
+            
+                
+                
+                <a href="subagents.html" class="navigation navigation-next navigation-unique" aria-label="Next page: Subagents">
+                    <i class="fa fa-angle-right"></i>
+                </a>
+                
+            
+        
+    </div>
+
+    <script>
+        var gitbook = gitbook || [];
+        gitbook.push(function() {
+            gitbook.page.hasChanged({"page":{"title":"Introduction to Deep Agents","level":"1.1.5.1","depth":3,"next":{"title":"Subagents","level":"1.1.5.2","depth":3,"path":"pages/deep_agents/subagents.md","ref":"pages/deep_agents/subagents.md","articles":[]},"previous":{"title":"Deep Agents","level":"1.1.5","depth":2,"ref":"","articles":[{"title":"Introduction to Deep Agents","level":"1.1.5.1","depth":3,"path":"pages/deep_agents/introduction.md","ref":"pages/deep_agents/introduction.md","articles":[]},{"title":"Subagents","level":"1.1.5.2","depth":3,"path":"pages/deep_agents/subagents.md","ref":"pages/deep_agents/subagents.md","articles":[]},{"title":"Hybrid RAG","level":"1.1.5.3","depth":3,"path":"pages/deep_agents/hybrid_rag.md","ref":"pages/deep_agents/hybrid_rag.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["-highlight","-lunr","-search","search-pro","-sharing","chapter-fold","flexible-alerts","prism","expandable-chapters-small","expandable-chapters","github","splitter","copy-code-button","klipse","popup","hide-element","simple-mind-map","mermaid-gb3","anchor-navigation-ex","statistics"],"styles":{"pdf":"./styles/pdf.css","website":"./styles/website.css"},"pluginsConfig":{"chapter-fold":{},"prism":{"css":["prismjs/themes/prism.css"]},"statistics":{"bd_url":"https://hm.baidu.com/hm.js","cnzz_url":"https://s95.cnzz.com/z_stat.php","google_url":"https://www.googletagmanager.com/gtag/js","bd_token":"f2185c597b86bd4be32b1fc0d26bdee5"},"github":{"url":"https://github.com/chenchangqing"},"splitter":{},"search-pro":{},"popup":{},"hide-element":{"elements":[".summary .gitbook-link"]},"fontsettings":{"theme":"sepia","family":"sans","size":1},"mermaid-gb3":{},"anchor-navigation-ex":{"showLevel":true,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"expandable-chapters-small":{},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"copy-code-button":{},"klipse":{"myConfigKey":"it's the default value"},"simple-mind-map":{"type":"markdown","preset":"default","linkShape":"diagonal","autoFit":true,"style":{}},"theme-default":{"styles":{"pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css","website":"styles/website.css"},"showLevel":false},"expandable-chapters":{}},"theme":"default","author":"陈长青","pdf":{"pageBreaksBefore":"/","headerTemplate":null,"paperSize":"a4","margin":{"right":0,"left":0,"top":0,"bottom":0},"fontSize":14,"fontFamily":"Arial","footerTemplate":null,"chapterMark":"pagebreak","pageNumbers":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"isbn":"","variables":{},"title":"技术博客","language":"zh-hans","links":{},"gitbook":"*","description":"每天进步一点点","extension":null},"file":{"path":"pages/deep_agents/introduction.md","mtime":"2026-12-24T03:33:10.680Z","type":"markdown"},"gitbook":{"version":"3.2.3","time":"2026-12-24T03:33:12.531Z"},"basePath":"../..","book":{"language":""}});
+        });
+    </script>
+</div>
+
+        
+    
+    <script src="../../gitbook/gitbook.js"></script>
+    <script src="../../gitbook/theme.js"></script>
+    
+        
+        <script src="../../gitbook/gitbook-plugin-search-pro/jquery.mark.min.js"></script>
+        
+    
+        
+        <script src="../../gitbook/gitbook-plugin-search-pro/search.js"></script>
+        
+    
+        
+        <script src="../../gitbook/gitbook-plugin-chapter-fold/chapter-fold.js"></script>
+        
+    
+        
+        <script src="../../gitbook/gitbook-plugin-flexible-alerts/plugin.js"></script>
+        
+    
+        
+        <script src="../../gitbook/gitbook-plugin-expandable-chapters-small/expandable-chapters-small.js"></script>
+        
+    
+        
+        <script src="../../gitbook/gitbook-plugin-expandable-chapters/expandable-chapters.js"></script>
+        
+    
+        
+        <script src="../../gitbook/gitbook-plugin-github/plugin.js"></script>
+        
+    
+        
+        <script src="../../gitbook/gitbook-plugin-splitter/splitter.js"></script>
+        
+    
+        
+        <script src="../../gitbook/gitbook-plugin-copy-code-button/toggle.js"></script>
+        
+    
+        
+        <script src="../../gitbook/gitbook-plugin-hide-element/plugin.js"></script>
+        
+    
+        
+        <script src="../../gitbook/gitbook-plugin-simple-mind-map/bundle.js"></script>
+        
+    
+        
+        <script src="../../gitbook/gitbook-plugin-mermaid-gb3/book/plugin.js"></script>
+        
+    
+        
+        <script src="../../gitbook/gitbook-plugin-statistics/statistics.js"></script>
+        
+    
+        
+        <script src="../../gitbook/gitbook-plugin-fontsettings/fontsettings.js"></script>
+        
+    
+
+    <script src="../../gitbook/gitbook-plugin-mermaid-gb3/mermaid/mermaid.min.js"></script>
+
+    </body>
+</html>
+
