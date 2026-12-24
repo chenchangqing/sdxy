@@ -8,6 +8,9 @@
 * [remotion-dev/skills](https://github.com/remotion-dev/skills)
 * [Skills CLI](https://github.com/vercel-labs/skills)
 * [Introduction to Deep Agents](introduction.md)
+* [SkillsMiddleware 源码：before_agent、_list_skills、wrap_model_call](skills_middleware.md)
+* [安装 LangSmith](langsmith.md)
+* [在 LangSmith 里看 Skills 加载](langsmith_skills.md)
 
 ## Skills 是什么
 
@@ -27,6 +30,62 @@ Deep Agents Code 启动时会从这些目录发现 skills：
 ```
 
 社区 skill 可以用 Vercel 的 Skills CLI 安装。本次记录的是把 Remotion 官方 skills 装到本机全局目录。
+
+## SkillsMiddleware 怎么跑
+
+<img src="images/skills_middleware_flow.jpg" width=55%/>
+
+这张图画的是挂上 `SkillsMiddleware` 之后，一次会话里 skills 怎么进入 Agent 循环。橙色两步是中间件自己做的事，蓝色是原来的模型调用和工具循环。
+
+图的读法是：从上往下先看启动，再看每一轮模型调用。`before_agent` 只跑一次；后面每次发给模型之前，都会再走一遍 `wrap_model_call`。
+
+### 图中节点
+
+1. **`Session Start`**
+   会话开始。此时模型还没看到任何 skill。
+
+2. **`before_agent: Load skills from backend, store in state (runs once)`**
+   Agent 真正执行前，中间件从 backend 扫描 skill 目录，读每份 `SKILL.md` 的 frontmatter，把索引写进 state。图上写明 `runs once`：同一条线程里默认只扫一次，后面几轮直接用已经存好的 `skills_metadata`。
+
+3. **`wrap_model_call: Format skills metadata, inject into system prompt`**
+   每次调用模型之前，中间件把 skill 名称、描述和路径整理成 Skills System，拼进系统提示。这一步送进去的是索引。完整 `SKILL.md` 仍留在文件里。
+
+4. **`LLM Call`**
+   模型带着更新后的系统提示做这一轮推理。任务对上某个 skill 的描述时，它会决定去读对应路径。
+
+5. **`Tool call?`**
+   看模型这一轮要不要调工具。读 skill 文件用的就是普通的 `read_file`，也走这条分支。
+
+6. **`Yes` → `Execute Tool`**
+   执行工具。如果这次读的是某份 `SKILL.md`，完整说明就进入对话。执行完后，箭头回到 `wrap_model_call`，下一轮再带着新的对话去调模型。
+
+7. **`No` → `Final Response`**
+   模型不再调工具，这一轮结束，把最终回答交回用户。
+
+左边那条回环是关键：工具跑完后回到的是 `wrap_model_call`，不会重新跑 `before_agent`。所以 skill 目录只在启动时扫一次，而系统提示会在每一轮模型调用前重新注入。
+
+对应到渐进披露：
+
+| 阶段 | 图上的位置 | 模型拿到什么 |
+| :--- | :--- | :--- |
+| 发现 | `before_agent` | 还没进模型，索引先写进 state |
+| 注入 | `wrap_model_call` | 名称、描述、路径 |
+| 展开 | `Execute Tool` 里的 `read_file` | 完整 `SKILL.md` 和附属文件 |
+
+源码里 `before_agent`、`_list_skills`、`wrap_model_call` 各自做什么，见 [SkillsMiddleware 源码](skills_middleware.md)。追踪里这两步长什么样，见 [在 LangSmith 里看 Skills 加载](langsmith_skills.md)。
+
+### Mermaid 还原
+
+```mermaid
+graph TB
+    Start[Session Start] --> Before["before_agent: Load skills from backend, store in state"]
+    Before --> Wrap["wrap_model_call: Format skills metadata, inject into system prompt"]
+    Wrap --> LLM[LLM Call]
+    LLM --> Tool{Tool call?}
+    Tool -->|Yes| Exec[Execute Tool]
+    Exec --> Wrap
+    Tool -->|No| Final[Final Response]
+```
 
 ## 安装 Remotion Skills
 

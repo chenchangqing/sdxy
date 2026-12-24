@@ -9,6 +9,10 @@
 * [Subagents](https://docs.langchain.com/oss/python/deepagents/subagents)
 * [LangChain Deep Agents Blog](https://www.langchain.com/blog/deep-agents)
 * [Subagents 笔记](subagents.md)
+* [Deep Agents Skills](skills.md)
+* [SkillsMiddleware 源码：before_agent、_list_skills、wrap_model_call](skills_middleware.md)
+* [安装 LangSmith](langsmith.md)
+* [在 LangSmith 里看 Skills 加载](langsmith_skills.md)
 
 ## Deep Agent 架构
 

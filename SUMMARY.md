@@ -36,6 +36,9 @@
         * [Subagents](pages/deep_agents/subagents.md)
         * [Hybrid RAG](pages/deep_agents/hybrid_rag.md)
         * [Deep Agents Skills](pages/deep_agents/skills.md)
+        * [SkillsMiddleware 源码：before_agent、_list_skills、wrap_model_call](pages/deep_agents/skills_middleware.md)
+        * [安装 LangSmith](pages/deep_agents/langsmith.md)
+        * [在 LangSmith 里看 Skills 加载](pages/deep_agents/langsmith_skills.md)
 * Apple
     * [数据库迁移](pages/apple/db.md)
     * [Gitbook](pages/apple/gitbook.md)
