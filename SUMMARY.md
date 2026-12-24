@@ -31,6 +31,10 @@
         * [Server, client and host](pages/mcp/server_client_and_host.md)
         * [Building MCP Servers and Clients with LangChain](pages/mcp/building_mcp_servers_and_clients_with_langchain.md)
         * [Deploying Our MCP Server to the Cloud with FastMCP Gateway](pages/mcp/deploying_mcp.md)
+    * Deep Agents
+        * [Introduction to Deep Agents](pages/deep_agents/introduction.md)
+        * [Subagents](pages/deep_agents/subagents.md)
+        * [Hybrid RAG](pages/deep_agents/hybrid_rag.md)
 * Apple
     * [数据库迁移](pages/apple/db.md)
     * [Gitbook](pages/apple/gitbook.md)
