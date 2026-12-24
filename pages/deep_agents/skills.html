@@ -83,6 +83,8 @@
     <link rel="shortcut icon" href="../../gitbook/images/favicon.ico" type="image/x-icon">
 
     
+    <link rel="next" href="skills_middleware.html" />
+    
     
     <link rel="prev" href="hybrid_rag.html" />
     
@@ -600,6 +602,45 @@
             
                     
                     Deep Agents Skills
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.5.5" data-path="skills_middleware.html">
+            
+                <a href="skills_middleware.html">
+            
+                    
+                    SkillsMiddleware 源码：before_agent、_list_skills、wrap_model_call
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.5.6" data-path="langsmith.html">
+            
+                <a href="langsmith.html">
+            
+                    
+                    安装 LangSmith
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.1.5.7" data-path="langsmith_skills.html">
+            
+                <a href="langsmith_skills.html">
+            
+                    
+                    在 LangSmith 里看 Skills 加载
             
                 </a>
             
@@ -4246,7 +4287,7 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <div id="anchor-navigation-ex-navbar"><i class="fa fa-navicon"></i><ul><li><span class="title-icon "></span><a href="#deep-agents-skills"><b>1. </b>Deep Agents Skills</a></li><ul><li><span class="title-icon "></span><a href="#resources"><b>1.1. </b>Resources</a></li><li><span class="title-icon "></span><a href="#skills-&#x662F;&#x4EC0;&#x4E48;"><b>1.2. </b>Skills &#x662F;&#x4EC0;&#x4E48;</a></li><li><span class="title-icon "></span><a href="#&#x5B89;&#x88C5;-remotion-skills"><b>1.3. </b>&#x5B89;&#x88C5; Remotion Skills</a></li><ul><li><span class="title-icon "></span><a href="#1-&#x7B2C;&#x4E00;&#x6B21;-clone-&#x8D85;&#x65F6;"><b>1.3.1. </b>1. &#x7B2C;&#x4E00;&#x6B21; clone &#x8D85;&#x65F6;</a></li><li><span class="title-icon "></span><a href="#2-&#x4EA4;&#x4E92;&#x9009;&#x62E9;"><b>1.3.2. </b>2. &#x4EA4;&#x4E92;&#x9009;&#x62E9;</a></li><li><span class="title-icon "></span><a href="#3-&#x5B89;&#x5168;&#x626B;&#x63CF;"><b>1.3.3. </b>3. &#x5B89;&#x5168;&#x626B;&#x63CF;</a></li><li><span class="title-icon "></span><a href="#4-&#x5B89;&#x88C5;&#x7ED3;&#x679C;"><b>1.3.4. </b>4. &#x5B89;&#x88C5;&#x7ED3;&#x679C;</a></li></ul><li><span class="title-icon "></span><a href="#&#x968F;&#x540E;&#x5B89;&#x88C5;-find-skills"><b>1.4. </b>&#x968F;&#x540E;&#x5B89;&#x88C5; find-skills</a></li></ul></ul></div><a href="#deep-agents-skills" id="anchorNavigationExGoTop"><i class="fa fa-arrow-up"></i></a><h1 id="deep-agents-skills"><a name="deep-agents-skills" class="anchor-navigation-ex-anchor" href="#deep-agents-skills"><i class="fa fa-link" aria-hidden="true"></i></a>1. Deep Agents Skills</h1>
+                                <div id="anchor-navigation-ex-navbar"><i class="fa fa-navicon"></i><ul><li><span class="title-icon "></span><a href="#deep-agents-skills"><b>1. </b>Deep Agents Skills</a></li><ul><li><span class="title-icon "></span><a href="#resources"><b>1.1. </b>Resources</a></li><li><span class="title-icon "></span><a href="#skills-&#x662F;&#x4EC0;&#x4E48;"><b>1.2. </b>Skills &#x662F;&#x4EC0;&#x4E48;</a></li><li><span class="title-icon "></span><a href="#skillsmiddleware-&#x600E;&#x4E48;&#x8DD1;"><b>1.3. </b>SkillsMiddleware &#x600E;&#x4E48;&#x8DD1;</a></li><ul><li><span class="title-icon "></span><a href="#&#x56FE;&#x4E2D;&#x8282;&#x70B9;"><b>1.3.1. </b>&#x56FE;&#x4E2D;&#x8282;&#x70B9;</a></li><li><span class="title-icon "></span><a href="#mermaid-&#x8FD8;&#x539F;"><b>1.3.2. </b>Mermaid &#x8FD8;&#x539F;</a></li></ul><li><span class="title-icon "></span><a href="#&#x5B89;&#x88C5;-remotion-skills"><b>1.4. </b>&#x5B89;&#x88C5; Remotion Skills</a></li><ul><li><span class="title-icon "></span><a href="#1-&#x7B2C;&#x4E00;&#x6B21;-clone-&#x8D85;&#x65F6;"><b>1.4.1. </b>1. &#x7B2C;&#x4E00;&#x6B21; clone &#x8D85;&#x65F6;</a></li><li><span class="title-icon "></span><a href="#2-&#x4EA4;&#x4E92;&#x9009;&#x62E9;"><b>1.4.2. </b>2. &#x4EA4;&#x4E92;&#x9009;&#x62E9;</a></li><li><span class="title-icon "></span><a href="#3-&#x5B89;&#x5168;&#x626B;&#x63CF;"><b>1.4.3. </b>3. &#x5B89;&#x5168;&#x626B;&#x63CF;</a></li><li><span class="title-icon "></span><a href="#4-&#x5B89;&#x88C5;&#x7ED3;&#x679C;"><b>1.4.4. </b>4. &#x5B89;&#x88C5;&#x7ED3;&#x679C;</a></li></ul><li><span class="title-icon "></span><a href="#&#x968F;&#x540E;&#x5B89;&#x88C5;-find-skills"><b>1.5. </b>&#x968F;&#x540E;&#x5B89;&#x88C5; find-skills</a></li></ul></ul></div><a href="#deep-agents-skills" id="anchorNavigationExGoTop"><i class="fa fa-arrow-up"></i></a><h1 id="deep-agents-skills"><a name="deep-agents-skills" class="anchor-navigation-ex-anchor" href="#deep-agents-skills"><i class="fa fa-link" aria-hidden="true"></i></a>1. Deep Agents Skills</h1>
 <h2 id="resources"><a name="resources" class="anchor-navigation-ex-anchor" href="#resources"><i class="fa fa-link" aria-hidden="true"></i></a>1.1. Resources</h2>
 <ul>
 <li><a href="https://docs.langchain.com/oss/python/deepagents/skills" target="_blank">Skills</a></li>
@@ -4255,6 +4296,9 @@
 <li><a href="https://github.com/remotion-dev/skills" target="_blank">remotion-dev/skills</a></li>
 <li><a href="https://github.com/vercel-labs/skills" target="_blank">Skills CLI</a></li>
 <li><a href="introduction.html">Introduction to Deep Agents</a></li>
+<li><a href="skills_middleware.html">SkillsMiddleware &#x6E90;&#x7801;&#xFF1A;before_agent&#x3001;_list_skills&#x3001;wrap_model_call</a></li>
+<li><a href="langsmith.html">&#x5B89;&#x88C5; LangSmith</a></li>
+<li><a href="langsmith_skills.html">&#x5728; LangSmith &#x91CC;&#x770B; Skills &#x52A0;&#x8F7D;</a></li>
 </ul>
 <h2 id="skills-&#x662F;&#x4EC0;&#x4E48;"><a name="skills-&#x662F;&#x4EC0;&#x4E48;" class="anchor-navigation-ex-anchor" href="#skills-&#x662F;&#x4EC0;&#x4E48;"><i class="fa fa-link" aria-hidden="true"></i></a>1.2. Skills &#x662F;&#x4EC0;&#x4E48;</h2>
 <p>Skills &#x628A;&#x9886;&#x57DF;&#x77E5;&#x8BC6;&#x3001;&#x5DE5;&#x4F5C;&#x6D41;&#x3001;&#x811A;&#x672C;&#x548C;&#x53C2;&#x8003;&#x6587;&#x6863;&#x6536;&#x6210;&#x53EF;&#x590D;&#x7528;&#x76EE;&#x5F55;&#x3002;&#x6BCF;&#x4E2A; skill &#x662F;&#x4E00;&#x4E2A;&#x6587;&#x4EF6;&#x5939;&#xFF0C;&#x91CC;&#x9762;&#x81F3;&#x5C11;&#x6709;&#x4E00;&#x4EFD; <code>SKILL.md</code>&#xFF1A;YAML frontmatter &#x5199; <code>name</code> &#x548C; <code>description</code>&#xFF0C;&#x6B63;&#x6587;&#x5199; Agent &#x771F;&#x6B63;&#x8981;&#x9075;&#x5B88;&#x7684;&#x6B65;&#x9AA4;&#x3002;</p>
@@ -4268,12 +4312,81 @@
 .claude/skills/            (experimental)
 </code></pre>
 <p>&#x793E;&#x533A; skill &#x53EF;&#x4EE5;&#x7528; Vercel &#x7684; Skills CLI &#x5B89;&#x88C5;&#x3002;&#x672C;&#x6B21;&#x8BB0;&#x5F55;&#x7684;&#x662F;&#x628A; Remotion &#x5B98;&#x65B9; skills &#x88C5;&#x5230;&#x672C;&#x673A;&#x5168;&#x5C40;&#x76EE;&#x5F55;&#x3002;</p>
-<h2 id="&#x5B89;&#x88C5;-remotion-skills"><a name="&#x5B89;&#x88C5;-remotion-skills" class="anchor-navigation-ex-anchor" href="#&#x5B89;&#x88C5;-remotion-skills"><i class="fa fa-link" aria-hidden="true"></i></a>1.3. &#x5B89;&#x88C5; Remotion Skills</h2>
+<h2 id="skillsmiddleware-&#x600E;&#x4E48;&#x8DD1;"><a name="skillsmiddleware-&#x600E;&#x4E48;&#x8DD1;" class="anchor-navigation-ex-anchor" href="#skillsmiddleware-&#x600E;&#x4E48;&#x8DD1;"><i class="fa fa-link" aria-hidden="true"></i></a>1.3. SkillsMiddleware &#x600E;&#x4E48;&#x8DD1;</h2>
+<p><img src="images/skills_middleware_flow.jpg" width="55%/"></p>
+<p>&#x8FD9;&#x5F20;&#x56FE;&#x753B;&#x7684;&#x662F;&#x6302;&#x4E0A; <code>SkillsMiddleware</code> &#x4E4B;&#x540E;&#xFF0C;&#x4E00;&#x6B21;&#x4F1A;&#x8BDD;&#x91CC; skills &#x600E;&#x4E48;&#x8FDB;&#x5165; Agent &#x5FAA;&#x73AF;&#x3002;&#x6A59;&#x8272;&#x4E24;&#x6B65;&#x662F;&#x4E2D;&#x95F4;&#x4EF6;&#x81EA;&#x5DF1;&#x505A;&#x7684;&#x4E8B;&#xFF0C;&#x84DD;&#x8272;&#x662F;&#x539F;&#x6765;&#x7684;&#x6A21;&#x578B;&#x8C03;&#x7528;&#x548C;&#x5DE5;&#x5177;&#x5FAA;&#x73AF;&#x3002;</p>
+<p>&#x56FE;&#x7684;&#x8BFB;&#x6CD5;&#x662F;&#xFF1A;&#x4ECE;&#x4E0A;&#x5F80;&#x4E0B;&#x5148;&#x770B;&#x542F;&#x52A8;&#xFF0C;&#x518D;&#x770B;&#x6BCF;&#x4E00;&#x8F6E;&#x6A21;&#x578B;&#x8C03;&#x7528;&#x3002;<code>before_agent</code> &#x53EA;&#x8DD1;&#x4E00;&#x6B21;&#xFF1B;&#x540E;&#x9762;&#x6BCF;&#x6B21;&#x53D1;&#x7ED9;&#x6A21;&#x578B;&#x4E4B;&#x524D;&#xFF0C;&#x90FD;&#x4F1A;&#x518D;&#x8D70;&#x4E00;&#x904D; <code>wrap_model_call</code>&#x3002;</p>
+<h3 id="&#x56FE;&#x4E2D;&#x8282;&#x70B9;"><a name="&#x56FE;&#x4E2D;&#x8282;&#x70B9;" class="anchor-navigation-ex-anchor" href="#&#x56FE;&#x4E2D;&#x8282;&#x70B9;"><i class="fa fa-link" aria-hidden="true"></i></a>1.3.1. &#x56FE;&#x4E2D;&#x8282;&#x70B9;</h3>
+<ol>
+<li><p><strong><code>Session Start</code></strong>
+&#x4F1A;&#x8BDD;&#x5F00;&#x59CB;&#x3002;&#x6B64;&#x65F6;&#x6A21;&#x578B;&#x8FD8;&#x6CA1;&#x770B;&#x5230;&#x4EFB;&#x4F55; skill&#x3002;</p>
+</li>
+<li><p><strong><code>before_agent: Load skills from backend, store in state (runs once)</code></strong>
+Agent &#x771F;&#x6B63;&#x6267;&#x884C;&#x524D;&#xFF0C;&#x4E2D;&#x95F4;&#x4EF6;&#x4ECE; backend &#x626B;&#x63CF; skill &#x76EE;&#x5F55;&#xFF0C;&#x8BFB;&#x6BCF;&#x4EFD; <code>SKILL.md</code> &#x7684; frontmatter&#xFF0C;&#x628A;&#x7D22;&#x5F15;&#x5199;&#x8FDB; state&#x3002;&#x56FE;&#x4E0A;&#x5199;&#x660E; <code>runs once</code>&#xFF1A;&#x540C;&#x4E00;&#x6761;&#x7EBF;&#x7A0B;&#x91CC;&#x9ED8;&#x8BA4;&#x53EA;&#x626B;&#x4E00;&#x6B21;&#xFF0C;&#x540E;&#x9762;&#x51E0;&#x8F6E;&#x76F4;&#x63A5;&#x7528;&#x5DF2;&#x7ECF;&#x5B58;&#x597D;&#x7684; <code>skills_metadata</code>&#x3002;</p>
+</li>
+<li><p><strong><code>wrap_model_call: Format skills metadata, inject into system prompt</code></strong>
+&#x6BCF;&#x6B21;&#x8C03;&#x7528;&#x6A21;&#x578B;&#x4E4B;&#x524D;&#xFF0C;&#x4E2D;&#x95F4;&#x4EF6;&#x628A; skill &#x540D;&#x79F0;&#x3001;&#x63CF;&#x8FF0;&#x548C;&#x8DEF;&#x5F84;&#x6574;&#x7406;&#x6210; Skills System&#xFF0C;&#x62FC;&#x8FDB;&#x7CFB;&#x7EDF;&#x63D0;&#x793A;&#x3002;&#x8FD9;&#x4E00;&#x6B65;&#x9001;&#x8FDB;&#x53BB;&#x7684;&#x662F;&#x7D22;&#x5F15;&#x3002;&#x5B8C;&#x6574; <code>SKILL.md</code> &#x4ECD;&#x7559;&#x5728;&#x6587;&#x4EF6;&#x91CC;&#x3002;</p>
+</li>
+<li><p><strong><code>LLM Call</code></strong>
+&#x6A21;&#x578B;&#x5E26;&#x7740;&#x66F4;&#x65B0;&#x540E;&#x7684;&#x7CFB;&#x7EDF;&#x63D0;&#x793A;&#x505A;&#x8FD9;&#x4E00;&#x8F6E;&#x63A8;&#x7406;&#x3002;&#x4EFB;&#x52A1;&#x5BF9;&#x4E0A;&#x67D0;&#x4E2A; skill &#x7684;&#x63CF;&#x8FF0;&#x65F6;&#xFF0C;&#x5B83;&#x4F1A;&#x51B3;&#x5B9A;&#x53BB;&#x8BFB;&#x5BF9;&#x5E94;&#x8DEF;&#x5F84;&#x3002;</p>
+</li>
+<li><p><strong><code>Tool call?</code></strong>
+&#x770B;&#x6A21;&#x578B;&#x8FD9;&#x4E00;&#x8F6E;&#x8981;&#x4E0D;&#x8981;&#x8C03;&#x5DE5;&#x5177;&#x3002;&#x8BFB; skill &#x6587;&#x4EF6;&#x7528;&#x7684;&#x5C31;&#x662F;&#x666E;&#x901A;&#x7684; <code>read_file</code>&#xFF0C;&#x4E5F;&#x8D70;&#x8FD9;&#x6761;&#x5206;&#x652F;&#x3002;</p>
+</li>
+<li><p><strong><code>Yes</code> &#x2192; <code>Execute Tool</code></strong>
+&#x6267;&#x884C;&#x5DE5;&#x5177;&#x3002;&#x5982;&#x679C;&#x8FD9;&#x6B21;&#x8BFB;&#x7684;&#x662F;&#x67D0;&#x4EFD; <code>SKILL.md</code>&#xFF0C;&#x5B8C;&#x6574;&#x8BF4;&#x660E;&#x5C31;&#x8FDB;&#x5165;&#x5BF9;&#x8BDD;&#x3002;&#x6267;&#x884C;&#x5B8C;&#x540E;&#xFF0C;&#x7BAD;&#x5934;&#x56DE;&#x5230; <code>wrap_model_call</code>&#xFF0C;&#x4E0B;&#x4E00;&#x8F6E;&#x518D;&#x5E26;&#x7740;&#x65B0;&#x7684;&#x5BF9;&#x8BDD;&#x53BB;&#x8C03;&#x6A21;&#x578B;&#x3002;</p>
+</li>
+<li><p><strong><code>No</code> &#x2192; <code>Final Response</code></strong>
+&#x6A21;&#x578B;&#x4E0D;&#x518D;&#x8C03;&#x5DE5;&#x5177;&#xFF0C;&#x8FD9;&#x4E00;&#x8F6E;&#x7ED3;&#x675F;&#xFF0C;&#x628A;&#x6700;&#x7EC8;&#x56DE;&#x7B54;&#x4EA4;&#x56DE;&#x7528;&#x6237;&#x3002;</p>
+</li>
+</ol>
+<p>&#x5DE6;&#x8FB9;&#x90A3;&#x6761;&#x56DE;&#x73AF;&#x662F;&#x5173;&#x952E;&#xFF1A;&#x5DE5;&#x5177;&#x8DD1;&#x5B8C;&#x540E;&#x56DE;&#x5230;&#x7684;&#x662F; <code>wrap_model_call</code>&#xFF0C;&#x4E0D;&#x4F1A;&#x91CD;&#x65B0;&#x8DD1; <code>before_agent</code>&#x3002;&#x6240;&#x4EE5; skill &#x76EE;&#x5F55;&#x53EA;&#x5728;&#x542F;&#x52A8;&#x65F6;&#x626B;&#x4E00;&#x6B21;&#xFF0C;&#x800C;&#x7CFB;&#x7EDF;&#x63D0;&#x793A;&#x4F1A;&#x5728;&#x6BCF;&#x4E00;&#x8F6E;&#x6A21;&#x578B;&#x8C03;&#x7528;&#x524D;&#x91CD;&#x65B0;&#x6CE8;&#x5165;&#x3002;</p>
+<p>&#x5BF9;&#x5E94;&#x5230;&#x6E10;&#x8FDB;&#x62AB;&#x9732;&#xFF1A;</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">&#x9636;&#x6BB5;</th>
+<th style="text-align:left">&#x56FE;&#x4E0A;&#x7684;&#x4F4D;&#x7F6E;</th>
+<th style="text-align:left">&#x6A21;&#x578B;&#x62FF;&#x5230;&#x4EC0;&#x4E48;</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">&#x53D1;&#x73B0;</td>
+<td style="text-align:left"><code>before_agent</code></td>
+<td style="text-align:left">&#x8FD8;&#x6CA1;&#x8FDB;&#x6A21;&#x578B;&#xFF0C;&#x7D22;&#x5F15;&#x5148;&#x5199;&#x8FDB; state</td>
+</tr>
+<tr>
+<td style="text-align:left">&#x6CE8;&#x5165;</td>
+<td style="text-align:left"><code>wrap_model_call</code></td>
+<td style="text-align:left">&#x540D;&#x79F0;&#x3001;&#x63CF;&#x8FF0;&#x3001;&#x8DEF;&#x5F84;</td>
+</tr>
+<tr>
+<td style="text-align:left">&#x5C55;&#x5F00;</td>
+<td style="text-align:left"><code>Execute Tool</code> &#x91CC;&#x7684; <code>read_file</code></td>
+<td style="text-align:left">&#x5B8C;&#x6574; <code>SKILL.md</code> &#x548C;&#x9644;&#x5C5E;&#x6587;&#x4EF6;</td>
+</tr>
+</tbody>
+</table>
+<p>&#x6E90;&#x7801;&#x91CC; <code>before_agent</code>&#x3001;<code>_list_skills</code>&#x3001;<code>wrap_model_call</code> &#x5404;&#x81EA;&#x505A;&#x4EC0;&#x4E48;&#xFF0C;&#x89C1; <a href="skills_middleware.html">SkillsMiddleware &#x6E90;&#x7801;</a>&#x3002;&#x8FFD;&#x8E2A;&#x91CC;&#x8FD9;&#x4E24;&#x6B65;&#x957F;&#x4EC0;&#x4E48;&#x6837;&#xFF0C;&#x89C1; <a href="langsmith_skills.html">&#x5728; LangSmith &#x91CC;&#x770B; Skills &#x52A0;&#x8F7D;</a>&#x3002;</p>
+<h3 id="mermaid-&#x8FD8;&#x539F;"><a name="mermaid-&#x8FD8;&#x539F;" class="anchor-navigation-ex-anchor" href="#mermaid-&#x8FD8;&#x539F;"><i class="fa fa-link" aria-hidden="true"></i></a>1.3.2. Mermaid &#x8FD8;&#x539F;</h3>
+<div class="mermaid">
+graph TB
+    Start[Session Start] --&gt; Before[&quot;before_agent: Load skills from backend, store in state&quot;]
+    Before --&gt; Wrap[&quot;wrap_model_call: Format skills metadata, inject into system prompt&quot;]
+    Wrap --&gt; LLM[LLM Call]
+    LLM --&gt; Tool{Tool call?}
+    Tool --&gt;|Yes| Exec[Execute Tool]
+    Exec --&gt; Wrap
+    Tool --&gt;|No| Final[Final Response]
+</div>
+
+<h2 id="&#x5B89;&#x88C5;-remotion-skills"><a name="&#x5B89;&#x88C5;-remotion-skills" class="anchor-navigation-ex-anchor" href="#&#x5B89;&#x88C5;-remotion-skills"><i class="fa fa-link" aria-hidden="true"></i></a>1.4. &#x5B89;&#x88C5; Remotion Skills</h2>
 <p>Remotion &#x5B98;&#x65B9;&#x6587;&#x6863;&#x7ED9;&#x51FA;&#x7684;&#x547D;&#x4EE4;&#x662F;&#xFF1A;</p>
 <pre class="language-"><code class="lang-bash">npx skills <span class="token function">add</span> remotion-dev/skills
 </code></pre>
 <p>&#x672C;&#x6B21;&#x5728;&#x9879;&#x76EE;&#x76EE;&#x5F55; <code>/Users/admin/Codes/sdxy</code> &#x91CC;&#x6267;&#x884C;&#x3002;Skills CLI &#x7248;&#x672C;&#x662F; <code>skills@1.12.2</code>&#xFF0C;&#x6765;&#x6E90;&#x4ED3;&#x5E93;&#x662F; <code>https://github.com/remotion-dev/skills.git</code>&#x3002;</p>
-<h3 id="1-&#x7B2C;&#x4E00;&#x6B21;-clone-&#x8D85;&#x65F6;"><a name="1-&#x7B2C;&#x4E00;&#x6B21;-clone-&#x8D85;&#x65F6;" class="anchor-navigation-ex-anchor" href="#1-&#x7B2C;&#x4E00;&#x6B21;-clone-&#x8D85;&#x65F6;"><i class="fa fa-link" aria-hidden="true"></i></a>1.3.1. 1. &#x7B2C;&#x4E00;&#x6B21; clone &#x8D85;&#x65F6;</h3>
+<h3 id="1-&#x7B2C;&#x4E00;&#x6B21;-clone-&#x8D85;&#x65F6;"><a name="1-&#x7B2C;&#x4E00;&#x6B21;-clone-&#x8D85;&#x65F6;" class="anchor-navigation-ex-anchor" href="#1-&#x7B2C;&#x4E00;&#x6B21;-clone-&#x8D85;&#x65F6;"><i class="fa fa-link" aria-hidden="true"></i></a>1.4.1. 1. &#x7B2C;&#x4E00;&#x6B21; clone &#x8D85;&#x65F6;</h3>
 <p>&#x7B2C;&#x4E00;&#x6B21;&#x76F4;&#x63A5;&#x8FD0;&#x884C;&#xFF1A;</p>
 <pre class="language-"><code class="lang-bash">npx skills <span class="token function">add</span> remotion-dev/skills
 </code></pre>
@@ -4285,7 +4398,7 @@
 npx skills <span class="token function">add</span> remotion-dev/skills
 </code></pre>
 <p>&#x8FD9;&#x6B21;&#x4ED3;&#x5E93; clone &#x6210;&#x529F;&#xFF0C;&#x5E76;&#x627E;&#x5230; 14 &#x4E2A; skills&#x3002;</p>
-<h3 id="2-&#x4EA4;&#x4E92;&#x9009;&#x62E9;"><a name="2-&#x4EA4;&#x4E92;&#x9009;&#x62E9;" class="anchor-navigation-ex-anchor" href="#2-&#x4EA4;&#x4E92;&#x9009;&#x62E9;"><i class="fa fa-link" aria-hidden="true"></i></a>1.3.2. 2. &#x4EA4;&#x4E92;&#x9009;&#x62E9;</h3>
+<h3 id="2-&#x4EA4;&#x4E92;&#x9009;&#x62E9;"><a name="2-&#x4EA4;&#x4E92;&#x9009;&#x62E9;" class="anchor-navigation-ex-anchor" href="#2-&#x4EA4;&#x4E92;&#x9009;&#x62E9;"><i class="fa fa-link" aria-hidden="true"></i></a>1.4.2. 2. &#x4EA4;&#x4E92;&#x9009;&#x62E9;</h3>
 <p>clone &#x6210;&#x529F;&#x540E;&#xFF0C;CLI &#x4F9D;&#x6B21;&#x786E;&#x8BA4;&#x5B89;&#x88C5;&#x5185;&#x5BB9;&#x3001;&#x8303;&#x56F4;&#x3001;&#x76EE;&#x6807;&#x548C;&#x65B9;&#x5F0F;&#x3002;&#x672C;&#x6B21;&#x9009;&#x62E9;&#x5982;&#x4E0B;&#x3002;</p>
 <table>
 <thead>
@@ -4339,7 +4452,7 @@ remotion-upgrade
 <p>&#x4E0A;&#x56FE;&#x662F;&#x540C;&#x4E00;&#x5217;&#x8868;&#x91CC;&#x672A;&#x52FE;&#x9009;&#x7684;&#x4E00;&#x6BB5;&#xFF1A;Codemaker&#x3001;Continue&#x3001;Cortex Code&#x3001;Hermes Agent&#x3001;inference.sh&#x3001;Kode&#x3001;Lingma&#x3001;Moxby&#x3002;<code>&gt;</code> &#x53EA;&#x662F;&#x5F53;&#x524D;&#x5149;&#x6807;&#x4F4D;&#x7F6E;&#xFF0C;&#x7A7A;&#x5FC3;&#x5706;&#x8868;&#x793A;&#x6CA1;&#x6709;&#x9009;&#x4E2D;&#x3002;</p>
 <p>Universal &#x8FD9;&#x4E00;&#x7EC4;&#x8D70;&#x5171;&#x4EAB;&#x76EE;&#x5F55; <code>~/.agents/skills</code>&#x3002;&#x5B89;&#x88C5;&#x5668;&#x6458;&#x8981;&#x5199;&#x6210; <code>universal (16)</code>&#xFF0C;&#x5BF9;&#x5E94;&#x672C;&#x673A;&#x5B9E;&#x9645;&#x4F1A;&#x7528;&#x5230;&#x8FD9;&#x5957;&#x5171;&#x4EAB;&#x76EE;&#x5F55;&#x7684; 16 &#x4E2A; Agent&#xFF0C;&#x5305;&#x62EC; Amp&#x3001;Cline&#x3001;Codex&#x3001;Cursor&#x3001;Gemini CLI &#x7B49;&#x3002;&#x53E6;&#x5916; 4 &#x4E2A;&#x662F;&#x4E0A;&#x9762;&#x52FE;&#x9009;&#x7684; Antigravity&#x3001;CodeBuddy&#x3001;Trae&#x3001;Trae CN&#xFF0C;&#x5B89;&#x88C5;&#x65B9;&#x5F0F;&#x662F; symlink&#x3002;</p>
 <p>Deep Agents Code &#x542F;&#x52A8;&#x65F6;&#x4E5F;&#x4F1A;&#x8BFB; <code>~/.agents/skills/</code>&#xFF0C;&#x6240;&#x4EE5;&#x5168;&#x5C40;&#x88C5;&#x8FDB;&#x8FD9;&#x4E2A;&#x76EE;&#x5F55;&#x540E;&#xFF0C;<code>dcode</code> &#x4E5F;&#x80FD;&#x53D1;&#x73B0;&#x8FD9;&#x4E9B; skills&#x3002;</p>
-<h3 id="3-&#x5B89;&#x5168;&#x626B;&#x63CF;"><a name="3-&#x5B89;&#x5168;&#x626B;&#x63CF;" class="anchor-navigation-ex-anchor" href="#3-&#x5B89;&#x5168;&#x626B;&#x63CF;"><i class="fa fa-link" aria-hidden="true"></i></a>1.3.3. 3. &#x5B89;&#x5168;&#x626B;&#x63CF;</h3>
+<h3 id="3-&#x5B89;&#x5168;&#x626B;&#x63CF;"><a name="3-&#x5B89;&#x5168;&#x626B;&#x63CF;" class="anchor-navigation-ex-anchor" href="#3-&#x5B89;&#x5168;&#x626B;&#x63CF;"><i class="fa fa-link" aria-hidden="true"></i></a>1.4.3. 3. &#x5B89;&#x5168;&#x626B;&#x63CF;</h3>
 <p>&#x5B89;&#x88C5;&#x524D;&#xFF0C;CLI &#x7528; Gen&#x3001;Socket&#x3001;Snyk &#x626B;&#x4E86;&#x4E00;&#x904D;&#x3002;&#x672C;&#x6B21;&#x7ED3;&#x679C;&#x662F;&#xFF1A;Gen &#x5168;&#x90E8; Safe&#xFF0C;Socket &#x5168;&#x90E8; 0 alerts&#xFF1B;Snyk &#x5BF9;&#x90E8;&#x5206; skill &#x6807;&#x4E86; High &#x6216; Medium&#x3002;</p>
 <table>
 <thead>
@@ -4445,7 +4558,7 @@ remotion-upgrade
 <li><strong>No</strong>&#xFF1A;&#x53D6;&#x6D88;&#x672C;&#x6B21;&#x5B89;&#x88C5;&#xFF0C;skills &#x4E0D;&#x4F1A;&#x5199;&#x5165;&#x78C1;&#x76D8;&#x3002;</li>
 </ul>
 <p>&#x8FD9;&#x4E9B;&#x63D0;&#x793A;&#x6765;&#x81EA;&#x5B98;&#x65B9; Remotion &#x4ED3;&#x5E93;&#x7684; skill &#x8BF4;&#x660E;&#x672C;&#x8EAB;&#xFF0C;&#x4F8B;&#x5982;&#x6587;&#x6863;&#x641C;&#x7D22;&#x7528;&#x7684;&#x516C;&#x5F00; Algolia key&#x3001;&#x5730;&#x56FE; skill &#x4F1A;&#x628A;&#x7528;&#x6237;&#x81EA;&#x5DF1;&#x7684;&#x5730;&#x56FE; API key &#x5199;&#x5165;&#x9879;&#x76EE;&#x6587;&#x4EF6;&#x3001;Elements &#x4F1A;&#x8BFB;&#x53D6;&#x7B2C;&#x4E09;&#x65B9;&#x7EC4;&#x4EF6;&#x5E93;&#x9875;&#x9762;&#x3002;&#x672C;&#x6B21;&#x6765;&#x6E90;&#x662F; Remotion &#x5B98;&#x65B9;&#x4ED3;&#x5E93;&#xFF0C;&#x786E;&#x8BA4;&#x540E;&#x9009;&#x4E86; <strong>Yes</strong>&#x3002;</p>
-<h3 id="4-&#x5B89;&#x88C5;&#x7ED3;&#x679C;"><a name="4-&#x5B89;&#x88C5;&#x7ED3;&#x679C;" class="anchor-navigation-ex-anchor" href="#4-&#x5B89;&#x88C5;&#x7ED3;&#x679C;"><i class="fa fa-link" aria-hidden="true"></i></a>1.3.4. 4. &#x5B89;&#x88C5;&#x7ED3;&#x679C;</h3>
+<h3 id="4-&#x5B89;&#x88C5;&#x7ED3;&#x679C;"><a name="4-&#x5B89;&#x88C5;&#x7ED3;&#x679C;" class="anchor-navigation-ex-anchor" href="#4-&#x5B89;&#x88C5;&#x7ED3;&#x679C;"><i class="fa fa-link" aria-hidden="true"></i></a>1.4.4. 4. &#x5B89;&#x88C5;&#x7ED3;&#x679C;</h3>
 <p>14 &#x4E2A; skills &#x90FD;&#x88C5;&#x8FDB;&#x4E86; <code>~/.agents/skills</code>&#xFF1A;</p>
 <pre class="language-"><code class="lang-text">&#x25C6;  Installed 14 skills
 &#x2502;    ~/.agents/skills
@@ -4474,7 +4587,7 @@ remotion-upgrade
 ~/.trae-cn/skills/remotion-best-practices       -&gt; ../../.agents/skills/remotion-best-practices
 </code></pre>
 <p>&#x5B89;&#x88C5;&#x7ED3;&#x675F;&#x65F6; CLI &#x63D0;&#x793A;&#xFF1A;skills &#x4F1A;&#x4EE5;&#x5B8C;&#x6574; Agent &#x6743;&#x9650;&#x8FD0;&#x884C;&#xFF0C;&#x4F7F;&#x7528;&#x524D;&#x5148;&#x770B;&#x5185;&#x5BB9;&#x3002;</p>
-<h2 id="&#x968F;&#x540E;&#x5B89;&#x88C5;-find-skills"><a name="&#x968F;&#x540E;&#x5B89;&#x88C5;-find-skills" class="anchor-navigation-ex-anchor" href="#&#x968F;&#x540E;&#x5B89;&#x88C5;-find-skills"><i class="fa fa-link" aria-hidden="true"></i></a>1.4. &#x968F;&#x540E;&#x5B89;&#x88C5; find-skills</h2>
+<h2 id="&#x968F;&#x540E;&#x5B89;&#x88C5;-find-skills"><a name="&#x968F;&#x540E;&#x5B89;&#x88C5;-find-skills" class="anchor-navigation-ex-anchor" href="#&#x968F;&#x540E;&#x5B89;&#x88C5;-find-skills"><i class="fa fa-link" aria-hidden="true"></i></a>1.5. &#x968F;&#x540E;&#x5B89;&#x88C5; find-skills</h2>
 <p>Remotion &#x88C5;&#x5B8C;&#x540E;&#xFF0C;CLI &#x53C8;&#x95EE;&#x4E86;&#x4E00;&#x6B21;&#x662F;&#x5426;&#x5B89;&#x88C5; <code>find-skills</code>&#x3002;&#x8FD9;&#x4E2A; skill &#x7528;&#x6765;&#x5E2E; Agent &#x641C;&#x7D22;&#x3001;&#x63A8;&#x8350;&#x5176;&#x4ED6; skills&#xFF0C;&#x548C; Remotion &#x672C;&#x8EAB;&#x5206;&#x5F00;&#x3002;</p>
 <p>&#x7B2C;&#x4E00;&#x6B21;&#x9009;&#x4E86; Yes&#x3002;&#x626B;&#x63CF;&#x7ED3;&#x679C;&#x662F; Gen Safe&#x3001;Socket 0 alerts&#x3001;Snyk Critical&#xFF0C;CLI &#x76F4;&#x63A5;&#x62E6;&#x622A;&#xFF1A;</p>
 <pre class="language-"><code class="lang-text">[SKILLS_AUDIT_BLOCKED] Blocked due to critical security audit findings on skills.sh: find-skills
@@ -4512,10 +4625,14 @@ remotion-upgrade
 
             
                 
-                <a href="hybrid_rag.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page: Hybrid RAG">
+                <a href="hybrid_rag.html" class="navigation navigation-prev " aria-label="Previous page: Hybrid RAG">
                     <i class="fa fa-angle-left"></i>
                 </a>
                 
+                
+                <a href="skills_middleware.html" class="navigation navigation-next " aria-label="Next page: SkillsMiddleware 源码：before_agent、_list_skills、wrap_model_call">
+                    <i class="fa fa-angle-right"></i>
+                </a>
                 
             
         
@@ -4524,7 +4641,7 @@ remotion-upgrade
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"Deep Agents Skills","level":"1.1.5.4","depth":3,"next":{"title":"Apple","level":"1.2","depth":1,"ref":"","articles":[{"title":"数据库迁移","level":"1.2.1","depth":2,"path":"pages/apple/db.md","ref":"pages/apple/db.md","articles":[]},{"title":"Gitbook","level":"1.2.2","depth":2,"path":"pages/apple/gitbook.md","ref":"pages/apple/gitbook.md","articles":[]},{"title":"SGJeecgBoot2","level":"1.2.3","depth":2,"path":"pages/apple/sgjeecgboot2.md","ref":"pages/apple/sgjeecgboot2.md","articles":[]},{"title":"SGJeecgBoot2 本机环境","level":"1.2.4","depth":2,"path":"pages/apple/sgjeecgboot2-env.md","ref":"pages/apple/sgjeecgboot2-env.md","articles":[]},{"title":"SGJeecgBoot2 构建失败","level":"1.2.5","depth":2,"path":"pages/apple/sgjeecgboot2-maven.md","ref":"pages/apple/sgjeecgboot2-maven.md","articles":[]},{"title":"SGJeecgBoot2 Lombok 编译失败","level":"1.2.6","depth":2,"path":"pages/apple/sgjeecgboot2-lombok.md","ref":"pages/apple/sgjeecgboot2-lombok.md","articles":[]},{"title":"SGJeecgBoot2 service-trace 解析失败","level":"1.2.7","depth":2,"path":"pages/apple/sgjeecgboot2-service-trace.md","ref":"pages/apple/sgjeecgboot2-service-trace.md","articles":[]},{"title":"SGJeecgBoot2 调试项目不是合法 Java 项目","level":"1.2.8","depth":2,"path":"pages/apple/sgjeecgboot2-debug-project.md","ref":"pages/apple/sgjeecgboot2-debug-project.md","articles":[]},{"title":"SGJeecgBoot2 启动缺少 json-simple","level":"1.2.9","depth":2,"path":"pages/apple/sgjeecgboot2-json-simple.md","ref":"pages/apple/sgjeecgboot2-json-simple.md","articles":[]},{"title":"SGJeecgBoot2 本机角色 postgres 不存在","level":"1.2.10","depth":2,"path":"pages/apple/sgjeecgboot2-local-role.md","ref":"pages/apple/sgjeecgboot2-local-role.md","articles":[]}]},"previous":{"title":"Hybrid RAG","level":"1.1.5.3","depth":3,"path":"pages/deep_agents/hybrid_rag.md","ref":"pages/deep_agents/hybrid_rag.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-highlight","-lunr","-search","search-pro","-sharing","chapter-fold","flexible-alerts","prism","expandable-chapters-small","expandable-chapters","github","splitter","copy-code-button","klipse","popup","hide-element","simple-mind-map","mermaid-gb3","anchor-navigation-ex","statistics"],"styles":{"pdf":"./styles/pdf.css","website":"./styles/website.css"},"pluginsConfig":{"chapter-fold":{},"prism":{"css":["prismjs/themes/prism.css"]},"statistics":{"bd_url":"https://hm.baidu.com/hm.js","cnzz_url":"https://s95.cnzz.com/z_stat.php","google_url":"https://www.googletagmanager.com/gtag/js","bd_token":"f2185c597b86bd4be32b1fc0d26bdee5"},"github":{"url":"https://github.com/chenchangqing"},"splitter":{},"search-pro":{},"popup":{},"hide-element":{"elements":[".summary .gitbook-link"]},"fontsettings":{"theme":"sepia","family":"sans","size":1},"mermaid-gb3":{},"anchor-navigation-ex":{"showLevel":true,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"expandable-chapters-small":{},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"copy-code-button":{},"klipse":{"myConfigKey":"it's the default value"},"simple-mind-map":{"type":"markdown","preset":"default","linkShape":"diagonal","autoFit":true,"style":{}},"theme-default":{"styles":{"pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css","website":"styles/website.css"},"showLevel":false},"expandable-chapters":{}},"theme":"default","author":"陈长青","pdf":{"pageBreaksBefore":"/","headerTemplate":null,"paperSize":"a4","margin":{"right":0,"left":0,"top":0,"bottom":0},"fontSize":14,"fontFamily":"Arial","footerTemplate":null,"chapterMark":"pagebreak","pageNumbers":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"isbn":"","variables":{},"title":"技术博客","language":"zh-hans","links":{},"gitbook":"*","description":"每天进步一点点","extension":null},"file":{"path":"pages/deep_agents/skills.md","mtime":"2026-12-24T04:59:20.828Z","type":"markdown"},"gitbook":{"version":"3.2.3","time":"2026-12-24T04:59:22.464Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"Deep Agents Skills","level":"1.1.5.4","depth":3,"next":{"title":"SkillsMiddleware 源码：before_agent、_list_skills、wrap_model_call","level":"1.1.5.5","depth":3,"path":"pages/deep_agents/skills_middleware.md","ref":"pages/deep_agents/skills_middleware.md","articles":[]},"previous":{"title":"Hybrid RAG","level":"1.1.5.3","depth":3,"path":"pages/deep_agents/hybrid_rag.md","ref":"pages/deep_agents/hybrid_rag.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-highlight","-lunr","-search","search-pro","-sharing","chapter-fold","flexible-alerts","prism","expandable-chapters-small","expandable-chapters","github","splitter","copy-code-button","klipse","popup","hide-element","simple-mind-map","mermaid-gb3","anchor-navigation-ex","statistics"],"styles":{"pdf":"./styles/pdf.css","website":"./styles/website.css"},"pluginsConfig":{"chapter-fold":{},"prism":{"css":["prismjs/themes/prism.css"]},"statistics":{"bd_url":"https://hm.baidu.com/hm.js","cnzz_url":"https://s95.cnzz.com/z_stat.php","google_url":"https://www.googletagmanager.com/gtag/js","bd_token":"f2185c597b86bd4be32b1fc0d26bdee5"},"github":{"url":"https://github.com/chenchangqing"},"splitter":{},"search-pro":{},"popup":{},"hide-element":{"elements":[".summary .gitbook-link"]},"fontsettings":{"theme":"sepia","family":"sans","size":1},"mermaid-gb3":{},"anchor-navigation-ex":{"showLevel":true,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"expandable-chapters-small":{},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"copy-code-button":{},"klipse":{"myConfigKey":"it's the default value"},"simple-mind-map":{"type":"markdown","preset":"default","linkShape":"diagonal","autoFit":true,"style":{}},"theme-default":{"styles":{"pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css","website":"styles/website.css"},"showLevel":false},"expandable-chapters":{}},"theme":"default","author":"陈长青","pdf":{"pageBreaksBefore":"/","headerTemplate":null,"paperSize":"a4","margin":{"right":0,"left":0,"top":0,"bottom":0},"fontSize":14,"fontFamily":"Arial","footerTemplate":null,"chapterMark":"pagebreak","pageNumbers":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"isbn":"","variables":{},"title":"技术博客","language":"zh-hans","links":{},"gitbook":"*","description":"每天进步一点点","extension":null},"file":{"path":"pages/deep_agents/skills.md","mtime":"2026-12-24T10:43:59.787Z","type":"markdown"},"gitbook":{"version":"3.2.3","time":"2026-12-24T10:44:01.478Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>
