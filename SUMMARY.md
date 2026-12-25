@@ -39,6 +39,14 @@
         * [SkillsMiddleware 源码：before_agent、_list_skills、wrap_model_call](pages/deep_agents/skills_middleware.md)
         * [安装 LangSmith](pages/deep_agents/langsmith.md)
         * [在 LangSmith 里看 Skills 加载](pages/deep_agents/langsmith_skills.md)
+    * System One Models
+        * [Introduction to Jev](pages/system_one/introduction_to_jev.md)
+        * [TypeSafe](pages/system_one/typesafe.md)
+        * [Jev's Three Question Types](pages/system_one/jev_three_question_types.md)
+        * [jes](pages/system_one/jes.md)
+        * [Tev1](pages/system_one/tev1.md)
+        * [Building a Harness Model Router](pages/system_one/building_a_harness_model_router.md)
+        * [Building a Harness Auto Mode](pages/system_one/building_a_harness_auto_mode.md)
 * Apple
     * [数据库迁移](pages/apple/db.md)
     * [Gitbook](pages/apple/gitbook.md)

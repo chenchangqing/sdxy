@@ -3,11 +3,185 @@
 ## Resources
 
 * [Ollama](https://ollama.com/)
+* [Download Ollama](https://ollama.com/download)
+* [macOS](https://docs.ollama.com/macos)
+* [Linux](https://docs.ollama.com/linux)
+* [Windows](https://docs.ollama.com/windows)
+* [Homebrew ollama](https://formulae.brew.sh/formula/ollama)
+* [Homebrew ollama-app](https://formulae.brew.sh/cask/ollama-app)
+* [CLI Reference](https://docs.ollama.com/cli)
 * [ChatOllama LangChain Docs](https://python.langchain.com/docs/integrations/chat/ollama/)
 * [Ollama gemma3](https://ollama.com/library/gemma3)
 * [groq](https://groq.com/)
 
+## 用命令行安装 Ollama
+
+这台 Mac 是 Apple Silicon，Homebrew 在 `/opt/homebrew`。命令行安装常用下面三种方式。装完后终端应能直接找到 `ollama`，不必再手动做软链接。
+
+### 官方安装脚本
+
+[Download Ollama](https://ollama.com/download) 给出的 macOS / Linux 命令：
+
+```bash
+curl -fsSL https://ollama.com/install.sh | sh
+```
+
+在 macOS 上，脚本会：
+
+1. 下载 `https://ollama.com/download/Ollama-darwin.zip`
+2. 把 `Ollama.app` 装到 `/Applications`
+3. 在 `/usr/local/bin/ollama` 建链接，指向 `/Applications/Ollama.app/Contents/Resources/ollama`（这一步可能要输入密码）
+4. 启动 Ollama
+
+`/usr/local/bin` 已经在这台机器的 `PATH` 里，所以装完后新开终端就能跑 `ollama`。
+
+Linux 上同一条命令会安装系统里的 `ollama` 二进制，并尽量配好服务。升级时再跑一次同一条命令即可。指定版本：
+
+```bash
+curl -fsSL https://ollama.com/install.sh | OLLAMA_VERSION=0.5.7 sh
+```
+
+Windows 在 PowerShell 里执行：
+
+```powershell
+irm https://ollama.com/install.ps1 | iex
+```
+
+如果下载停住，先走本机代理再跑一次：
+
+```bash
+export https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890
+curl -fsSL https://ollama.com/install.sh | sh
+```
+
+### Homebrew 安装命令行
+
+只装 `ollama` 命令，不装菜单栏应用：
+
+```bash
+brew install ollama
+```
+
+Homebrew 会把二进制放到 `/opt/homebrew/bin/ollama`。这个目录本来就在 `PATH` 里，所以不会出现后面那种 `command not found: ollama`。
+
+这种安装没有图形界面，需要自己把服务拉起来：
+
+```bash
+brew services start ollama
+```
+
+或者只在当前终端临时启动：
+
+```bash
+ollama serve
+```
+
+### Homebrew 安装桌面应用
+
+装 `Ollama.app`，同时把命令链到 Homebrew 的目录：
+
+```bash
+brew install --cask ollama-app
+```
+
+它会把应用放到 `/Applications/Ollama.app`，并在 `/opt/homebrew/bin/ollama` 建链接。打开应用后，菜单栏会出现 Ollama。
+
+### 验证
+
+```bash
+which ollama
+ollama --version
+```
+
+官方脚本装完后，`which ollama` 一般指向 `/usr/local/bin/ollama`。Homebrew 两种装法一般指向 `/opt/homebrew/bin/ollama`。
+
+如果提示 `could not connect to a running Ollama instance`，说明命令已经装上，只是后台服务还没起来。打开 Ollama 应用，或执行 `ollama serve` / `brew services start ollama`。
+
+## 启动 / 停止某一个模型
+
+启动模型前，Ollama 服务必须已经在跑。Homebrew 安装后可以用 `brew services start ollama`，或在当前终端执行 `ollama serve`。
+
+### 查看已下载的模型
+
+```bash
+ollama list
+```
+
+### 下载模型
+
+本地还没有这个模型时先拉取。笔记里用过的是 `gemma3:270m`：
+
+```bash
+ollama pull gemma3:270m
+```
+
+换成别的模型时，把名字改成对应的即可，例如 `gemma3`、`llama3.2`。
+
+### 启动模型并进入对话
+
+```bash
+ollama run gemma3:270m
+```
+
+出现 `>>>` 后就可以输入问题。退出对话输入 `/bye`，或按 `Ctrl+D`。
+
+只问一句、不进入交互：
+
+```bash
+ollama run gemma3:270m "hello"
+```
+
+`ollama run` 会把模型加载进内存。本地还没有这个模型时，它会先自动 `pull` 再启动。退出对话后，模型默认还会在内存里保留大约 5 分钟。
+
+### 确认模型已经在跑
+
+```bash
+ollama ps
+```
+
+### 停止这个模型
+
+`ollama stop` 只卸载内存里的指定模型，Ollama 服务本身还在。
+
+```bash
+ollama stop gemma3:270m
+```
+
+然后再看一次：
+
+```bash
+ollama ps
+```
+
+## 停止命令
+
+停止方式和启动方式对应。这里停的是 Ollama 服务或应用。只卸载某一个模型时，用上面的 `ollama stop`。
+
+### 停掉 Homebrew 后台服务
+
+启动用的是 `brew services start ollama` 时：
+
+```bash
+brew services stop ollama
+```
+
+这条命令会立刻停掉服务，并且取消登录后自动启动。
+
+### 停掉当前终端里的 `ollama serve`
+
+在跑着 `ollama serve` 的那个终端按 `Ctrl+C`。
+
+### 停掉菜单栏里的 Ollama 应用
+
+点菜单栏的 Ollama 图标，选 Quit Ollama。命令行可以这样退出：
+
+```bash
+osascript -e 'quit app "Ollama"'
+```
+
 ## Install The Ollama
+
+下面是用 `.dmg` 图形界面安装的记录。
 
 - 打开[Ollama](https://ollama.com/)网址，点击`Download manually`按钮下载
 	<img src="images/langchain_11.jpg" width=80%/>
@@ -216,4 +390,4 @@
 - git@gitee.com:learnany/langchain.git
 - project/use-ollama分支
 
-更新日期：11/15/2026
+更新日期：12/25/2026
