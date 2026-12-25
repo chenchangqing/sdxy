@@ -251,6 +251,7 @@
 * Git
     * [相关链接](pages/git/related_links.md)
     * [rebase使用](pages/git/rebase_use.md)
+    * [将本地项目上传至 GitHub](pages/git/upload_project_to_github.md)
 * Security
     * [1.常用工具](pages/security/01_Commonly_used_tools.md)
     * [2.MonkeyDev](pages/security/02_MonkeyDev.md)
