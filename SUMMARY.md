@@ -6,6 +6,7 @@
         * [Your First LangChain](pages/langchain/your_first_langchain.md)
         * [Prompt Templates](pages/langchain/prompt_templates.md)
         * [Use Ollama](pages/langchain/use_ollama.md)
+        * [用 OPENAI_BASE_URL 接入智谱](pages/langchain/use_zhipu_with_openai_base_url.md)
         * [Intergrating LangSmith](pages/langchain/intergrating_langsmith.md)
         * [Search Agent](pages/langchain/build_a_search_agent_with_tools.md)
         * [Agent Loop With LangChain](pages/langchain/agent_loop_with_langchain.md)
