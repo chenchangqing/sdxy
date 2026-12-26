@@ -6,7 +6,6 @@
         * [Your First LangChain](pages/langchain/your_first_langchain.md)
         * [Prompt Templates](pages/langchain/prompt_templates.md)
         * [Use Ollama](pages/langchain/use_ollama.md)
-        * [用 OPENAI_BASE_URL 接入智谱](pages/langchain/use_zhipu_with_openai_base_url.md)
         * [Intergrating LangSmith](pages/langchain/intergrating_langsmith.md)
         * [Search Agent](pages/langchain/build_a_search_agent_with_tools.md)
         * [Agent Loop With LangChain](pages/langchain/agent_loop_with_langchain.md)
@@ -48,6 +47,8 @@
         * [Tev1](pages/system_one/tev1.md)
         * [Building a Harness Model Router](pages/system_one/building_a_harness_model_router.md)
         * [Building a Harness Auto Mode](pages/system_one/building_a_harness_auto_mode.md)
+    * 实战
+        * [用 OPENAI_BASE_URL 接入智谱](pages/practice/use_zhipu_with_openai_base_url.md)
 * Apple
     * [数据库迁移](pages/apple/db.md)
     * [Gitbook](pages/apple/gitbook.md)

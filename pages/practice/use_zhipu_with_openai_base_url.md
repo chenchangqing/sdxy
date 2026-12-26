@@ -159,7 +159,7 @@ llm = init_chat_model(
 | 单独的智谱变量 | `ZHIPU_API_KEY` 或 `ZHIPUAI_API_KEY` | 必须手写 `api_key=` 和 `base_url=` |
 | `ChatZhipuAI` | 通常读 `ZHIPUAI_API_KEY` | 换成社区包里的专用类 |
 
-[Search Agent](build_a_search_agent_with_tools.md) 用的是第二种：`.env` 写 `ZHIPU_API_KEY`，`ChatOpenAI` 里写死智谱地址。[Rag](rag.md) 用的是 `ChatZhipuAI`。这两种都能通。`OPENAI_BASE_URL` 方案的好处是：原来按 OpenAI 写的 LangChain 代码，切到智谱时主要改 `.env`。
+[Search Agent](../langchain/build_a_search_agent_with_tools.md) 用的是第二种：`.env` 写 `ZHIPU_API_KEY`，`ChatOpenAI` 里写死智谱地址。[Rag](../langchain/rag.md) 用的是 `ChatZhipuAI`。这两种都能通。`OPENAI_BASE_URL` 方案的好处是：原来按 OpenAI 写的 LangChain 代码，切到智谱时主要改 `.env`。
 
 ## 接入时要注意的差异
 
