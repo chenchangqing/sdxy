@@ -32,6 +32,18 @@
 2. 环境变量 `OPENAI_API_BASE`
 3. 环境变量 `OPENAI_BASE_URL`，由底层 OpenAI SDK 读取
 
+对应关系是：
+
+```mermaid
+graph LR
+    envFile[".env"] --> chat["ChatOpenAI"]
+    chat --> sdk["OpenAI SDK"]
+    sdk -->|"未设置 BASE_URL"| openaiApi["api.openai.com"]
+    sdk -->|"OPENAI_BASE_URL=智谱地址"| zhipuApi["open.bigmodel.cn"]
+```
+
+`ChatOpenAI` 会读取 `OPENAI_BASE_URL`。不设时请求 `api.openai.com`；写成智谱地址后，请求打到 `open.bigmodel.cn`。
+
 所以 `.env` 写好 `OPENAI_API_KEY` 和 `OPENAI_BASE_URL` 后，下面这种调用就会打到智谱：
 
 ```python
