@@ -67,7 +67,7 @@ llm = ChatOpenAI(model="glm-4.7-flash")
 
 项目根目录的 `.env`：
 
-```dotenv
+```ini
 OPENAI_API_KEY=你的智谱密钥
 OPENAI_BASE_URL=https://open.bigmodel.cn/api/paas/v4/
 OPENAI_MODEL=glm-4.7-flash
