@@ -61,6 +61,7 @@
 * Python
     * [Mac下配置Python](pages/python/config_python.md)
     * [Mac下安装uv](pages/python/install_uv.md)
+    * [解决 Python: Select Interpreter](pages/python/select_interpreter.md)
     * [基础类型](pages/python/basic_types.md)
     * [操作符](pages/python/operator.md)
     * [控制语句](pages/python/control.md)
