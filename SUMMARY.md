@@ -48,7 +48,8 @@
         * [Building a Harness Model Router](pages/system_one/building_a_harness_model_router.md)
         * [Building a Harness Auto Mode](pages/system_one/building_a_harness_auto_mode.md)
     * 实战
-        * [用 OPENAI_BASE_URL 接入智谱](pages/practice/use_zhipu_with_openai_base_url.md)
+        * [如何购买Gemini/Openai Tokens及订阅会员](pages/aipractice/how_to_buy_tokens.md)
+        * [用 OPENAI_BASE_URL 接入智谱](pages/aipractice/use_zhipu_with_openai_base_url.md)
 * Apple
     * [数据库迁移](pages/apple/db.md)
     * [Gitbook](pages/apple/gitbook.md)
