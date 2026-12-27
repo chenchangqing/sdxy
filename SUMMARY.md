@@ -50,6 +50,7 @@
     * 实战
         * [如何购买Gemini/Openai Tokens及订阅会员](pages/aipractice/how_to_buy_tokens.md)
         * [用 OPENAI_BASE_URL 接入智谱](pages/aipractice/use_zhipu_with_openai_base_url.md)
+        * [在中国大陆如何充值 OpenAI API Token 额度及第三方中转平台参考](pages/aipratice/openai-api-recharge-guide.md)
 * Apple
     * [数据库迁移](pages/apple/db.md)
     * [Gitbook](pages/apple/gitbook.md)
