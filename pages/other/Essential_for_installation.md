@@ -225,3 +225,12 @@ ssh-keygen -t ed25519 -C "your_email@example.com"
 ```bash
 cat ~/.ssh/id_ed25519.pub
 ```
+
+#### 十一、打开 GitHub Desktop
+
+从网上下载的 App 会带上隔离属性，macOS 可能提示无法打开。先去掉隔离，再启动：
+
+```bash
+xattr -dr com.apple.quarantine "/Applications/GitHub Desktop.app"
+open -a "GitHub Desktop"
+```
