@@ -1,4 +1,4 @@
-# 免费云服务器 box.simular.ai
+# 免费云服务器 [box.simular.ai](http://box.simular.ai)
 
 * 26.12.28 created
 
@@ -7,6 +7,8 @@
 ```
 2.30 sRK:/ :3pm 07/22 Y@Z.zT 免费领取4核8GB云主机 # 云主机 # 云电脑  https://v.douyin.com/EDUI25bPOi4/ 复制此链接，打开Dou音搜索，直接观看视频！
 ```
+
+* [box云主机怎么申请](https://www.douyin.com/search/box%E4%BA%91%E4%B8%BB%E6%9C%BA%E6%80%8E%E4%B9%88%E7%94%B3%E8%AF%B7?type=general)
 
 ## 📱 注册并领取机器
 
