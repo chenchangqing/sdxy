@@ -194,7 +194,7 @@ source /Users/admin/Codes/aifactory/.venv/bin/activate
 
 如果不希望受编辑器或 Python 扩展版本影响，可以在 `~/.zshrc` 末尾添加 `chpwd` hook，进入包含 `.venv` 的目录自动激活、离开自动退出（Antigravity IDE、Cursor、系统 Terminal / iTerm 都生效）：
 
-```zsh
+```bash
 cat <<'EOF' >> ~/.zshrc
 
 # Auto-activate Python .venv when entering a project directory
