@@ -1,6 +1,7 @@
 # 解决 Python: Select Interpreter
 
 * 26.12.26 created
+* 26.12.30 updated：补充 Antigravity IDE 终端不自动激活 `.venv` 的解决步骤（切换 `ms-python.python` 至 `2025.4.0`）
 
 编辑器里 `import yaml` 下面出现红线，提示：
 
@@ -132,4 +133,89 @@ python -m factory list
 
 右上角如果用的是 Code Runner，它仍可能执行 `PATH` 上的 `python`。那种情况要在设置里把 Code Runner 的 Python 也指到 `.venv/bin/python`。
 
-2026/12/26
+## Antigravity IDE 终端不自动激活 `.venv`（切换 `ms-python.python` 版本）
+
+### 现象
+
+在 Antigravity IDE 终端执行：
+
+```bash
+python -m factory verify --project sample-ios
+```
+
+仍然报错：
+
+```text
+ModuleNotFoundError: No module named 'yaml'
+```
+
+并且在新建终端时，提示符前没有 `(.venv)`，也不会像 Cursor 那样自动执行：
+
+```text
+source /Users/admin/Codes/aifactory/.venv/bin/activate
+```
+
+### 排查过程
+
+1. **命令面板找不到 `Python: Select Interpreter`**
+   说明还没安装 Python 扩展。按 `Cmd+Shift+X` 搜索 `Python`，安装微软官方的 **`Python`（`ms-python.python`）**。
+2. **安装并选好 `.venv/bin/python` 后，新开终端仍不自动激活**
+   对比本机两个编辑器的扩展版本：
+
+   | 编辑器 | 已安装的 Python 扩展 | `settings.json` 中的 `python.*` | 新开终端行为 |
+   | :--- | :--- | :--- | :--- |
+   | Cursor | `ms-python.python-2025.6.2-darwin-arm64`（无 `vscode-python-envs`） | 无 | 自动注入 `source .../.venv/bin/activate` |
+   | Antigravity IDE | `ms-python.python-2026.14.0-darwin-arm64` + `ms-python.vscode-python-envs-1.20.1-universal` | 默认值（`activateEnvironment: true`、`autoActivationType: "command"`） | 不触发自动激活 |
+
+3. **尝试改设置无效**
+   在 `~/Library/Application Support/Antigravity IDE/User/settings.json` 中显式加上：
+
+   ```json
+   "python.useEnvironmentsExtension": true,
+   "python-envs.terminal.autoActivationType": "command"
+   ```
+
+   重载窗口后新开终端依然不会自动激活（已还原 `settings.json`）。
+
+### 解决步骤（已验证）
+
+把 Antigravity IDE 的 `ms-python.python` 切回不依赖 `vscode-python-envs` 的旧版：
+
+1. 按 `Cmd+Shift+X` 打开扩展面板。
+2. 找到 **`Python`（`ms-python.python`）**，点右侧齿轮 → **`Install Specific Version...`**（或 `Install Another Version...`）。
+3. Open VSX 市场里没有 `2025.6.2`，选择最接近的 **`2025.4.0`**。
+4. 如果同时存在 **`Python Environments`（`ms-python.vscode-python-envs`）**，先 Uninstall 或 Disable。
+5. 点 **Reload Required**（或命令面板执行 **Developer: Reload Window**）。
+6. 关掉旧终端、新开一个终端，即可自动激活 `.venv` 并显示 `(.venv)`。
+
+> 补充：如果不想依赖编辑器扩展版本，也可以直接用 `uv run python -m factory verify --project sample-ios`，或用下面的 `~/.zshrc` hook 方法。
+
+### 备选方案：通过 `~/.zshrc` Hook 自动激活（所有终端通用）
+
+如果不希望受编辑器或 Python 扩展版本影响，可以在 `~/.zshrc` 末尾添加 `chpwd` hook，进入包含 `.venv` 的目录自动激活、离开自动退出（Antigravity IDE、Cursor、系统 Terminal / iTerm 都生效）：
+
+```zsh
+cat <<'EOF' >> ~/.zshrc
+
+# Auto-activate Python .venv when entering a project directory
+auto_venv() {
+  if [[ -f .venv/bin/activate ]]; then
+    if [[ "$VIRTUAL_ENV" != "$PWD/.venv" ]]; then
+      source .venv/bin/activate
+    fi
+  elif [[ -n "$VIRTUAL_ENV" && "$PWD" != "${VIRTUAL_ENV%/.venv}"* ]]; then
+    deactivate 2>/dev/null
+  fi
+}
+autoload -U add-zsh-hook
+add-zsh-hook chpwd auto_venv
+auto_venv
+EOF
+source ~/.zshrc
+```
+
+- 执行完当前终端会立刻出现 `(.venv)`。
+- 之后新开终端或 `cd` 进入任意带 `.venv` 的目录都会自动激活，离开项目目录会自动执行 `deactivate`。
+- 如需取消，删除 `~/.zshrc` 末尾对应的 `auto_venv` 这段即可。
+
+2026/12/30

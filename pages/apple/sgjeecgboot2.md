@@ -168,7 +168,7 @@ jeecg:
     enabled: true
 ```
 
-用 Docker 起一个带密码的 Redis：
+用 Docker 起一个带密码的 Redis。本机还没装 Docker 时，先看 [Mac 下安装 Docker](../docker/install_docker.md)：
 
 ```bash
 docker run -d --name sgsas-redis -p 6379:6379 redis:7 \
