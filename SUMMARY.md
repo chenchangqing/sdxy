@@ -81,13 +81,16 @@
     * [Mac下MYSQL的安装](pages/mysql/Installation_of_MYSQL_under_Mac.md)
 * Docker
     * [Mac下安装Docker](pages/docker/install_docker.md)
-* IDEA
-    * [IDEA环境配置](pages/idea/env.md)
-    * [IDEA创建项目](pages/idea/createp.md)
-    * [IDEA快捷键](pages/idea/quickkey.md)
-    * [IDEA模版](pages/idea/template.md)
-    * [IDEA配置Tomcat](pages/idea/tomcat.md)
-    * [Maven的安装与配置](pages/idea/mavenconfig.md)
+* IDE
+    * IDEA
+        * [IDEA环境配置](pages/idea/env.md)
+        * [IDEA创建项目](pages/idea/createp.md)
+        * [IDEA快捷键](pages/idea/quickkey.md)
+        * [IDEA模版](pages/idea/template.md)
+        * [IDEA配置Tomcat](pages/idea/tomcat.md)
+        * [Maven的安装与配置](pages/idea/mavenconfig.md)
+    * Antigravity
+        * [显示Markdown](pages/antigravity/how_to_render_markdown.md)
 * JDBC
     * [准备工作](pages/jdbc/prepare.md)
     * [Mac下配置MySQL驱动](pages/jdbc/configmysql.md)
@@ -261,6 +264,7 @@
     * [相关链接](pages/git/related_links.md)
     * [rebase使用](pages/git/rebase_use.md)
     * [将本地项目上传至 GitHub](pages/git/upload_project_to_github.md)
+    * [Git Worktree 问题记录](pages/git/worktree_issues.md)
 * Security
     * [1.常用工具](pages/security/01_Commonly_used_tools.md)
     * [2.MonkeyDev](pages/security/02_MonkeyDev.md)
